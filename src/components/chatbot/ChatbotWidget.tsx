@@ -142,7 +142,7 @@ export function ChatbotWidget() {
                   {isAdmin ? "Admin Intelligence" : "CognitoByte AI"}
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 </p>
-                <p className="text-white/80 text-[10px]">
+                <p className="text-white/80 text-[11px]">
                   {isAdmin ? "Admin Telemetry & Live Search" : "AI Sales & Tech Consultant · Live Support"}
                 </p>
               </div>
