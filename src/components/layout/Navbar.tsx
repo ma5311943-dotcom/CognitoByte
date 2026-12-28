@@ -13,6 +13,8 @@ import { Logo } from "@/components/layout/Logo";
 import { VisitCounter } from "@/components/layout/VisitCounter";
 
 const navLinks = [
+  { href: "/automations", label: "Automations" },
+  { href: "/web-dev", label: "Web Dev" },
   { href: "/services", label: "Services" },
   { href: "/products", label: "Digital Assets" },
   { href: "/projects", label: "Projects" },
