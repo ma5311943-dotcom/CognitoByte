@@ -216,7 +216,12 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
         <>
           <div className="fixed inset-0 top-16 z-40 lg:hidden bg-black/60 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
           <div className="fixed left-0 right-0 top-16 z-50 lg:hidden bg-[#08090f]/95 backdrop-blur-2xl border-b border-white/10 py-5 px-6 animate-fade-in max-h-[calc(100vh-4rem)] overflow-y-auto flex flex-col items-start gap-1 shadow-2xl">
-            {[...servicesDropdown.map((s) => ({ href: s.href, label: s.label })), ...navLinks].map((link) => (
+            {[
+              { href: "/services", label: "Services" },
+              { href: "/automations", label: "Automations" },
+              { href: "/web-dev", label: "Web Dev" },
+              ...navLinks,
+            ].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
