@@ -169,7 +169,6 @@ export default async function ProjectPage({ params }: Props) {
               <video
                 src={project.videoUrl}
                 autoPlay
-                muted
                 loop
                 controls
                 playsInline

@@ -60,7 +60,18 @@ export function ProjectsGrid({ projects }: { projects: ProjectItem[] }) {
                 className="card group overflow-hidden hover:border-brand-500/50 hover:shadow-[0_0_35px_rgba(79,110,247,0.22)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col h-full bg-white border border-slate-200 backdrop-blur-xl"
               >
                 <div className="relative aspect-video bg-[#eaf0fb] overflow-hidden shrink-0">
-                  {project.imageUrl ? (
+                  {project.videoUrl && isDirectVideoUrl(project.videoUrl) ? (
+                      <video
+                        src={project.videoUrl}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        poster={project.imageUrl || undefined}
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                    ) : {project.imageUrl ? (
                     <Image
                       src={project.imageUrl}
                       alt={project.title}
@@ -75,7 +86,7 @@ export function ProjectsGrid({ projects }: { projects: ProjectItem[] }) {
                     </div>
                   )}
                   {/* Play icon overlay for projects with video */}
-                  {project.videoUrl && (
+                  {project.videoUrl && !isDirectVideoUrl(project.videoUrl) && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/35 transition-colors duration-300">
                       <div className="w-13 h-13 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center group-hover:bg-brand-500 group-hover:scale-110 transition-all duration-300 shadow-xl border border-slate-200">
                         <Play className="w-5 h-5 text-white fill-white ml-0.5" />

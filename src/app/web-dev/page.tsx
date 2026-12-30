@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Code2, Globe, Layers, Play, Zap, ShieldCheck, Smartphone } from "lucide-react";
 import { getProjectsFromDb, getServicesFromDb } from "@/lib/data";
-import { CATEGORY_LABELS } from "@/lib/utils";
+import { CATEGORY_LABELS, isDirectVideoUrl } from "@/lib/utils";
 import type { Metadata } from "next";
 
 export const revalidate = 300;
@@ -169,7 +169,18 @@ export default async function WebDevPage() {
                   className="group bg-white border border-slate-200 rounded-3xl overflow-hidden hover:border-[#6f8dff]/55 hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 >
                   <div className="relative aspect-[16/9] bg-[#eaf0fb] overflow-hidden">
-                    {project.imageUrl ? (
+                    {project.videoUrl && isDirectVideoUrl(project.videoUrl) ? (
+                      <video
+                        src={project.videoUrl}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        poster={project.imageUrl || undefined}
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                    ) : {project.imageUrl ? (
                       <Image
                         src={project.imageUrl}
                         alt={project.title}
@@ -181,7 +192,7 @@ export default async function WebDevPage() {
                         <div className="text-[#8ba5ff]/45 text-5xl font-black">{project.title[0]}</div>
                       </div>
                     )}
-                    {project.videoUrl && (
+                    {project.videoUrl && !isDirectVideoUrl(project.videoUrl) && (
                       <div className="absolute inset-0 flex items-center justify-center bg-black/20">
                         <div className="w-12 h-12 rounded-full bg-[#eaf0fb]/70 border border-slate-300 flex items-center justify-center">
                           <Play className="w-5 h-5 text-white fill-white ml-0.5" />
