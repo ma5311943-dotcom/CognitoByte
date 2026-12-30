@@ -29,7 +29,7 @@ const TESTIMONIALS = [
 
 export function TestimonialsSection() {
   return (
-    <section className="section-padding bg-[#f1f5f9] border-t border-slate-200">
+    <section className="section-padding bg-[#dfe8fa] border-t border-slate-200">
       <div className="container-tight">
         <div className="text-center mb-12">
           <div className="label-tag mb-4 mx-auto w-fit bg-[#5d7cfa]/20 border-[#7b94ff]/35 text-brand-700">Testimonials</div>

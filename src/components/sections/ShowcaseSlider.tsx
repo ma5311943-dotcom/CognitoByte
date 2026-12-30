@@ -88,7 +88,7 @@ export function ShowcaseSlider() {
   const slide = SLIDES[current];
 
   return (
-    <section className="relative py-20 bg-[#f8fafc] overflow-hidden">
+    <section className="relative py-20 bg-[#eaf0fb] overflow-hidden">
       {/* Background radial glows */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-[#5d7cfa]/15 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 right-1/4 w-[500px] h-[500px] bg-[#7b6cf6]/15 rounded-full blur-[120px] pointer-events-none" />
@@ -201,7 +201,7 @@ export function ShowcaseSlider() {
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent pointer-events-none" />
 
                 {/* Floating pill badge on image */}
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between bg-[#f8fafc]/65 backdrop-blur-md border border-slate-200 rounded-xl px-4 py-2.5">
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between bg-[#eaf0fb]/65 backdrop-blur-md border border-slate-200 rounded-xl px-4 py-2.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                     <span className="text-xs font-semibold text-white tracking-wide">

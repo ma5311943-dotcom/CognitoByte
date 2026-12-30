@@ -34,7 +34,7 @@ export default async function ServicesPage() {
     <div className="pt-16">
       
       {/* Header */}
-      <section className="relative bg-[#f8fafc] py-24 px-4 overflow-hidden border-b border-gray-900">
+      <section className="relative bg-[#eaf0fb] py-24 px-4 overflow-hidden border-b border-gray-900">
         <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-brand-500/10 blur-3xl rounded-full pointer-events-none" />
         <div className="relative max-w-4xl mx-auto text-center">
           <div className="label-tag bg-white border-slate-200 text-brand-400 mb-6 mx-auto w-fit backdrop-blur-md shadow-sm">
@@ -50,7 +50,7 @@ export default async function ServicesPage() {
         </div>
       </section>
       {/* Services list */}
-      <section className="section-padding bg-[#f8fafc]">
+      <section className="section-padding bg-[#eaf0fb]">
         <div className="container-tight space-y-10">
           {services.map((service: any, i: number) => {
             const IconComponent = ICON_MAP[service.icon || "Zap"] || Zap;

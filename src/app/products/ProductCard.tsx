@@ -35,7 +35,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
 
   return (
     <div className="card group rounded-3xl overflow-hidden flex flex-col hover:shadow-[0_0_35px_rgba(79,110,247,0.22)] hover:border-brand-500/50 transition-all duration-300 hover:-translate-y-1.5 bg-white border border-slate-200 backdrop-blur-xl">
-      <div className="relative overflow-hidden bg-[#f8fafc]">
+      <div className="relative overflow-hidden bg-[#eaf0fb]">
         <Link href={`/products/${product.slug}`} className="block">
           {product.imageUrl ? (
             <div className="relative w-full h-48 overflow-hidden">

@@ -29,7 +29,7 @@ export function ProjectsGrid({ projects }: { projects: ProjectItem[] }) {
   const filtered =
     active === "all" ? projects : projects.filter((p) => p.category === active);
   return (
-    <section className="section-padding bg-[#f8fafc] min-h-[60vh]">
+    <section className="section-padding bg-[#eaf0fb] min-h-[60vh]">
       <div className="container-tight">
         <div className="flex flex-wrap gap-2.5 mb-12">
           {FILTERS.map((f) => (
@@ -59,7 +59,7 @@ export function ProjectsGrid({ projects }: { projects: ProjectItem[] }) {
                 href={`/projects/${project.slug}`}
                 className="card group overflow-hidden hover:border-brand-500/50 hover:shadow-[0_0_35px_rgba(79,110,247,0.22)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col h-full bg-white border border-slate-200 backdrop-blur-xl"
               >
-                <div className="relative aspect-video bg-[#f8fafc] overflow-hidden shrink-0">
+                <div className="relative aspect-video bg-[#eaf0fb] overflow-hidden shrink-0">
                   {project.imageUrl ? (
                     <Image
                       src={project.imageUrl}
@@ -83,7 +83,7 @@ export function ProjectsGrid({ projects }: { projects: ProjectItem[] }) {
                     </div>
                   )}
                   {project.category && (
-                    <span className="absolute top-3.5 left-3.5 text-xs font-bold bg-[#f8fafc]/80 backdrop-blur-md border border-brand-500/30 text-brand-700 px-3 py-1 rounded-full shadow-sm">
+                    <span className="absolute top-3.5 left-3.5 text-xs font-bold bg-[#eaf0fb]/80 backdrop-blur-md border border-brand-500/30 text-brand-700 px-3 py-1 rounded-full shadow-sm">
                       {CATEGORY_LABELS[project.category] || project.category}
                     </span>
                   )}

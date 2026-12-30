@@ -15,7 +15,7 @@ interface Props {
 }
 export function HeroSection({ hero }: Props) {
   return (
-    <section className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-[#f8fafc]">
+    <section className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-[#eaf0fb]">
       {/* Subtle lifted vertical wash + animated glowing mesh orbs in background */}
       <div className="absolute inset-0 bg-gradient-to-b from-indigo-50/70 via-transparent to-slate-100/60 pointer-events-none" />
       <div className="absolute inset-0 dot-pattern opacity-70" />

@@ -76,7 +76,7 @@ export default async function PricingPage() {
         </div>
       </section>
       {/* Plans */}
-      <section className="section-padding bg-[#f8fafc]">
+      <section className="section-padding bg-[#eaf0fb]">
         
         <div className="max-w-5xl mx-auto">
           
@@ -186,7 +186,7 @@ export default async function PricingPage() {
       </section>
 
       {/* FAQ */}
-      <section className="section-padding bg-[#f1f5f9] border-t border-white/5">
+      <section className="section-padding bg-[#dfe8fa] border-t border-white/5">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
             <div className="label-tag mb-4 mx-auto w-fit">FAQ</div>

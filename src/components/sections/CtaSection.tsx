@@ -3,7 +3,7 @@ import { ArrowRight, Calendar, Sparkles } from "lucide-react";
 
 export function CtaSection() {
   return (
-    <section className="relative py-20 px-4 bg-[#f8fafc] overflow-hidden border-t border-slate-200">
+    <section className="relative py-20 px-4 bg-[#eaf0fb] overflow-hidden border-t border-slate-200">
       {/* Background ambient radial glow spots */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-gradient-to-r from-[#5d7cfa]/20 via-[#7b6cf6]/15 to-[#9a75f7]/15 rounded-full blur-[140px] pointer-events-none" />
 

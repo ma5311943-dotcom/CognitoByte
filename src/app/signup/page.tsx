@@ -35,7 +35,7 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f8fafc] px-4 pt-20 pb-12 text-white">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#eaf0fb] px-4 pt-20 pb-12 text-white">
       <div className="pointer-events-none absolute top-1/4 left-1/2 h-[400px] w-[500px] -translate-x-1/2 rounded-full bg-brand-500/10 blur-[140px]" />
       <div className="pointer-events-none absolute bottom-0 left-0 h-[300px] w-[300px] rounded-full bg-indigo-500/10 blur-[120px]" />
       <div className="relative w-full max-w-md">

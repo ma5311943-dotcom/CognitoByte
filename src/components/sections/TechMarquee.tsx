@@ -17,10 +17,10 @@ const TECH_ITEMS = [
 
 export function TechMarquee() {
   return (
-    <div className="relative py-8 bg-[#f1f5f9] border-y border-slate-200 overflow-hidden">
+    <div className="relative py-8 bg-[#dfe8fa] border-y border-slate-200 overflow-hidden">
       {/* Side gradient fade masks */}
-      <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-r from-[#f1f5f9] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-l from-[#f1f5f9] to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-r from-[#dfe8fa] to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-l from-[#dfe8fa] to-transparent z-10 pointer-events-none" />
 
       <div className="flex w-max animate-shimmer" style={{ animation: "marquee 35s linear infinite" }}>
         {[...TECH_ITEMS, ...TECH_ITEMS, ...TECH_ITEMS].map((item, idx) => {

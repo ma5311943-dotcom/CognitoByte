@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="relative bg-[#f8fafc] py-20 px-4 overflow-hidden border-b border-gray-900">
+      <section className="relative bg-[#eaf0fb] py-20 px-4 overflow-hidden border-b border-gray-900">
         <div className="absolute top-0 right-1/4 w-[500px] h-[300px] bg-brand-500/10 blur-3xl rounded-full pointer-events-none" />
         <div className="relative max-w-4xl mx-auto">
           <Link
@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       )}
 
-      <section className="section-padding bg-[#f8fafc] text-gray-100">
+      <section className="section-padding bg-[#eaf0fb] text-gray-100">
         <div className="max-w-4xl mx-auto">
           {project.imageUrl && !videoEmbedUrl && !isDirectVideo && (
             <div className="relative aspect-video rounded-3xl overflow-hidden mb-12 shadow-2xl border border-slate-200">

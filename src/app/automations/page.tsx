@@ -46,7 +46,7 @@ export default async function AutomationsPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] pt-28 pb-24">
+    <div className="min-h-screen bg-[#eaf0fb] pt-28 pb-24">
       {/* Hero */}
       <section className="relative px-4 sm:px-6 lg:px-8 mb-20 overflow-hidden">
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#8b6ff7]/15 rounded-full blur-[120px] pointer-events-none" />
@@ -138,7 +138,7 @@ export default async function AutomationsPage() {
                   href={`/projects/${project.slug}`}
                   className="group bg-white border border-slate-200 rounded-3xl overflow-hidden hover:border-[#6f8dff]/55 hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 >
-                  <div className="relative aspect-[16/9] bg-[#f8fafc] overflow-hidden">
+                  <div className="relative aspect-[16/9] bg-[#eaf0fb] overflow-hidden">
                     {project.imageUrl ? (
                       <Image
                         src={project.imageUrl}
@@ -153,14 +153,14 @@ export default async function AutomationsPage() {
                     )}
                     {project.videoUrl && (
                       <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-                        <div className="w-12 h-12 rounded-full bg-[#f8fafc]/70 border border-slate-300 flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-full bg-[#eaf0fb]/70 border border-slate-300 flex items-center justify-center">
                           <Play className="w-5 h-5 text-white fill-white ml-0.5" />
                         </div>
                       </div>
                     )}
                     {project.category && (
                       <div className="absolute top-3 left-3">
-                        <span className="text-xs font-bold bg-[#f8fafc]/80 text-brand-700 border border-[#7b94ff]/35 px-3 py-1 rounded-full">
+                        <span className="text-xs font-bold bg-[#eaf0fb]/80 text-brand-700 border border-[#7b94ff]/35 px-3 py-1 rounded-full">
                           {CATEGORY_LABELS[project.category] || project.category}
                         </span>
                       </div>

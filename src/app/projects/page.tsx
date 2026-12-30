@@ -14,7 +14,7 @@ export default async function ProjectsPage() {
   return (
     <div className="pt-16">
       
-      <section className="relative bg-[#f8fafc] py-24 px-4 overflow-hidden border-b border-gray-900">
+      <section className="relative bg-[#eaf0fb] py-24 px-4 overflow-hidden border-b border-gray-900">
         <div className="absolute top-0 right-1/4 w-[500px] h-[300px] bg-brand-500/10 blur-3xl rounded-full pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-[400px] h-[200px] bg-indigo-500/10 blur-3xl rounded-full pointer-events-none" />
         

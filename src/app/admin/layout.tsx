@@ -32,7 +32,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f8fafc] flex items-center justify-center pt-16">
+      <div className="min-h-screen bg-[#eaf0fb] flex items-center justify-center pt-16">
         <div className="animate-spin w-8 h-8 border-2 border-brand-400 border-t-transparent rounded-full" />
       </div>
     );
@@ -41,13 +41,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (!user || user.role !== "admin") return null;
 
   return (
-    <div className={cn("bg-[#f8fafc] text-white pt-16 flex min-h-screen", !collapsed && "h-screen overflow-hidden")}>
+    <div className={cn("bg-[#eaf0fb] text-white pt-16 flex min-h-screen", !collapsed && "h-screen overflow-hidden")}>
       {!collapsed && (
         <div className="fixed inset-0 top-16 bg-black/60 z-20 md:hidden backdrop-blur-xs" onClick={() => setCollapsed(true)} />
       )}
       <aside
         className={cn(
-          "bg-[#f1f5f9]/95 border-r border-slate-200 backdrop-blur-2xl transition-all duration-200 z-30 flex flex-col overflow-hidden text-white shadow-2xl",
+          "bg-[#dfe8fa]/95 border-r border-slate-200 backdrop-blur-2xl transition-all duration-200 z-30 flex flex-col overflow-hidden text-white shadow-2xl",
           "fixed left-0 top-16 bottom-0",
           collapsed ? "w-16" : "w-60"
         )}
@@ -115,7 +115,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </button>
         </div>
       </aside>
-      <main className={cn("flex-1 min-w-0 transition-all duration-200 p-6 sm:p-8 overflow-y-auto h-full bg-[#f8fafc] text-white", collapsed && "ml-16", !collapsed && "ml-60")}>
+      <main className={cn("flex-1 min-w-0 transition-all duration-200 p-6 sm:p-8 overflow-y-auto h-full bg-[#eaf0fb] text-white", collapsed && "ml-16", !collapsed && "ml-60")}>
         {children}
       </main>
     </div>

@@ -14,7 +14,7 @@ interface ProductItem {
 export function ProductsPreview({ products }: { products: ProductItem[] }) {
   if (!products?.length) return null;
   return (
-    <section className="relative section-padding bg-[#f8fafc] overflow-hidden border-t border-slate-200">
+    <section className="relative section-padding bg-[#eaf0fb] overflow-hidden border-t border-slate-200">
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-[#8b6ff7]/15 rounded-full blur-[130px] pointer-events-none" />
 
       <div className="relative container-tight">
@@ -39,7 +39,7 @@ export function ProductsPreview({ products }: { products: ProductItem[] }) {
               href={`/products/${product.slug}`}
               className="card group rounded-3xl overflow-hidden hover:border-[#6f8dff]/55 hover:shadow-[0_0_35px_rgba(93,124,250,0.22)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col h-full bg-white border border-slate-200 backdrop-blur-xl"
             >
-              <div className="relative aspect-[16/9] bg-[#f8fafc] overflow-hidden shrink-0">
+              <div className="relative aspect-[16/9] bg-[#eaf0fb] overflow-hidden shrink-0">
                 {product.imageUrl ? (
                   <Image
                     src={product.imageUrl}

@@ -7,7 +7,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
 
 export function ServicesSection({ services }: { services: any[] }) {
   return (
-    <section className="relative section-padding bg-[#f8fafc] overflow-hidden">
+    <section className="relative section-padding bg-[#eaf0fb] overflow-hidden">
       {/* Ambient background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#5d7cfa]/15 rounded-full blur-[130px] pointer-events-none" />
 

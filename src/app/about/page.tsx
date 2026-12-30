@@ -54,7 +54,7 @@ const ABOUT = {
 
 export default function AboutPage() {
   return (
-    <div className="pt-20 bg-[#f8fafc] text-white min-h-screen">
+    <div className="pt-20 bg-[#eaf0fb] text-white min-h-screen">
       {/* Hero Section */}
       <section className="relative py-24 px-4 overflow-hidden">
         {/* Glow gradients */}
@@ -103,7 +103,7 @@ export default function AboutPage() {
       </section>
 
       {/* Story Section */}
-      <section className="section-padding bg-[#f1f5f9] border-y border-white/5 relative">
+      <section className="section-padding bg-[#dfe8fa] border-y border-white/5 relative">
         <div className="max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-4">
             Our Origins
@@ -122,7 +122,7 @@ export default function AboutPage() {
       </section>
 
       {/* Philosophy / Values Section */}
-      <section className="section-padding bg-[#f8fafc]">
+      <section className="section-padding bg-[#eaf0fb]">
         <div className="container-tight">
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-4">
@@ -157,7 +157,7 @@ export default function AboutPage() {
       <TeamSection />
 
       {/* Metrics Row */}
-      <section className="py-16 bg-[#f1f5f9] border-t border-white/5">
+      <section className="py-16 bg-[#dfe8fa] border-t border-white/5">
         <div className="container-tight">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[

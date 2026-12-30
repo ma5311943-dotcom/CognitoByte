@@ -9,7 +9,7 @@ const DEFAULT_STATS = [
 export function StatsSection({ stats }: Props) {
   const data = stats?.length ? stats : DEFAULT_STATS;
   return (
-    <section className="relative border-y border-slate-200 bg-white/90 backdrop-blur-xl overflow-hidden">
+    <section className="relative border-y border-slate-200 bg-[#eef3fc]/90 backdrop-blur-xl overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-r from-[#5d7cfa]/15 via-[#8b6ff7]/10 to-[#5d7cfa]/15 pointer-events-none" />
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">

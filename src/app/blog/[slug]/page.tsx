@@ -43,7 +43,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   return (
-    <div className="pt-20 bg-[#f8fafc] text-white min-h-screen">
+    <div className="pt-20 bg-[#eaf0fb] text-white min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -98,7 +98,7 @@ export default async function BlogPostPage({ params }: Props) {
         </section>
 
         {/* Article Body */}
-        <section className="section-padding bg-[#f1f5f9]">
+        <section className="section-padding bg-[#dfe8fa]">
           <div className="max-w-4xl mx-auto">
             {post.imageUrl && (
               <div className="relative aspect-video rounded-3xl overflow-hidden mb-12 shadow-2xl border border-slate-200">

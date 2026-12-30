@@ -113,7 +113,7 @@ export function ChatbotWidget() {
       >
         <div
           className={cn(
-            "rounded-3xl shadow-2xl border flex flex-col overflow-hidden backdrop-blur-2xl transition-all duration-300 bg-[#f1f5f9]/95 text-white",
+            "rounded-3xl shadow-2xl border flex flex-col overflow-hidden backdrop-blur-2xl transition-all duration-300 bg-[#dfe8fa]/95 text-white",
             isAdmin
               ? "border-indigo-500/30 shadow-indigo-500/20"
               : "border-slate-200 shadow-brand-500/20"

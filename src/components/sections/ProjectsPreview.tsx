@@ -16,7 +16,7 @@ interface ProjectItem {
 export function ProjectsPreview({ projects }: { projects: ProjectItem[] }) {
   if (!projects?.length) return null;
   return (
-    <section className="relative section-padding bg-[#f1f5f9] overflow-hidden border-t border-slate-200">
+    <section className="relative section-padding bg-[#dfe8fa] overflow-hidden border-t border-slate-200">
       <div className="absolute top-1/3 right-10 w-96 h-96 bg-[#5d7cfa]/15 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative container-tight">
@@ -37,7 +37,7 @@ export function ProjectsPreview({ projects }: { projects: ProjectItem[] }) {
               href={`/projects/${project.slug}`}
               className="group bg-white border border-slate-200 rounded-3xl overflow-hidden hover:border-[#6f8dff]/55 hover:shadow-[0_0_35px_rgba(93,124,250,0.22)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col h-full backdrop-blur-xl"
             >
-              <div className="relative aspect-[16/9] bg-[#f8fafc] overflow-hidden shrink-0">
+              <div className="relative aspect-[16/9] bg-[#eaf0fb] overflow-hidden shrink-0">
                 {project.imageUrl ? (
                   <Image
                     src={project.imageUrl}
@@ -53,14 +53,14 @@ export function ProjectsPreview({ projects }: { projects: ProjectItem[] }) {
                 {/* Play icon overlay for video projects */}
                 {project.videoUrl && (
                   <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/35 transition-colors duration-300">
-                    <div className="w-13 h-13 rounded-full bg-[#f8fafc]/65 backdrop-blur-md flex items-center justify-center group-hover:bg-[#5d7cfa] group-hover:scale-110 transition-all duration-300 shadow-xl border border-slate-300">
+                    <div className="w-13 h-13 rounded-full bg-[#eaf0fb]/65 backdrop-blur-md flex items-center justify-center group-hover:bg-[#5d7cfa] group-hover:scale-110 transition-all duration-300 shadow-xl border border-slate-300">
                       <Play className="w-5 h-5 text-white fill-white ml-0.5" />
                     </div>
                   </div>
                 )}
                 {project.category && (
                   <div className="absolute top-3.5 left-3.5">
-                    <span className="text-xs font-bold bg-[#f8fafc]/80 text-brand-700 border border-[#7b94ff]/35 px-3 py-1 rounded-full backdrop-blur-md shadow-sm">
+                    <span className="text-xs font-bold bg-[#eaf0fb]/80 text-brand-700 border border-[#7b94ff]/35 px-3 py-1 rounded-full backdrop-blur-md shadow-sm">
                       {CATEGORY_LABELS[project.category] || project.category}
                     </span>
                   </div>

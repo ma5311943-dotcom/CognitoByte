@@ -80,7 +80,7 @@ export default async function ServicePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="bg-[#f8fafc] py-20 px-4">
+      <section className="bg-[#eaf0fb] py-20 px-4">
         <div className="max-w-4xl mx-auto">
           <Link
             href="/services"
@@ -97,7 +97,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section-padding bg-[#f8fafc] text-gray-100">
+      <section className="section-padding bg-[#eaf0fb] text-gray-100">
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <div className="lg:col-span-2">

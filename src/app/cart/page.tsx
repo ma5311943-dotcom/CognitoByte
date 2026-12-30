@@ -71,7 +71,7 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-[#f8fafc] text-white min-h-screen">
+      <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-[#eaf0fb] text-white min-h-screen">
         <div className="max-w-2xl mx-auto text-center py-16">
           <div className="w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center mx-auto mb-6 shadow-xl">
             <ShoppingBag className="w-8 h-8 text-brand-400" />
@@ -89,7 +89,7 @@ export default function CartPage() {
   }
 
   return (
-    <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-[#f8fafc] text-white min-h-screen">
+    <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-[#eaf0fb] text-white min-h-screen">
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl sm:text-3xl font-black flex items-center gap-2 tracking-tight">
