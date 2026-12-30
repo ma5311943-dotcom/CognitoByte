@@ -1,8 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, Code2, Globe, Layers, Play, Zap, ShieldCheck, Smartphone } from "lucide-react";
 import { getProjectsFromDb, getServicesFromDb } from "@/lib/data";
 import { CATEGORY_LABELS, isDirectVideoUrl } from "@/lib/utils";
+import { SafeImage } from "@/components/ui/SafeImage";
 import type { Metadata } from "next";
 
 export const revalidate = 300;
@@ -60,16 +60,15 @@ export default async function WebDevPage() {
   return (
     <div className="min-h-screen bg-[#eaf0fb] pt-28 pb-24">
       {/* Hero */}
-      <section className="relative px-4 sm:px-6 lg:px-8 mb-20 overflow-hidden">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#5d7cfa]/15 rounded-full blur-[120px] pointer-events-none" />
+      <section className="relative px-4 sm:px-6 lg:px-8 mb-20">
         <div className="relative max-w-6xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 text-brand-700 bg-[#5d7cfa]/20 border border-[#7b94ff]/35 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-6">
+          <div className="inline-flex items-center gap-2 text-brand-700 bg-brand-50 border border-brand-200 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-6">
             <Code2 className="w-3.5 h-3.5" />
             Web Development
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight mb-6">
             Modern Websites &amp;{" "}
-            <span className="bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+            <span className="text-brand-600">
               Fullstack Web Apps
             </span>
           </h1>
@@ -95,10 +94,10 @@ export default async function WebDevPage() {
             return (
               <div
                 key={f.title}
-                className="bg-white border border-slate-200 rounded-2xl p-6 hover:border-[#6f8dff]/50 transition-all"
+                className="bg-white border border-slate-200 rounded-2xl p-6 hover:border-brand-300 hover:shadow-md transition-all"
               >
-                <div className="w-11 h-11 rounded-xl bg-[#5d7cfa]/20 border border-[#7b94ff]/35 flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5 text-brand-700" />
+                <div className="w-11 h-11 rounded-xl bg-brand-50 border border-brand-200 flex items-center justify-center mb-4">
+                  <Icon className="w-5 h-5 text-brand-600" />
                 </div>
                 <h2 className="text-slate-900 font-bold text-lg mb-2">{f.title}</h2>
                 <p className="text-slate-600 text-sm leading-relaxed">{f.desc}</p>
@@ -118,14 +117,14 @@ export default async function WebDevPage() {
                 <Link
                   key={service.slug}
                   href={`/services/${service.slug}`}
-                  className="bg-white border border-slate-200 rounded-2xl p-7 hover:border-[#6f8dff]/55 transition-all group"
+                  className="bg-white border border-slate-200 rounded-2xl p-7 hover:border-brand-300 hover:shadow-md transition-all group"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-[#5d7cfa]/20 border border-[#7b94ff]/35 flex items-center justify-center shrink-0">
-                      <Zap className="w-6 h-6 text-brand-700" />
+                    <div className="w-12 h-12 rounded-xl bg-brand-50 border border-brand-200 group-hover:bg-brand-600 flex items-center justify-center shrink-0 transition-colors">
+                      <Zap className="w-6 h-6 text-brand-600 group-hover:text-white transition-colors" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-700 transition-colors">
+                      <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-brand-600 transition-colors">
                         {service.title}
                       </h3>
                       <p className="text-slate-600 text-sm leading-relaxed">{service.shortDescription}</p>
@@ -148,7 +147,7 @@ export default async function WebDevPage() {
                 {webProjects.length} {webProjects.length === 1 ? "project" : "projects"} in this category
               </p>
             </div>
-            <Link href="/projects" className="text-brand-700 hover:text-brand-700 flex items-center gap-1.5 text-sm font-semibold">
+            <Link href="/projects" className="text-brand-600 hover:text-brand-700 flex items-center gap-1.5 text-sm font-semibold">
               All Projects <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -166,9 +165,9 @@ export default async function WebDevPage() {
                 <Link
                   key={project.slug}
                   href={`/projects/${project.slug}`}
-                  className="group bg-white border border-slate-200 rounded-3xl overflow-hidden hover:border-[#6f8dff]/55 hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                  className="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-brand-300 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 >
-                  <div className="relative aspect-[16/9] bg-[#eaf0fb] overflow-hidden">
+                  <div className="relative aspect-[16/9] bg-slate-100 overflow-hidden">
                     {project.videoUrl && isDirectVideoUrl(project.videoUrl) ? (
                       <video
                         src={project.videoUrl}
@@ -180,33 +179,36 @@ export default async function WebDevPage() {
                         poster={project.imageUrl || undefined}
                         className="absolute inset-0 w-full h-full object-cover"
                       />
-                    ) : {project.imageUrl ? (
-                      <Image
+                    ) : (
+                      <SafeImage
                         src={project.imageUrl}
                         alt={project.title}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        fallback={
+                          <div className="absolute inset-0 flex items-center justify-center bg-slate-900">
+                            <div className="text-brand-300/60 text-5xl font-black">
+                              {project.title?.[0] || "C"}
+                            </div>
+                          </div>
+                        }
                       />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-indigo-900/80 to-[#1b2238]">
-                        <div className="text-[#8ba5ff]/45 text-5xl font-black">{project.title[0]}</div>
-                      </div>
                     )}
                     {project.videoUrl && !isDirectVideoUrl(project.videoUrl) && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/20">
-                        <div className="w-12 h-12 rounded-full bg-[#eaf0fb]/70 border border-slate-300 flex items-center justify-center">
+                      <div className="absolute inset-0 flex items-center justify-center bg-slate-900/25">
+                        <div className="w-12 h-12 rounded-full bg-slate-900/75 border border-white/30 flex items-center justify-center">
                           <Play className="w-5 h-5 text-white fill-white ml-0.5" />
                         </div>
                       </div>
                     )}
                     <div className="absolute top-3 left-3">
-                      <span className="text-xs font-bold bg-[#eaf0fb]/80 text-brand-700 border border-[#7b94ff]/35 px-3 py-1 rounded-full">
+                      <span className="text-xs font-bold bg-white/95 text-brand-700 border border-brand-200 px-3 py-1 rounded-full shadow-sm">
                         {CATEGORY_LABELS[project.category] || "Web Development"}
                       </span>
                     </div>
                   </div>
                   <div className="p-6 flex flex-col flex-1">
-                    <h3 className="text-slate-900 font-bold text-lg mb-2 group-hover:text-brand-700 transition-colors line-clamp-1">
+                    <h3 className="text-slate-900 font-bold text-lg mb-2 group-hover:text-brand-600 transition-colors line-clamp-1">
                       {project.title}
                     </h3>
                     <p className="text-slate-600 text-sm leading-relaxed line-clamp-2 mb-5">
@@ -215,7 +217,7 @@ export default async function WebDevPage() {
                     {project.results?.length > 0 && (
                       <div className="mt-auto grid grid-cols-2 gap-2">
                         {project.results.slice(0, 2).map((r: { metric: string; label: string }, i: number) => (
-                          <div key={i} className="bg-[#5d7cfa]/15 border border-[#7b94ff]/25 rounded-xl px-2.5 py-2 text-center">
+                          <div key={i} className="bg-brand-50 border border-brand-100 rounded-xl px-2.5 py-2 text-center">
                             <p className="text-brand-700 font-bold text-sm truncate">{r.metric}</p>
                             <p className="text-slate-600 text-xs truncate">{r.label}</p>
                           </div>

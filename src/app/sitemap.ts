@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getServicesFromDb(),
     getProjectsFromDb(),
     getBlogPosts(),
-    findAllProducts(),
+    findAllProducts().catch(() => ({ products: [] })),
   ]);
   const serviceRoutes = services.map((s: any) => ({
     url: `${BASE_URL}/services/${s.slug}`,

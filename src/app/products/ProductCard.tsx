@@ -34,8 +34,8 @@ export function ProductCard({ product }: { product: ProductItem }) {
   };
 
   return (
-    <div className="card group rounded-3xl overflow-hidden flex flex-col hover:shadow-[0_0_35px_rgba(79,110,247,0.22)] hover:border-brand-500/50 transition-all duration-300 hover:-translate-y-1.5 bg-white border border-slate-200 backdrop-blur-xl">
-      <div className="relative overflow-hidden bg-[#eaf0fb]">
+    <div className="card group rounded-2xl overflow-hidden flex flex-col hover:shadow-lg hover:border-brand-300 transition-all duration-300 hover:-translate-y-1 bg-white border border-slate-200">
+      <div className="relative overflow-hidden bg-slate-100">
         <Link href={`/products/${product.slug}`} className="block">
           {product.imageUrl ? (
             <div className="relative w-full h-48 overflow-hidden">
@@ -46,7 +46,7 @@ export function ProductCard({ product }: { product: ProductItem }) {
               />
             </div>
           ) : (
-            <div className="w-full h-48 bg-gradient-to-br from-brand-950 to-gray-900 flex items-center justify-center text-brand-400/40">
+            <div className="w-full h-48 bg-slate-900 flex items-center justify-center text-brand-300/60">
               <ShoppingCart className="w-10 h-10" />
             </div>
           )}
@@ -54,17 +54,17 @@ export function ProductCard({ product }: { product: ProductItem }) {
       </div>
       <div className="p-6 flex-1 flex flex-col justify-between">
         <div>
-          <div className="flex items-center justify-between mb-3.5">
-            <span className="text-xs font-bold text-brand-700 bg-brand-500/15 border border-brand-500/30 px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+          <div className="flex items-center justify-between gap-2 mb-3.5">
+            <span className="text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-3 py-1 rounded-full uppercase tracking-wider truncate">
               {product.category}
             </span>
-            <span className="text-xl font-black font-mono text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">
+            <span className="text-xl font-black font-mono text-slate-900 shrink-0">
               ${product.price.toFixed(2)}
             </span>
           </div>
           <Link
             href={`/products/${product.slug}`}
-            className="font-bold text-lg mb-2 text-white group-hover:text-brand-700 transition-colors block line-clamp-1"
+            className="font-bold text-lg mb-2 text-slate-900 group-hover:text-brand-600 transition-colors block line-clamp-1"
           >
             {product.name}
           </Link>
@@ -75,15 +75,16 @@ export function ProductCard({ product }: { product: ProductItem }) {
         <div className="pt-4 mt-auto border-t border-slate-200 flex items-center justify-between">
           {user?.role !== "admin" && (
             <button
+              type="button"
               onClick={handleAddToCart}
-              className="btn-primary text-xs py-2 px-4 gap-1.5 shadow-md shadow-brand-500/20 active:scale-95 cursor-pointer"
+              className="btn-primary text-xs py-2 px-4 gap-1.5 active:scale-95 cursor-pointer"
             >
               <ShoppingCart className="w-3.5 h-3.5" /> Add to Cart
             </button>
           )}
           <Link
             href={`/products/${product.slug}`}
-            className="text-xs font-semibold text-brand-700 hover:text-brand-700 transition-colors ml-auto flex items-center gap-1 group-hover:translate-x-0.5"
+            className="text-xs font-semibold text-brand-600 hover:text-brand-700 transition-colors ml-auto flex items-center gap-1"
           >
             Details &rarr;
           </Link>

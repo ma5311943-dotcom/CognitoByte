@@ -33,7 +33,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (loading) {
     return (
       <div className="min-h-screen bg-[#eaf0fb] flex items-center justify-center pt-16">
-        <div className="animate-spin w-8 h-8 border-2 border-brand-400 border-t-transparent rounded-full" />
+        <div className="animate-spin w-8 h-8 border-2 border-brand-600 border-t-transparent rounded-full" />
       </div>
     );
   }
@@ -41,13 +41,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (!user || user.role !== "admin") return null;
 
   return (
-    <div className={cn("bg-[#eaf0fb] text-white pt-16 flex min-h-screen", !collapsed && "h-screen overflow-hidden")}>
+    <div className={cn("bg-[#eaf0fb] text-slate-900 pt-16 flex min-h-screen", !collapsed && "h-screen overflow-hidden")}>
       {!collapsed && (
-        <div className="fixed inset-0 top-16 bg-black/60 z-20 md:hidden backdrop-blur-xs" onClick={() => setCollapsed(true)} />
+        <div className="fixed inset-0 top-16 bg-slate-900/40 z-20 md:hidden backdrop-blur-sm" onClick={() => setCollapsed(true)} />
       )}
       <aside
         className={cn(
-          "bg-[#dfe8fa]/95 border-r border-slate-200 backdrop-blur-2xl transition-all duration-200 z-30 flex flex-col overflow-hidden text-white shadow-2xl",
+          "bg-white border-r border-slate-200 transition-all duration-200 z-30 flex flex-col overflow-hidden text-slate-900 shadow-sm",
           "fixed left-0 top-16 bottom-0",
           collapsed ? "w-16" : "w-60"
         )}
@@ -55,18 +55,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="p-4 flex items-center justify-between border-b border-slate-200">
           {!collapsed && (
             <span className="font-bold text-xs text-brand-700 uppercase tracking-wider flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
               Admin Portal
             </span>
           )}
           <button
+            type="button"
             onClick={() => setCollapsed(!collapsed)}
-            className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-600 hover:text-brand-700 transition-colors"
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors"
           >
             <ChevronLeft className={cn("w-4 h-4 transition-transform", collapsed && "rotate-180")} />
           </button>
         </div>
-        <nav className="flex-1 p-2 space-y-1 overflow-y-auto">
+        <nav className="flex-1 p-2 space-y-1 overflow-y-auto scrollbar-thin">
           {sidebarLinks.map((link) => {
             const Icon = link.icon;
             const isActive = pathname === link.href;
@@ -77,12 +79,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 className={cn(
                   "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all",
                   isActive
-                    ? "text-white bg-gradient-to-r from-brand-500/25 to-indigo-500/25 border border-brand-500/40 shadow-sm shadow-brand-500/20"
-                    : "text-slate-600 hover:text-brand-700 hover:bg-slate-100"
+                    ? "text-brand-700 bg-brand-50 border border-brand-200 shadow-sm"
+                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                 )}
                 title={collapsed ? link.label : undefined}
               >
-                <Icon className={cn("w-5 h-5 shrink-0", isActive ? "text-brand-700" : "text-slate-600")} />
+                <Icon className={cn("w-5 h-5 shrink-0", isActive ? "text-brand-600" : "text-slate-500")} />
                 {!collapsed && <span className="truncate">{link.label}</span>}
               </Link>
             );
@@ -94,20 +96,21 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             className={cn(
               "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all mb-1",
               pathname === "/admin/visits"
-                ? "text-white bg-gradient-to-r from-brand-500/25 to-indigo-500/25 border border-brand-500/40 shadow-sm"
-                : "text-slate-600 hover:text-brand-700 hover:bg-slate-100"
+                ? "text-brand-700 bg-brand-50 border border-brand-200 shadow-sm"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
             )}
             title="Visits"
           >
-            <Eye className="w-5 h-5 shrink-0" />
+            <Eye className={cn("w-5 h-5 shrink-0", pathname === "/admin/visits" ? "text-brand-600" : "text-slate-500")} />
             {!collapsed && <span className="truncate">Visits</span>}
           </Link>
           {!collapsed && (
-            <div className="px-3 py-2 text-xs text-slate-600 truncate font-mono">{user.email}</div>
+            <div className="px-3 py-2 text-xs text-slate-500 truncate font-mono">{user.email}</div>
           )}
           <button
+            type="button"
             onClick={logout}
-            className="flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+            className="flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-sm font-medium text-rose-600 hover:text-rose-700 hover:bg-rose-50 transition-colors"
             title="Logout"
           >
             <LogOut className="w-5 h-5 shrink-0" />
@@ -115,7 +118,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </button>
         </div>
       </aside>
-      <main className={cn("flex-1 min-w-0 transition-all duration-200 p-6 sm:p-8 overflow-y-auto h-full bg-[#eaf0fb] text-white", collapsed && "ml-16", !collapsed && "ml-60")}>
+      <main className={cn("flex-1 min-w-0 transition-all duration-200 p-6 sm:p-8 overflow-y-auto h-full bg-[#eaf0fb] text-slate-900", collapsed && "ml-16", !collapsed && "ml-60")}>
         {children}
       </main>
     </div>

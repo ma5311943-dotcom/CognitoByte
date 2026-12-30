@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowLeft, Calendar, Clock, Sparkles } from "lucide-react";
 import { getBlogPostBySlug } from "@/lib/data";
 import { formatDate } from "@/lib/utils";
+import { SafeImage } from "@/components/ui/SafeImage";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +43,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   return (
-    <div className="pt-20 bg-[#eaf0fb] text-white min-h-screen">
+    <div className="pt-20 bg-[#eaf0fb] text-slate-900 min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -63,12 +63,11 @@ export default async function BlogPostPage({ params }: Props) {
       />
       <article>
         {/* Article Header */}
-        <section className="relative py-16 px-4 border-b border-white/5 overflow-hidden">
-          <div className="absolute top-0 right-1/4 w-[400px] h-[300px] bg-brand-500/10 rounded-full blur-[140px] pointer-events-none -translate-y-1/2" />
+        <section className="relative py-16 px-4 border-b border-slate-200 overflow-hidden">
           <div className="max-w-4xl mx-auto relative z-10">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-slate-600 hover:text-brand-700 text-sm mb-8 transition-colors group"
+              className="inline-flex items-center gap-2 text-slate-600 hover:text-brand-600 text-sm mb-8 transition-colors group"
             >
               <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" /> Back to Blog
             </Link>
@@ -89,7 +88,7 @@ export default async function BlogPostPage({ params }: Props) {
                 </span>
               )}
               {post.category && (
-                <span className="bg-brand-500/10 border border-brand-500/20 text-brand-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                <span className="bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
                   {post.category}
                 </span>
               )}
@@ -101,23 +100,23 @@ export default async function BlogPostPage({ params }: Props) {
         <section className="section-padding bg-[#dfe8fa]">
           <div className="max-w-4xl mx-auto">
             {post.imageUrl && (
-              <div className="relative aspect-video rounded-3xl overflow-hidden mb-12 shadow-2xl border border-slate-200">
-                <Image src={post.imageUrl} alt={post.title} fill className="object-cover" />
+              <div className="relative aspect-video rounded-3xl overflow-hidden mb-12 shadow-lg border border-slate-200 bg-white">
+                <SafeImage src={post.imageUrl} alt={post.title} fill className="object-cover" />
               </div>
             )}
 
             {post.body ? (
-              <div className="space-y-6 text-slate-700 leading-relaxed text-base sm:text-lg">
+              <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-5 text-slate-700 leading-relaxed text-base sm:text-lg">
                 {post.body.split("\n\n").map((p: string, i: number) => {
                   if (p.startsWith("# "))
                     return (
-                      <h1 key={i} className="text-3xl font-extrabold text-white mt-10 mb-4 tracking-tight">
+                      <h1 key={i} className="text-3xl font-extrabold text-slate-900 mt-8 mb-3 tracking-tight">
                         {p.slice(2)}
                       </h1>
                     );
                   if (p.startsWith("## "))
                     return (
-                      <h2 key={i} className="text-2xl font-bold text-white mt-8 mb-3 tracking-tight">
+                      <h2 key={i} className="text-2xl font-bold text-slate-900 mt-8 mb-3 tracking-tight">
                         {p.slice(3)}
                       </h2>
                     );
@@ -131,7 +130,7 @@ export default async function BlogPostPage({ params }: Props) {
                     return (
                       <blockquote
                         key={i}
-                        className="border-l-4 border-brand-400 pl-4 py-1 italic text-slate-700 bg-slate-100 rounded-r-xl my-6"
+                        className="border-l-4 border-brand-500 pl-4 py-2 italic text-slate-700 bg-brand-50/60 rounded-r-xl my-6"
                       >
                         {p.slice(2)}
                       </blockquote>
@@ -143,35 +142,32 @@ export default async function BlogPostPage({ params }: Props) {
                       </li>
                     );
                   return (
-                    <p key={i} className="text-slate-700 leading-relaxed mb-4">
+                    <p key={i} className="text-slate-700 leading-relaxed">
                       {p}
                     </p>
                   );
                 })}
               </div>
             ) : (
-              <p className="text-slate-500 italic">Content coming soon.</p>
+              <p className="text-slate-600 italic">Content coming soon.</p>
             )}
 
             {/* Bottom Callout */}
-            <div className="mt-16 p-8 sm:p-10 bg-gradient-to-b from-gray-900/90 via-gray-900/50 to-[#14192b]/90 border border-slate-200 rounded-3xl text-white text-center shadow-2xl relative overflow-hidden backdrop-blur-xl">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
-              <div className="relative z-10">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-4 border border-slate-200">
-                  <Sparkles className="w-3.5 h-3.5 text-brand-400" />
-                  Free Automation Blueprint
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-black mb-3 text-slate-900">Ready to automate your operations?</h3>
-                <p className="text-slate-600 mb-6 max-w-lg mx-auto text-sm sm:text-base">
-                  Book a free 30-minute discovery call and let&apos;s map out your high-ROI workflows.
-                </p>
-                <Link
-                  href="/contact"
-                  className="btn-primary inline-flex px-8 py-3.5"
-                >
-                  Book Discovery Call
-                </Link>
+            <div className="mt-12 p-8 sm:p-10 bg-dark-950 border border-slate-800 rounded-3xl text-white text-center shadow-xl">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-4 border border-slate-700">
+                <Sparkles className="w-3.5 h-3.5 text-brand-400" />
+                Free Automation Blueprint
               </div>
+              <h3 className="text-2xl sm:text-3xl font-black mb-3 text-white">Ready to automate your operations?</h3>
+              <p className="text-slate-300 mb-6 max-w-lg mx-auto text-sm sm:text-base">
+                Book a free 30-minute discovery call and let&apos;s map out your high-ROI workflows.
+              </p>
+              <Link
+                href="/contact"
+                className="btn-primary inline-flex px-8 py-3.5"
+              >
+                Book Discovery Call
+              </Link>
             </div>
           </div>
         </section>

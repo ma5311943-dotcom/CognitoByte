@@ -9,16 +9,15 @@ const DEFAULT_STATS = [
 export function StatsSection({ stats }: Props) {
   const data = stats?.length ? stats : DEFAULT_STATS;
   return (
-    <section className="relative border-y border-slate-200 bg-[#eef3fc]/90 backdrop-blur-xl overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-r from-[#5d7cfa]/15 via-[#8b6ff7]/10 to-[#5d7cfa]/15 pointer-events-none" />
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <section className="relative border-y border-slate-200 bg-white overflow-hidden">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
           {data.map((stat, i) => (
             <div key={i} className="text-center py-4 sm:py-0 group">
-              <p className="text-5xl sm:text-6xl font-black bg-gradient-to-r from-brand-700 via-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2 transition-transform duration-300 group-hover:scale-110 inline-block">
+              <p className="text-5xl sm:text-6xl font-black text-brand-600 mb-2 transition-transform duration-300 group-hover:scale-105 inline-block">
                 {stat.value}
               </p>
-              <p className="text-xs sm:text-sm font-bold text-slate-600 uppercase tracking-widest group-hover:text-brand-700 transition-colors">
+              <p className="text-xs sm:text-sm font-bold text-slate-600 uppercase tracking-widest group-hover:text-slate-900 transition-colors">
                 {stat.label}
               </p>
             </div>

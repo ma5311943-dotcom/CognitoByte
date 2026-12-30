@@ -38,9 +38,23 @@ const HERO = {
 };
 
 export default async function HomePage() {
-  const services = await getServicesFromDb();
-  const projects = await getProjectsFromDb();
-  const { products } = await findAllProducts(undefined, undefined, 1, 3);
+  const [services, projects, products] = await Promise.all([
+    getServicesFromDb(),
+    getProjectsFromDb(),
+    findAllProducts(undefined, undefined, 1, 3)
+      .then((res) =>
+        res.products.map((p: any) => ({
+          name: String(p.name || ""),
+          slug: String(p.slug || ""),
+          description: String(p.description || ""),
+          price: Number(p.price) || 0,
+          category: String(p.category || ""),
+          imageUrl: p.imageUrl ? String(p.imageUrl) : undefined,
+        }))
+      )
+      .catch(() => []),
+  ]);
+
   return (
     <>
       <HeroSection hero={HERO} />
@@ -49,7 +63,7 @@ export default async function HomePage() {
       <ShowcaseSlider />
       <ServicesSection services={services} />
       <ProjectsPreview projects={projects.slice(0, 3)} />
-      <ProductsPreview products={products as unknown as Array<{ name: string; slug: string; description: string; price: number; category: string; imageUrl?: string }>} />
+      <ProductsPreview products={products} />
       <TestimonialsSection />
       <CtaSection />
     </>

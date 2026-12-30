@@ -6,7 +6,7 @@ const TEAM = [
     role: "Networking Expert",
     bio: "Designs and secures the network and server infrastructure behind our client deployments.",
     icon: Network,
-    accent: "from-cyan-400 to-blue-500",
+    accent: "bg-cyan-600",
     skills: ["Networking", "Infrastructure", "Security"],
   },
   {
@@ -14,7 +14,7 @@ const TEAM = [
     role: "Full-Stack Web App Developer",
     bio: "Ships production web applications with Next.js 14, React, the MERN stack, and TypeScript.",
     icon: Code2,
-    accent: "from-brand-400 to-indigo-500",
+    accent: "bg-brand-600",
     skills: ["Next.js 14", "React", "MERN"],
   },
   {
@@ -22,7 +22,7 @@ const TEAM = [
     role: "Automation Expert & Engineer",
     bio: "Builds n8n pipelines, AI agents, and API integrations that remove manual work for good.",
     icon: Workflow,
-    accent: "from-violet-400 to-fuchsia-500",
+    accent: "bg-indigo-600",
     skills: ["n8n", "AI Agents", "APIs"],
   },
   {
@@ -30,7 +30,7 @@ const TEAM = [
     role: "Graphic Designer",
     bio: "Crafts the brand identities, UI graphics, and visual assets used across our products.",
     icon: Palette,
-    accent: "from-amber-400 to-orange-500",
+    accent: "bg-amber-600",
     skills: ["Branding", "UI Design", "Graphics"],
   },
 ];
@@ -45,12 +45,10 @@ function initials(name: string) {
 
 export function TeamSection() {
   return (
-    <section className="section-padding bg-[#dfe8fa] border-y border-white/5">
+    <section className="section-padding bg-[#dfe8fa] border-y border-slate-200">
       <div className="container-tight">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-4">
-            Our Team
-          </div>
+          <div className="label-tag mb-4 mx-auto w-fit">Our Team</div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3 tracking-tight">
             The People Behind CognitoByte
           </h2>
@@ -65,20 +63,20 @@ export function TeamSection() {
             return (
               <div
                 key={member.name}
-                className="group bg-white border border-slate-200 rounded-2xl p-6 text-center hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl hover:shadow-brand-500/10 backdrop-blur-md"
+                className="group bg-white border border-slate-200 rounded-2xl p-6 text-center hover:border-brand-300 hover:-translate-y-1 transition-all duration-300 hover:shadow-lg"
               >
                 <div className="relative mx-auto mb-5 h-16 w-16">
                   <div
-                    className={`flex h-full w-full items-center justify-center rounded-2xl bg-gradient-to-br ${member.accent} text-xl font-black text-white shadow-lg`}
+                    className={`flex h-full w-full items-center justify-center rounded-2xl ${member.accent} text-xl font-black text-white shadow-sm`}
                   >
                     {initials(member.name)}
                   </div>
-                  <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-[#eaf0fb]">
-                    <Icon className="h-3.5 w-3.5 text-brand-400" />
+                  <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white shadow-sm">
+                    <Icon className="h-3.5 w-3.5 text-brand-600" />
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-slate-900 transition-colors group-hover:text-brand-700">
+                <h3 className="text-lg font-bold text-slate-900 transition-colors group-hover:text-brand-600">
                   {member.name}
                 </h3>
                 <p className="mt-1 mb-3 text-xs font-semibold uppercase tracking-wider text-brand-700">
@@ -90,7 +88,7 @@ export function TeamSection() {
                   {member.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700"
+                      className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700"
                     >
                       {skill}
                     </span>

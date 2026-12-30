@@ -36,11 +36,11 @@ export default async function ProductDetailPage({ params }: Props) {
           getAverageRating(productId),
         ]);
         reviews = reviewDocs.map((r: any) => ({
-          _id: r._id.toString(),
-          userName: r.userName,
-          rating: r.rating,
-          comment: r.comment,
-          createdAt: r.createdAt.toISOString(),
+          _id: r._id?.toString?.() ?? "",
+          userName: r.userName || "Customer",
+          rating: Number(r.rating) || 5,
+          comment: r.comment || "",
+          createdAt: r.createdAt ? new Date(r.createdAt).toISOString() : new Date().toISOString(),
         }));
         avgRating = summary.rating;
         reviewCount = summary.count;

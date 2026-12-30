@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { getProjectsFromDb } from "@/lib/data";
 import { ProjectsGrid } from "./ProjectsGrid";
+
 export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Projects",
   description: "Portfolio of AI automation projects built by CognitoByte.",
@@ -9,18 +11,15 @@ export const metadata: Metadata = {
     canonical: "/projects",
   },
 };
+
 export default async function ProjectsPage() {
   const projects = await getProjectsFromDb();
   return (
     <div className="pt-16">
-      
-      <section className="relative bg-[#eaf0fb] py-24 px-4 overflow-hidden border-b border-gray-900">
-        <div className="absolute top-0 right-1/4 w-[500px] h-[300px] bg-brand-500/10 blur-3xl rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 left-1/4 w-[400px] h-[200px] bg-indigo-500/10 blur-3xl rounded-full pointer-events-none" />
-        
+      <section className="relative bg-[#dfe8fa] py-24 px-4 overflow-hidden border-b border-slate-200">
         <div className="relative max-w-4xl mx-auto text-center">
-          <div className="label-tag bg-white border-slate-200 text-brand-400 mb-6 mx-auto w-fit backdrop-blur-md shadow-sm shadow-brand-500/10">
-            Portfolio & Case Studies
+          <div className="label-tag mb-6 mx-auto w-fit">
+            Portfolio &amp; Case Studies
           </div>
           <h1 className="text-5xl sm:text-6xl font-black text-slate-900 mb-5 tracking-tight">
             Our Work
@@ -30,7 +29,15 @@ export default async function ProjectsPage() {
           </p>
         </div>
       </section>
-      {projects.length ? <ProjectsGrid projects={projects} /> : <p className="py-24 text-center text-slate-500">Data is currently unavailable. Please try again later.</p>}
+      {projects.length ? (
+        <ProjectsGrid projects={projects} />
+      ) : (
+        <div className="py-24 px-4 bg-[#eaf0fb]">
+          <p className="max-w-xl mx-auto py-16 text-center text-slate-600 bg-white rounded-2xl border border-slate-200 shadow-sm">
+            Data is currently unavailable. Please try again later.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

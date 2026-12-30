@@ -1,9 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useDispatch } from "react-redux";
 import { addItem } from "@/store/cartSlice";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { apiFetch, getErrorMessage, isAbortError } from "@/lib/api-client";
 import toast from "react-hot-toast";
 import { ArrowLeft, ShoppingCart, Zap, Heart, Star, Send } from "lucide-react";
 
@@ -43,6 +44,7 @@ export function ProductDetailClient({
   const dispatch = useDispatch();
   const { user } = useAuth();
   const [inWishlist, setInWishlist] = useState(false);
+  const [togglingWishlist, setTogglingWishlist] = useState(false);
 
   // Reviews state
   const [reviews, setReviews] = useState<Review[]>(initialReviews);
@@ -51,6 +53,30 @@ export function ProductDetailClient({
   const [newRating, setNewRating] = useState(5);
   const [newComment, setNewComment] = useState("");
   const [submittingReview, setSubmittingReview] = useState(false);
+
+  useEffect(() => {
+    if (!user) {
+      setInWishlist(false);
+      return;
+    }
+    const controller = new AbortController();
+    apiFetch<{ wishlist?: Array<{ _id: string }> }>("/api/wishlist", {
+      signal: controller.signal,
+    })
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        const exists = Array.isArray(data.wishlist)
+          ? data.wishlist.some((item) => item._id === product._id)
+          : false;
+        setInWishlist(exists);
+      })
+      .catch((err) => {
+        if (!isAbortError(err)) {
+          // Non-fatal check
+        }
+      });
+    return () => controller.abort();
+  }, [user, product._id]);
 
   const handleAddToCart = () => {
     dispatch(
@@ -70,23 +96,28 @@ export function ProductDetailClient({
       toast.error("Please sign in to save items to your wishlist");
       return;
     }
+    if (togglingWishlist) return;
 
+    setTogglingWishlist(true);
     try {
       if (inWishlist) {
-        await fetch(`/api/wishlist?productId=${product._id}`, { method: "DELETE" });
+        await apiFetch(`/api/wishlist?productId=${encodeURIComponent(product._id)}`, {
+          method: "DELETE",
+        });
         setInWishlist(false);
         toast.success("Removed from wishlist");
       } else {
-        await fetch("/api/wishlist", {
+        await apiFetch("/api/wishlist", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ productId: product._id }),
         });
         setInWishlist(true);
         toast.success("Saved to wishlist!");
       }
-    } catch {
-      toast.error("Failed to update wishlist");
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Failed to update wishlist"));
+    } finally {
+      setTogglingWishlist(false);
     }
   };
 
@@ -103,63 +134,67 @@ export function ProductDetailClient({
 
     setSubmittingReview(true);
     try {
-      const res = await fetch(`/api/products/${slug}/reviews`, {
+      const data = await apiFetch<{
+        success?: boolean;
+        rating?: number;
+        count?: number;
+        error?: string;
+      }>(`/api/products/${slug}/reviews`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ rating: newRating, comment: newComment }),
+        body: JSON.stringify({ rating: newRating, comment: newComment.trim() }),
       });
-      const data = await res.json();
-      if (res.ok && data.success) {
+
+      if (data.success) {
         toast.success("Review submitted!");
         setNewComment("");
-        setAvgRating(data.rating);
-        setReviewCount(data.count);
-        // Refresh reviews list
-        const revRes = await fetch(`/api/products/${slug}/reviews`);
-        if (revRes.ok) {
-          const revData = await revRes.json();
+        if (typeof data.rating === "number") setAvgRating(data.rating);
+        if (typeof data.count === "number") setReviewCount(data.count);
+        try {
+          const revData = await apiFetch<{ reviews?: Review[] }>(`/api/products/${slug}/reviews`);
           setReviews(revData.reviews || []);
+        } catch {
+          // Keep optimistic rating/count even if refresh fails
         }
       } else {
         toast.error(data.error || "Failed to submit review");
       }
-    } catch {
-      toast.error("Failed to submit review");
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Failed to submit review"));
     } finally {
       setSubmittingReview(false);
     }
   };
 
   return (
-    <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-[#eaf0fb] text-white min-h-screen">
+    <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-[#eaf0fb] text-slate-900 min-h-screen">
       <div className="max-w-4xl mx-auto space-y-8">
         <Link
           href="/products"
-          className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-brand-700 transition-colors group"
+          className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-brand-600 transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" /> Back to products
         </Link>
 
         {/* Product Details Card */}
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl">
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-lg">
           {product.imageUrl && (
-            <div className="relative w-full h-64 sm:h-80 rounded-2xl overflow-hidden mb-6 border border-slate-200">
+            <div className="relative w-full h-64 sm:h-80 rounded-2xl overflow-hidden mb-6 border border-slate-200 bg-slate-100">
               <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover" />
             </div>
           )}
           <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-brand-700 bg-brand-500/10 border border-brand-500/20 px-2.5 py-1 rounded-full uppercase tracking-wider">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-1 rounded-full uppercase tracking-wider">
                   {product.category}
                 </span>
-                <div className="flex items-center gap-1 text-amber-400 text-xs font-bold">
-                  <Star className="w-4 h-4 fill-amber-400" /> {avgRating} ({reviewCount} reviews)
+                <div className="flex items-center gap-1 text-amber-600 text-xs font-bold">
+                  <Star className="w-4 h-4 fill-amber-400 text-amber-400" /> {avgRating} ({reviewCount} reviews)
                 </div>
               </div>
               <h1 className="text-2xl sm:text-3xl font-black mt-3 text-slate-900 tracking-tight">{product.name}</h1>
             </div>
-            <div className="text-3xl font-black font-mono text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-indigo-300">
+            <div className="text-3xl font-black font-mono text-brand-600">
               ${product.price.toFixed(2)}
             </div>
           </div>
@@ -168,16 +203,18 @@ export function ProductDetailClient({
 
           <div className="flex flex-wrap items-center gap-3">
             {user?.role !== "admin" && (
-              <button onClick={handleAddToCart} className="btn-primary text-sm py-2.5 px-6 gap-2">
+              <button type="button" onClick={handleAddToCart} className="btn-primary text-sm py-2.5 px-6 gap-2">
                 <ShoppingCart className="w-4 h-4" /> Add to Cart
               </button>
             )}
             <button
+              type="button"
               onClick={handleWishlistToggle}
-              className={`p-2.5 px-4 rounded-xl border transition-all flex items-center gap-2 text-sm font-medium ${
+              disabled={togglingWishlist}
+              className={`p-2.5 px-4 rounded-xl border transition-all flex items-center gap-2 text-sm font-medium cursor-pointer disabled:opacity-60 ${
                 inWishlist
-                  ? "bg-rose-500/10 border-rose-500/30 text-rose-400"
-                  : "bg-slate-100 border-slate-200 hover:bg-slate-100 text-slate-700"
+                  ? "bg-rose-50 border-rose-200 text-rose-600"
+                  : "bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700"
               }`}
             >
               <Heart className={`w-5 h-5 ${inWishlist ? "fill-rose-500 text-rose-500" : ""}`} />
@@ -186,15 +223,15 @@ export function ProductDetailClient({
           </div>
 
           <p className="flex items-center gap-2 text-xs text-slate-600 mt-6 pt-4 border-t border-slate-200">
-            <Zap className="w-4 h-4 text-brand-400 shrink-0" /> Instant access after purchase — zero wait time, delivered directly to your account.
+            <Zap className="w-4 h-4 text-brand-600 shrink-0" /> Instant access after purchase — zero wait time, delivered directly to your account.
           </p>
         </div>
 
         {/* Customer Reviews Section */}
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 backdrop-blur-xl shadow-2xl">
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-6 shadow-lg">
           <div className="flex items-center justify-between border-b border-slate-200 pb-4">
             <div>
-              <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <h2 className="text-xl font-bold text-slate-900">
                 Customer Reviews
               </h2>
               <p className="text-xs text-slate-600 mt-0.5">
@@ -202,8 +239,8 @@ export function ProductDetailClient({
               </p>
             </div>
             <div className="text-right">
-              <div className="flex items-center gap-1 text-amber-400 font-bold text-lg">
-                <Star className="w-5 h-5 fill-amber-400" /> {avgRating} / 5
+              <div className="flex items-center gap-1 text-amber-600 font-bold text-lg">
+                <Star className="w-5 h-5 fill-amber-400 text-amber-400" /> {avgRating} / 5
               </div>
               <span className="text-xs text-slate-500">{reviewCount} total reviews</span>
             </div>
@@ -211,7 +248,7 @@ export function ProductDetailClient({
 
           {/* Add Review Form */}
           {user ? (
-            <form onSubmit={handleReviewSubmit} className="bg-slate-100 p-5 rounded-2xl space-y-3 border border-slate-200">
+            <form onSubmit={handleReviewSubmit} className="bg-slate-50 p-5 rounded-2xl space-y-3 border border-slate-200">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">Write a Review</h3>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-slate-600">Rating:</span>
@@ -221,11 +258,12 @@ export function ProductDetailClient({
                       key={star}
                       type="button"
                       onClick={() => setNewRating(star)}
+                      aria-label={`Rate ${star} stars`}
                       className="p-1 hover:scale-110 transition-transform"
                     >
                       <Star
                         className={`w-5 h-5 ${
-                          star <= newRating ? "text-amber-400 fill-amber-400" : "text-gray-600"
+                          star <= newRating ? "text-amber-400 fill-amber-400" : "text-slate-300"
                         }`}
                       />
                     </button>
@@ -238,34 +276,34 @@ export function ProductDetailClient({
                 placeholder="Share your experience with this automation template..."
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
-                className="w-full p-3 text-sm rounded-xl bg-black/40 border border-slate-200 text-white placeholder:text-slate-500 focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 focus:outline-none"
+                className="w-full p-3 text-sm rounded-xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 focus:outline-none"
               />
               <div className="flex justify-end">
-                <button type="submit" disabled={submittingReview} className="btn-primary text-xs py-2 px-4 gap-1.5">
+                <button type="submit" disabled={submittingReview} className="btn-primary text-xs py-2 px-4 gap-1.5 disabled:opacity-60">
                   <Send className="w-3.5 h-3.5" /> {submittingReview ? "Submitting..." : "Submit Review"}
                 </button>
               </div>
             </form>
           ) : (
-            <div className="p-4 bg-slate-100 rounded-2xl text-center text-xs text-slate-600 border border-white/5">
-              Please <Link href="/login" className="text-brand-400 underline font-semibold">Sign In</Link> to post a review.
+            <div className="p-4 bg-slate-50 rounded-2xl text-center text-xs text-slate-600 border border-slate-200">
+              Please <Link href={`/login?redirect=${encodeURIComponent(`/products/${slug}`)}`} className="text-brand-600 underline font-semibold">Sign In</Link> to post a review.
             </div>
           )}
 
           {/* Reviews List */}
-          <div className="space-y-4 divide-y divide-white/5">
+          <div className="space-y-4 divide-y divide-slate-100">
             {reviews.length === 0 ? (
               <p className="text-sm text-slate-600 py-2">No customer reviews yet. Be the first to leave a review!</p>
             ) : (
               reviews.map((rev) => (
                 <div key={rev._id} className="pt-4 first:pt-0 space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-sm text-white">{rev.userName}</span>
+                    <span className="font-semibold text-sm text-slate-900">{rev.userName}</span>
                     <span className="text-[11px] text-slate-500">{new Date(rev.createdAt).toLocaleDateString()}</span>
                   </div>
-                  <div className="flex gap-0.5 text-amber-400">
+                  <div className="flex gap-0.5">
                     {[1, 2, 3, 4, 5].map((s) => (
-                      <Star key={s} className={`w-3.5 h-3.5 ${s <= rev.rating ? "fill-amber-400" : "text-gray-700"}`} />
+                      <Star key={s} className={`w-3.5 h-3.5 ${s <= rev.rating ? "text-amber-400 fill-amber-400" : "text-slate-200"}`} />
                     ))}
                   </div>
                   <p className="text-sm text-slate-700 pt-1">{rev.comment}</p>

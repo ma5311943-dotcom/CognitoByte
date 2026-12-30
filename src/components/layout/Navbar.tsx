@@ -4,10 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import type { RootState } from "@/store/store";
-import { STORAGE_KEY } from "@/store/store";
-import { clearCart } from "@/store/cartSlice";
 import { Menu, X, LogIn, ShoppingCart, LogOut, LayoutDashboard, Package, ChevronDown } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
 import { VisitCounter } from "@/components/layout/VisitCounter";
@@ -31,18 +29,14 @@ interface NavbarProps {
   onCartOpen: () => void;
 }
 
-export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
+export function Navbar({ onCartOpen }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
-  const { user, loading } = useAuth();
-  const dispatch = useDispatch();
+  const { user, loading, logout } = useAuth();
   const cartCount = useSelector((s: RootState) => s.cart.items.reduce((sum, i) => sum + i.quantity, 0));
 
   const handleLogout = async () => {
-    await fetch("/api/auth/me", { method: "DELETE" });
-    dispatch(clearCart());
-    try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
-    window.location.href = "/";
+    await logout();
   };
 
   useEffect(() => {
@@ -61,12 +55,12 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 shadow-sm transition-all duration-300">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-3 items-center h-16">
             {/* Logo — left col */}
             <div className="flex items-center gap-2.5 min-w-0">
-              <Link href="/" className="flex items-center hover:scale-105 transition-transform duration-200">
+              <Link href="/" className="flex items-center hover:opacity-90 transition-opacity duration-200">
                 <Logo variant="dark" />
               </Link>
               <VisitCounter className="hidden md:inline-flex" />
@@ -88,8 +82,8 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
                   Services
                   <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" />
                 </button>
-                <div className="absolute left-0 top-full pt-2 w-60 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
-                  <div className="bg-white border border-slate-200 rounded-2xl p-2 shadow-xl shadow-slate-200/60">
+                <div className="absolute left-0 top-full pt-2 w-60 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200 z-50">
+                  <div className="bg-white border border-slate-200 rounded-2xl p-2 shadow-xl shadow-slate-900/10">
                     {servicesDropdown.map((item) => (
                       <Link
                         key={item.href}
@@ -139,7 +133,11 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
                       Dashboard
                     </Link>
                   )}
-                  <button onClick={handleLogout} className="btn-ghost text-xs py-1.5 px-3 text-red-400 hover:bg-red-500/10 hover:text-red-300">
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="btn-ghost text-xs py-1.5 px-3 text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                  >
                     Logout
                   </button>
                 </>
@@ -150,26 +148,27 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
               )}
               {user?.role !== "admin" && (
                 <button
+                  type="button"
                   onClick={onCartOpen}
                   className="relative p-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-all cursor-pointer"
                   aria-label="Cart"
                 >
                   <ShoppingCart className="w-5 h-5" />
                   {cartCount > 0 && (
-                    <span className="absolute -top-0.5 -right-0.5 bg-gradient-to-r from-brand-500 to-indigo-600 text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center shadow-lg shadow-brand-500/50 animate-pulse">
+                    <span className="absolute -top-0.5 -right-0.5 bg-brand-600 text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center shadow-sm">
                       {cartCount}
                     </span>
                   )}
                 </button>
               )}
               {user?.role !== "admin" && (
-                <Link href="/contact" className="btn-primary text-xs py-2 px-4 shadow-md">
+                <Link href="/contact" className="btn-primary text-xs py-2 px-4 shadow-sm">
                   Get Started
                 </Link>
               )}
             </div>
 
-            {/* Mobile right — cart, and for users logout/admin outside the hamburger */}
+            {/* Mobile right */}
             <div className="flex lg:hidden items-center justify-end gap-1 col-start-3">
               {!loading && user?.role === "admin" && (
                 <Link href="/admin" className="p-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-slate-900" aria-label="Dashboard">
@@ -177,19 +176,25 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
                 </Link>
               )}
               {!loading && user && (
-                <button onClick={handleLogout} className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50" aria-label="Logout">
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50"
+                  aria-label="Logout"
+                >
                   <LogOut className="w-4 h-4" /> Logout
                 </button>
               )}
               {user?.role !== "admin" && (
                 <button
+                  type="button"
                   onClick={onCartOpen}
                   className="relative p-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                   aria-label="Cart"
                 >
                   <ShoppingCart className="w-5 h-5" />
                   {cartCount > 0 && (
-                    <span className="absolute -top-0.5 -right-0.5 bg-brand-500 text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
+                    <span className="absolute -top-0.5 -right-0.5 bg-brand-600 text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">
                       {cartCount}
                     </span>
                   )}
@@ -201,6 +206,7 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
                 </Link>
               )}
               <button
+                type="button"
                 onClick={() => setIsOpen(!isOpen)}
                 className="p-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                 aria-label="Toggle menu"
@@ -209,13 +215,12 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
               </button>
             </div>
           </div>
-
         </nav>
       </header>
       {isOpen && (
         <>
-          <div className="fixed inset-0 top-16 z-40 lg:hidden bg-black/60 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
-          <div className="fixed left-0 right-0 top-16 z-50 lg:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 py-5 px-6 animate-fade-in max-h-[calc(100vh-4rem)] overflow-y-auto flex flex-col items-start gap-1 shadow-xl">
+          <div className="fixed inset-0 top-16 z-40 lg:hidden bg-slate-900/50 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
+          <div className="fixed left-0 right-0 top-16 z-50 lg:hidden bg-white border-b border-slate-200 py-5 px-6 animate-fade-in max-h-[calc(100vh-4rem)] overflow-y-auto flex flex-col items-start gap-1 shadow-xl">
             {[
               { href: "/services", label: "Services" },
               { href: "/automations", label: "Automations" },
@@ -235,15 +240,15 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
                 {link.label}
               </Link>
             ))}
-            <div className="pt-4 flex flex-col items-start gap-2.5 border-t border-white/10 mt-2 w-full">
+            <div className="pt-4 flex flex-col items-start gap-2.5 border-t border-slate-200 mt-2 w-full">
               <VisitCounter />
               {!loading && user && user.role !== "admin" && (
-                <Link href="/my-orders" className="btn-ghost justify-center text-sm w-full border border-white/10">
+                <Link href="/my-orders" className="btn-secondary justify-center text-sm w-full">
                   <Package className="w-4 h-4" /> My Orders
                 </Link>
               )}
               {loading ? null : user ? null : (
-                <Link href="/login" className="btn-ghost justify-center text-sm w-full border border-white/10">
+                <Link href="/login" className="btn-secondary justify-center text-sm w-full">
                   <LogIn className="w-4 h-4" /> Sign In
                 </Link>
               )}
@@ -254,5 +259,6 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
           </div>
         </>
       )}
-    </>);
+    </>
+  );
 }

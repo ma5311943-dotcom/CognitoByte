@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import { CheckCircle2, ArrowRight, Star } from "lucide-react";
 import { getPricingFromDb } from "@/lib/data";
 import { cn } from "@/lib/utils";
+
 export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Pricing",
   description:
@@ -55,16 +57,16 @@ export default async function PricingPage() {
       acceptedAnswer: { "@type": "Answer", text: faq.a },
     })),
   };
+
   return (
     <div className="pt-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      
+
       {/* Header */}
-      <section className="relative bg-gradient-to-b from-[#1c243d] via-[#14192b] to-[#14192b] py-24 px-4 text-center border-b border-slate-200 overflow-hidden">
-        <div className="absolute top-0 right-1/3 w-[500px] h-[300px] bg-brand-500/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
+      <section className="relative bg-[#dfe8fa] py-24 px-4 text-center border-b border-slate-200 overflow-hidden">
         <div className="relative max-w-3xl mx-auto">
           <div className="label-tag mb-6 mx-auto w-fit">Transparent Pricing</div>
           <h1 className="text-5xl sm:text-6xl font-black text-slate-900 mb-5 tracking-tight">
@@ -75,44 +77,49 @@ export default async function PricingPage() {
           </p>
         </div>
       </section>
+
       {/* Plans */}
       <section className="section-padding bg-[#eaf0fb]">
-        
         <div className="max-w-5xl mx-auto">
-          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-            {!data.length && <p className="col-span-full py-24 text-center text-slate-600 bg-white rounded-3xl border border-slate-200">Data is currently unavailable. Please try again later.</p>}
-            {data
+            {!data.length && (
+              <p className="col-span-full py-24 text-center text-slate-600 bg-white rounded-3xl border border-slate-200 shadow-sm">
+                Data is currently unavailable. Please try again later.
+              </p>
+            )}
+            {[...data]
               .sort((a: any, b: any) => (a.order || 0) - (b.order || 0))
               .map((plan: any) => (
                 <div
                   key={plan.name}
                   className={cn(
-                    "rounded-3xl border p-8 relative flex flex-col justify-between transition-all duration-300 backdrop-blur-xl",
+                    "rounded-3xl border p-8 relative flex flex-col justify-between transition-all duration-300",
                     plan.isPopular
-                      ? "bg-gradient-to-b from-gray-900 via-[#0d1226] to-gray-900 border-2 border-brand-400 text-white shadow-[0_0_50px_rgba(2,132,199,0.35)] md:-translate-y-3 md:scale-105"
-                      : "bg-white border-slate-200 hover:border-brand-500/50 hover:shadow-[0_0_35px_rgba(79,110,247,0.22)] hover:-translate-y-1 text-white",
+                      ? "bg-dark-950 border-2 border-brand-500 text-white shadow-xl md:-translate-y-2"
+                      : "bg-white border-slate-200 hover:border-brand-300 hover:shadow-lg hover:-translate-y-1 text-slate-900 shadow-sm"
                   )}
                 >
-                  
                   {plan.isPopular && (
                     <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                      <span className="bg-amber-400 text-amber-950 text-xs font-black uppercase tracking-wider px-4 py-1 rounded-full whitespace-nowrap shadow-md">
-                        ★ Most Popular
+                      <span className="inline-flex items-center gap-1.5 bg-amber-400 text-amber-950 text-xs font-black uppercase tracking-wider px-4 py-1 rounded-full whitespace-nowrap shadow-md">
+                        <Star className="w-3.5 h-3.5 fill-current" /> Most Popular
                       </span>
                     </div>
                   )}
                   <div>
                     <div className="mb-6">
                       <h3
-                        className="text-xl font-bold mb-2 text-white"
+                        className={cn(
+                          "text-xl font-bold mb-2",
+                          plan.isPopular ? "text-white" : "text-slate-900"
+                        )}
                       >
                         {plan.name}
                       </h3>
                       <p
                         className={cn(
                           "text-sm leading-relaxed",
-                          plan.isPopular ? "text-brand-100" : "text-slate-600",
+                          plan.isPopular ? "text-slate-300" : "text-slate-600"
                         )}
                       >
                         {plan.description}
@@ -120,7 +127,10 @@ export default async function PricingPage() {
                     </div>
                     <div className="mb-8">
                       <span
-                        className="text-5xl font-black tracking-tight text-white"
+                        className={cn(
+                          "text-5xl font-black tracking-tight",
+                          plan.isPopular ? "text-white" : "text-slate-900"
+                        )}
                       >
                         {plan.price}
                       </span>
@@ -128,7 +138,7 @@ export default async function PricingPage() {
                         <span
                           className={cn(
                             "text-sm font-medium ml-1",
-                            plan.isPopular ? "text-brand-200" : "text-slate-600",
+                            plan.isPopular ? "text-slate-300" : "text-slate-500"
                           )}
                         >
                           {plan.period}
@@ -141,16 +151,10 @@ export default async function PricingPage() {
                           <CheckCircle2
                             className={cn(
                               "w-4 h-4 shrink-0 mt-0.5",
-                              plan.isPopular
-                                ? "text-brand-200"
-                                : "text-brand-400",
+                              plan.isPopular ? "text-brand-400" : "text-brand-600"
                             )}
                           />
-                          <span
-                            className={
-                              plan.isPopular ? "text-brand-100" : "text-slate-700"
-                            }
-                          >
+                          <span className={plan.isPopular ? "text-slate-200" : "text-slate-700"}>
                             {f}
                           </span>
                         </li>
@@ -160,10 +164,8 @@ export default async function PricingPage() {
                   <Link
                     href="/contact"
                     className={cn(
-                      "w-full text-center font-bold py-3.5 rounded-xl transition-all duration-200 inline-block",
-                      plan.isPopular
-                        ? "btn-primary shadow-xl shadow-brand-500/25"
-                        : "btn-secondary",
+                      "w-full text-center font-bold py-3.5 rounded-xl transition-all duration-200 inline-flex items-center justify-center",
+                      plan.isPopular ? "btn-primary" : "btn-secondary"
                     )}
                   >
                     {plan.ctaText || "Get Started"}
@@ -171,9 +173,8 @@ export default async function PricingPage() {
                 </div>
               ))}
           </div>
-          {/* FAQ / Note */}
+
           <div className="mt-16 text-center">
-            
             <p className="text-slate-600 text-sm mb-4">
               All plans include a free 30-minute onboarding call. Not sure which
               plan fits? Let&apos;s talk.
@@ -186,7 +187,7 @@ export default async function PricingPage() {
       </section>
 
       {/* FAQ */}
-      <section className="section-padding bg-[#dfe8fa] border-t border-white/5">
+      <section className="section-padding bg-[#dfe8fa] border-t border-slate-200">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
             <div className="label-tag mb-4 mx-auto w-fit">FAQ</div>
@@ -199,11 +200,11 @@ export default async function PricingPage() {
             {FAQS.map((faq) => (
               <details
                 key={faq.q}
-                className="group rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 transition-colors open:border-brand-500/40"
+                className="group rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 transition-colors open:border-brand-300 shadow-sm"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-semibold text-white">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-semibold text-slate-900">
                   <span>{faq.q}</span>
-                  <span className="text-xl leading-none text-brand-400 transition-transform duration-200 group-open:rotate-45">
+                  <span className="text-xl leading-none text-brand-600 transition-transform duration-200 group-open:rotate-45">
                     +
                   </span>
                 </summary>

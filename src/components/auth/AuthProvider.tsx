@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
 import { clearCart } from "@/store/cartSlice";
 import { STORAGE_KEY } from "@/store/store";
+import { apiFetch, isAbortError } from "@/lib/api-client";
 
 interface User {
   id: string;
@@ -28,71 +29,76 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const dispatch = useDispatch();
 
-  const fetchUser = useCallback(async () => {
+  const fetchUser = useCallback(async (signal?: AbortSignal) => {
     try {
-      const res = await fetch("/api/auth/me");
-      if (res.ok) {
-        const data = await res.json();
-        setUser(data.user);
-      } else {
-        setUser(null);
-      }
-    } catch {
+      const data = await apiFetch<{ user: User }>("/api/auth/me", {
+        signal,
+        retries: 0,
+      });
+      setUser(data.user);
+    } catch (err) {
+      if (isAbortError(err)) return;
       setUser(null);
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    fetchUser();
+    const controller = new AbortController();
+    fetchUser(controller.signal);
+    return () => controller.abort();
   }, [fetchUser]);
 
   useEffect(() => {
     if (!user) return;
+    const controller = new AbortController();
     const interval = setInterval(async () => {
       try {
-        const res = await fetch("/api/auth/me");
-        if (!res.ok) {
-          setUser(null);
-        }
-      } catch {
-        setUser(null);
+        await apiFetch("/api/auth/me", { signal: controller.signal, retries: 0 });
+      } catch (err) {
+        if (!isAbortError(err)) setUser(null);
       }
     }, 5 * 60 * 1000);
-    return () => clearInterval(interval);
+    return () => {
+      controller.abort();
+      clearInterval(interval);
+    };
   }, [user]);
 
   const login = async (email: string, password: string, redirect = "/") => {
-    const res = await fetch("/api/auth/login", {
+    const data = await apiFetch<{ user: User }>("/api/auth/login", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error);
     setUser(data.user);
     router.push(redirect);
   };
 
   const signup = async (name: string, email: string, password: string) => {
-    const res = await fetch("/api/auth/register", {
+    const data = await apiFetch<{ user: User }>("/api/auth/register", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, email, password }),
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error);
     setUser(data.user);
     router.push("/");
   };
 
   const logout = async () => {
-    await fetch("/api/auth/me", { method: "DELETE" });
-    setUser(null);
-    dispatch(clearCart());
-    try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
-    router.push("/");
+    try {
+      await apiFetch("/api/auth/me", { method: "DELETE" });
+    } catch {
+      // Clear local session state even if server request fails
+    } finally {
+      setUser(null);
+      dispatch(clearCart());
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        /* ignore */
+      }
+      router.push("/");
+    }
   };
 
   return (

@@ -63,7 +63,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
       : `category=${encodeURIComponent(activeCategory)}&`;
 
   return (
-    <div className="min-h-screen bg-[#eaf0fb] text-white pt-28 pb-24 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#eaf0fb] text-slate-900 pt-28 pb-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-14">
           <div className="label-tag mb-4 mx-auto w-fit">Marketplace</div>
@@ -83,10 +83,10 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                 href={href}
                 scroll={false}
                 className={cn(
-                  "px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border cursor-pointer active:scale-95",
+                  "px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 border cursor-pointer active:scale-95",
                   activeCategory === cat
-                    ? "bg-gradient-to-r from-brand-500 to-indigo-600 text-white border-brand-400 shadow-[0_0_20px_rgba(79,110,247,0.4)]"
-                    : "bg-slate-100 text-slate-700 border-slate-200 hover:border-brand-500/40 hover:text-brand-700 hover:bg-slate-100"
+                    ? "bg-brand-600 text-white border-brand-600 shadow-sm"
+                    : "bg-white text-slate-700 border-slate-200 hover:border-brand-300 hover:text-brand-700 hover:bg-slate-50"
                 )}
               >
                 {cat}
@@ -96,7 +96,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         </div>
 
         {products.length === 0 ? (
-          <div className="text-center py-24 text-slate-600 bg-white rounded-3xl border border-slate-200">
+          <div className="text-center py-24 text-slate-600 bg-white rounded-3xl border border-slate-200 shadow-sm">
             <p className="text-lg font-medium">No products found in this category</p>
           </div>
         ) : (
@@ -114,7 +114,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               scroll={false}
               aria-disabled={page <= 1}
               className={cn(
-                "px-5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 bg-slate-100 text-slate-700 hover:text-brand-700 hover:bg-slate-100 transition-all hover:border-brand-500/40 disabled:opacity-40 active:scale-95",
+                "px-5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-brand-700 hover:bg-slate-50 transition-all hover:border-brand-300 active:scale-95 shadow-sm",
                 page <= 1 && "opacity-40 pointer-events-none"
               )}
             >
@@ -125,7 +125,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               scroll={false}
               aria-disabled={page >= totalPages}
               className={cn(
-                "px-5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 bg-slate-100 text-slate-700 hover:text-brand-700 hover:bg-slate-100 transition-all hover:border-brand-500/40 disabled:opacity-40 active:scale-95",
+                "px-5 py-2.5 text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:text-brand-700 hover:bg-slate-50 transition-all hover:border-brand-300 active:scale-95 shadow-sm",
                 page >= totalPages && "opacity-40 pointer-events-none"
               )}
             >

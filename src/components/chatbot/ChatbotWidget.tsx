@@ -15,6 +15,7 @@ import {
 import { useChat } from "@ai-sdk/react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { apiFetch, getErrorMessage } from "@/lib/api-client";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -28,10 +29,11 @@ export function ChatbotWidget() {
   const [leadEmail, setLeadEmail] = useState("");
   const [leadSuccess, setLeadSuccess] = useState(false);
   const [leadSubmitting, setLeadSubmitting] = useState(false);
+  const [leadError, setLeadError] = useState<string | null>(null);
 
   const initialGreeting = isAdmin
-    ? "Hello Admin! 👋 I am your CognitoByte assistant powered by Grok. You can ask me to search projects, check services, or analyze our system."
-    : "Hi! 👋 I'm the CognitoByte AI assistant. Ask me anything about our custom chatbots, n8n automations, AI agents, or full-stack web development!";
+    ? "Hello Admin! I am your CognitoByte assistant powered by Grok. You can ask me to search projects, check services, or analyze our system."
+    : "Hi! I'm the CognitoByte AI assistant. Ask me anything about our custom chatbots, n8n automations, AI agents, or full-stack web development!";
 
   const {
     messages,
@@ -73,28 +75,25 @@ export function ChatbotWidget() {
     if (!leadName.trim() || !leadEmail.trim() || leadSubmitting) return;
 
     setLeadSubmitting(true);
+    setLeadError(null);
     try {
-      const res = await fetch("/api/chat/lead", {
+      await apiFetch("/api/chat/lead", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: leadName,
-          email: leadEmail,
+          name: leadName.trim(),
+          email: leadEmail.trim(),
           note: "Lead submitted through chatbot contact step",
         }),
       });
-
-      if (res.ok) {
-        setLeadSuccess(true);
-        setTimeout(() => {
-          setShowLeadModal(false);
-          setLeadSuccess(false);
-          setLeadName("");
-          setLeadEmail("");
-        }, 2200);
-      }
+      setLeadSuccess(true);
+      setTimeout(() => {
+        setShowLeadModal(false);
+        setLeadSuccess(false);
+        setLeadName("");
+        setLeadEmail("");
+      }, 2000);
     } catch (err) {
-      console.error("Lead submission error:", err);
+      setLeadError(getErrorMessage(err, "Failed to submit contact info. Please try again."));
     } finally {
       setLeadSubmitting(false);
     }
@@ -112,25 +111,18 @@ export function ChatbotWidget() {
         )}
       >
         <div
-          className={cn(
-            "rounded-3xl shadow-2xl border flex flex-col overflow-hidden backdrop-blur-2xl transition-all duration-300 bg-[#dfe8fa]/95 text-white",
-            isAdmin
-              ? "border-indigo-500/30 shadow-indigo-500/20"
-              : "border-slate-200 shadow-brand-500/20"
-          )}
+          className="rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden bg-white text-slate-900"
           style={{ height: "70vh", maxHeight: "540px" }}
         >
           {/* Header */}
           <div
             className={cn(
               "px-4 py-3 flex items-center justify-between shrink-0 shadow-sm border-b border-slate-200",
-              isAdmin
-                ? "bg-gradient-to-r from-indigo-700 via-indigo-600 to-brand-700"
-                : "bg-gradient-to-r from-brand-600 to-indigo-600"
+              isAdmin ? "bg-indigo-700" : "bg-brand-600"
             )}
           >
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 bg-white/15 rounded-xl flex items-center justify-center backdrop-blur-xs">
+              <div className="w-8 h-8 bg-white/15 rounded-xl flex items-center justify-center">
                 {isAdmin ? (
                   <ShieldCheck className="w-4 h-4 text-white" />
                 ) : (
@@ -140,25 +132,31 @@ export function ChatbotWidget() {
               <div>
                 <p className="text-white font-bold text-xs sm:text-sm leading-tight flex items-center gap-1.5">
                   {isAdmin ? "Admin Intelligence" : "CognitoByte AI"}
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 </p>
-                <p className="text-white/80 text-[11px]">
+                <p className="text-white/85 text-[11px]">
                   {isAdmin ? "Admin Telemetry & Live Search" : "AI Sales & Tech Consultant · Live Support"}
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-1">
               <button
-                onClick={() => setShowLeadModal(true)}
+                type="button"
+                onClick={() => {
+                  setLeadError(null);
+                  setShowLeadModal(true);
+                }}
                 title="Leave your contact info"
-                className="text-white/80 hover:text-brand-700 transition-all p-1.5 rounded-lg hover:bg-white/15 active:scale-95 text-xs flex items-center gap-1"
+                className="text-white/90 hover:text-white transition-all p-1.5 rounded-lg hover:bg-white/15 active:scale-95 text-xs flex items-center gap-1"
               >
                 <UserCheck className="w-3.5 h-3.5" />
-                <span className="text-[10px] hidden sm:inline">Connect</span>
+                <span className="text-[10px] hidden sm:inline font-medium">Connect</span>
               </button>
               <button
+                type="button"
                 onClick={() => setIsOpen(false)}
-                className="text-white/80 hover:text-brand-700 transition-all p-1.5 rounded-lg hover:bg-white/15 active:scale-95"
+                aria-label="Close chat"
+                className="text-white/90 hover:text-white transition-all p-1.5 rounded-lg hover:bg-white/15 active:scale-95"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -166,7 +164,7 @@ export function ChatbotWidget() {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2.5 sm:space-y-3.5 scrollbar-thin">
+          <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-2.5 sm:space-y-3.5 scrollbar-thin bg-slate-50/70">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -180,8 +178,8 @@ export function ChatbotWidget() {
                     className={cn(
                       "w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-auto mr-2 mb-0.5 border",
                       isAdmin
-                        ? "bg-indigo-500/20 border-indigo-500/30 text-indigo-300"
-                        : "bg-brand-500/20 border-brand-500/30 text-brand-700"
+                        ? "bg-indigo-50 border-indigo-200 text-indigo-700"
+                        : "bg-brand-50 border-brand-200 text-brand-700"
                     )}
                   >
                     {isAdmin ? (
@@ -195,12 +193,12 @@ export function ChatbotWidget() {
                   className={cn(
                     "text-xs sm:text-sm rounded-2xl px-3.5 py-2.5 max-w-[88%] sm:max-w-[85%] leading-relaxed break-words",
                     msg.role === "user"
-                      ? "bg-gradient-to-r from-brand-500 to-indigo-600 text-white rounded-br-xs shadow-md"
-                      : "bg-slate-100 border border-slate-200 text-gray-200 rounded-bl-xs"
+                      ? "bg-brand-600 text-white rounded-br-sm shadow-sm"
+                      : "bg-white border border-slate-200 text-slate-800 rounded-bl-sm shadow-sm"
                   )}
                 >
                   {msg.role === "assistant" ? (
-                    <div className="prose-chat text-gray-200">
+                    <div className="prose-chat text-slate-800">
                       <ReactMarkdown
                         remarkPlugins={[remarkGfm]}
                         components={{
@@ -211,7 +209,7 @@ export function ChatbotWidget() {
                                 href={href}
                                 target={isExternal ? "_blank" : undefined}
                                 rel={isExternal ? "noopener noreferrer" : undefined}
-                                className="inline-flex items-center gap-0.5 text-brand-400 hover:text-brand-700 underline font-medium transition-colors"
+                                className="inline-flex items-center gap-0.5 text-brand-600 hover:text-brand-700 underline font-medium transition-colors"
                                 {...props}
                               >
                                 {children}
@@ -222,17 +220,17 @@ export function ChatbotWidget() {
                             );
                           },
                           p: ({ children }) => (
-                            <p className="mb-2 last:mb-0 leading-relaxed text-gray-200 text-xs sm:text-[13px]">
+                            <p className="mb-2 last:mb-0 leading-relaxed text-slate-800 text-xs sm:text-[13px]">
                               {children}
                             </p>
                           ),
                           ul: ({ children }) => (
-                            <ul className="list-disc pl-4 space-y-1 my-1.5 text-gray-200 text-xs sm:text-[13px]">
+                            <ul className="list-disc pl-4 space-y-1 my-1.5 text-slate-800 text-xs sm:text-[13px]">
                               {children}
                             </ul>
                           ),
                           ol: ({ children }) => (
-                            <ol className="list-decimal pl-4 space-y-1 my-1.5 text-gray-200 text-xs sm:text-[13px]">
+                            <ol className="list-decimal pl-4 space-y-1 my-1.5 text-slate-800 text-xs sm:text-[13px]">
                               {children}
                             </ol>
                           ),
@@ -240,7 +238,7 @@ export function ChatbotWidget() {
                             <li className="leading-relaxed">{children}</li>
                           ),
                           strong: ({ children }) => (
-                            <strong className="font-semibold text-white">
+                            <strong className="font-semibold text-slate-900">
                               {children}
                             </strong>
                           ),
@@ -262,28 +260,29 @@ export function ChatbotWidget() {
                   className={cn(
                     "w-6 h-6 rounded-full flex items-center justify-center shrink-0 mr-2 mb-0.5 border",
                     isAdmin
-                      ? "bg-indigo-500/20 border-indigo-500/30 text-indigo-300"
-                      : "bg-brand-500/20 border-brand-500/30 text-brand-700"
+                      ? "bg-indigo-50 border-indigo-200 text-indigo-700"
+                      : "bg-brand-50 border-brand-200 text-brand-700"
                   )}
                 >
                   <Bot className="w-3 h-3" />
                 </div>
-                <div className="bg-slate-100 border border-slate-200 rounded-2xl rounded-bl-xs px-3.5 py-2.5 flex items-center gap-1.5 text-xs text-slate-600">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-400" />
-                  <span>Searching database & generating response...</span>
+                <div className="bg-white border border-slate-200 rounded-2xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-1.5 text-xs text-slate-600 shadow-sm">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-600" />
+                  <span>Searching database &amp; generating response...</span>
                 </div>
               </div>
             )}
 
             {error && (
-              <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-2xl text-xs text-red-300 flex items-center justify-between gap-2">
+              <div className="p-3 bg-rose-50 border border-rose-200 rounded-2xl text-xs text-rose-700 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
-                  <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                  <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
                   <span>{error.message || "Something went wrong."}</span>
                 </div>
                 <button
+                  type="button"
                   onClick={() => reload()}
-                  className="px-2 py-1 bg-red-500/20 hover:bg-red-500/30 rounded-lg text-[10px] text-white font-medium"
+                  className="px-2.5 py-1 bg-rose-600 hover:bg-rose-700 rounded-lg text-[11px] text-white font-semibold shrink-0"
                 >
                   Retry
                 </button>
@@ -295,22 +294,24 @@ export function ChatbotWidget() {
 
           {/* Quick Lead Capture Overlay */}
           {showLeadModal && (
-            <div className="absolute inset-x-0 bottom-0 bg-[#0e1122]/98 border-t border-slate-200 p-4 z-20 backdrop-blur-md animate-fade-in">
+            <div className="absolute inset-x-0 bottom-0 bg-white border-t border-slate-200 p-4 z-20 shadow-lg animate-fade-in">
               <div className="flex items-center justify-between mb-2">
-                <p className="text-xs font-bold text-white flex items-center gap-1.5">
-                  <UserCheck className="w-3.5 h-3.5 text-brand-400" />
+                <p className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                  <UserCheck className="w-3.5 h-3.5 text-brand-600" />
                   Connect With CognitoByte Team
                 </p>
                 <button
+                  type="button"
                   onClick={() => setShowLeadModal(false)}
-                  className="text-slate-600 hover:text-brand-700"
+                  aria-label="Close contact form"
+                  className="text-slate-500 hover:text-slate-900 p-1"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
               {leadSuccess ? (
-                <div className="py-3 text-center text-xs text-emerald-300 flex items-center justify-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <div className="py-3 text-center text-xs text-emerald-700 flex items-center justify-center gap-1.5 font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   Thanks! We will reach out within 24 hours.
                 </div>
               ) : (
@@ -321,7 +322,7 @@ export function ChatbotWidget() {
                     placeholder="Your Name"
                     value={leadName}
                     onChange={(e) => setLeadName(e.target.value)}
-                    className="w-full bg-black/40 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-white placeholder:text-slate-500 outline-none focus:border-brand-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-brand-500 focus:bg-white"
                   />
                   <input
                     type="email"
@@ -329,20 +330,23 @@ export function ChatbotWidget() {
                     placeholder="Your Email"
                     value={leadEmail}
                     onChange={(e) => setLeadEmail(e.target.value)}
-                    className="w-full bg-black/40 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-white placeholder:text-slate-500 outline-none focus:border-brand-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-brand-500 focus:bg-white"
                   />
+                  {leadError && (
+                    <p className="text-[11px] text-rose-600">{leadError}</p>
+                  )}
                   <div className="flex items-center justify-end gap-2 pt-1">
                     <button
                       type="button"
                       onClick={() => setShowLeadModal(false)}
-                      className="px-2.5 py-1 text-xs text-slate-600 hover:text-brand-700"
+                      className="px-2.5 py-1 text-xs text-slate-600 hover:text-slate-900"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={leadSubmitting}
-                      className="btn-primary text-xs py-1 px-3"
+                      className="btn-primary text-xs py-1.5 px-3"
                     >
                       {leadSubmitting ? "Saving..." : "Submit"}
                     </button>
@@ -353,10 +357,10 @@ export function ChatbotWidget() {
           )}
 
           {/* Input */}
-          <div className="border-t border-slate-200 p-2 sm:p-3 shrink-0 bg-slate-100">
+          <div className="border-t border-slate-200 p-2.5 sm:p-3 shrink-0 bg-white">
             <form
               onSubmit={handleSubmit}
-              className="flex items-center gap-2 rounded-xl px-3 py-1.5 bg-black/40 border border-slate-200"
+              className="flex items-center gap-2 rounded-xl px-3 py-1.5 bg-slate-50 border border-slate-200 focus-within:border-brand-500 focus-within:bg-white transition-colors"
             >
               <input
                 ref={inputRef}
@@ -365,19 +369,20 @@ export function ChatbotWidget() {
                 placeholder={
                   isAdmin
                     ? "Ask to search live telemetry, projects, or orders..."
-                    : "Ask about WhatsApp bots, n8n automations, Next.js, or custom ideas..."
+                    : "Ask about WhatsApp bots, n8n automations, Next.js..."
                 }
-                className="flex-1 bg-transparent text-xs sm:text-sm outline-none text-white placeholder:text-slate-500"
+                className="flex-1 bg-transparent text-xs sm:text-sm outline-none text-slate-900 placeholder:text-slate-400"
                 disabled={isLoading}
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
+                aria-label="Send message"
                 className={cn(
                   "w-8 h-8 rounded-lg flex items-center justify-center transition-all",
                   input.trim() && !isLoading
-                    ? "bg-gradient-to-r from-brand-500 to-indigo-600 text-white hover:brightness-110 shadow-sm"
-                    : "bg-slate-100 text-gray-600 cursor-not-allowed"
+                    ? "bg-brand-600 text-white hover:bg-brand-700 shadow-sm"
+                    : "bg-slate-200 text-slate-400 cursor-not-allowed"
                 )}
               >
                 <Send className="w-3.5 h-3.5" />
@@ -392,31 +397,24 @@ export function ChatbotWidget() {
 
       {/* Floating button */}
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "fixed bottom-6 right-4 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 group border border-slate-200",
+          "fixed bottom-6 right-4 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-xl flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 group border",
           isOpen
-            ? "bg-white text-white"
+            ? "bg-slate-900 border-slate-800 text-white"
             : isAdmin
-            ? "bg-gradient-to-br from-indigo-600 via-indigo-500 to-brand-600 text-white shadow-indigo-500/40"
-            : "bg-gradient-to-br from-brand-500 via-brand-600 to-indigo-600 text-white shadow-brand-500/40"
+            ? "bg-indigo-600 border-indigo-500 text-white"
+            : "bg-brand-600 border-brand-500 text-white"
         )}
-        aria-label="Open chat"
+        aria-label={isOpen ? "Close chat" : "Open chat"}
       >
         {isOpen ? (
           <X className="w-5 h-5 text-white transition-transform duration-200 group-hover:rotate-90" />
         ) : isAdmin ? (
-          <ShieldCheck className="w-5 h-5 text-white transition-transform duration-200 group-hover:scale-110" />
+          <ShieldCheck className="w-5 h-5 text-white" />
         ) : (
-          <MessageCircle className="w-5 h-5 text-white transition-transform duration-200 group-hover:scale-110" />
-        )}
-        {!isOpen && (
-          <span
-            className={cn(
-              "absolute inset-0 rounded-full animate-ping opacity-30 pointer-events-none",
-              isAdmin ? "bg-indigo-400" : "bg-brand-400"
-            )}
-          />
+          <MessageCircle className="w-5 h-5 text-white" />
         )}
       </button>
     </>
