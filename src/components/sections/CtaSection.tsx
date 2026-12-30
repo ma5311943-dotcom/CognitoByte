@@ -25,7 +25,7 @@ export function CtaSection() {
             {/* Headline */}
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-5 leading-tight tracking-tight">
               Ready to{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7b98ff] via-indigo-200 to-[#b097ff]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600">
                 automate your business?
               </span>
             </h2>

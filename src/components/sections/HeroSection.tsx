@@ -34,7 +34,7 @@ export function HeroSection({ hero }: Props) {
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight text-slate-900 mb-6 animate-fade-up animate-delay-100">
               {hero.headline.split(" ").map((word, i) =>
                 i >= 4 ? (
-                  <span key={i} className="bg-gradient-to-r from-[#7b98ff] via-indigo-200 to-[#b097ff] bg-clip-text text-transparent">
+                  <span key={i} className="bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
                     {word}{" "}
                   </span>
                 ) : (

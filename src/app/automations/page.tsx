@@ -57,7 +57,7 @@ export default async function AutomationsPage() {
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight mb-6">
             n8n Workflows,{" "}
-            <span className="bg-gradient-to-r from-[#7b98ff] via-indigo-200 to-[#b097ff] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
               AI Agents &amp; Chatbots
             </span>
           </h1>

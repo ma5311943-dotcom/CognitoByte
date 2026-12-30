@@ -151,7 +151,7 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
               {user?.role !== "admin" && (
                 <button
                   onClick={onCartOpen}
-                  className="relative p-2 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white transition-all cursor-pointer"
+                  className="relative p-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-all cursor-pointer"
                   aria-label="Cart"
                 >
                   <ShoppingCart className="w-5 h-5" />
@@ -172,19 +172,19 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
             {/* Mobile right — cart, and for users logout/admin outside the hamburger */}
             <div className="flex lg:hidden items-center justify-end gap-1 col-start-3">
               {!loading && user?.role === "admin" && (
-                <Link href="/admin" className="p-2 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white" aria-label="Dashboard">
+                <Link href="/admin" className="p-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-slate-900" aria-label="Dashboard">
                   <LayoutDashboard className="w-5 h-5" />
                 </Link>
               )}
               {!loading && user && (
-                <button onClick={handleLogout} className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium text-red-400 hover:bg-red-500/10" aria-label="Logout">
+                <button onClick={handleLogout} className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50" aria-label="Logout">
                   <LogOut className="w-4 h-4" /> Logout
                 </button>
               )}
               {user?.role !== "admin" && (
                 <button
                   onClick={onCartOpen}
-                  className="relative p-2 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white"
+                  className="relative p-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                   aria-label="Cart"
                 >
                   <ShoppingCart className="w-5 h-5" />
@@ -196,13 +196,13 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
                 </button>
               )}
               {!loading && !user && (
-                <Link href="/login" className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-gray-300 hover:bg-white/10 hover:text-white" aria-label="Sign In">
+                <Link href="/login" className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900" aria-label="Sign In">
                   <LogIn className="w-4 h-4" /> Login
                 </Link>
               )}
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2 rounded-xl text-gray-300 hover:bg-white/10 hover:text-white"
+                className="p-2 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                 aria-label="Toggle menu"
               >
                 {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

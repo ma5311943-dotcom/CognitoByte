@@ -15,7 +15,7 @@ export function StatsSection({ stats }: Props) {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
           {data.map((stat, i) => (
             <div key={i} className="text-center py-4 sm:py-0 group">
-              <p className="text-5xl sm:text-6xl font-black bg-gradient-to-r from-white via-indigo-200 to-[#7b98ff] bg-clip-text text-transparent mb-2 transition-transform duration-300 group-hover:scale-110 inline-block drop-shadow-[0_0_20px_rgba(93,124,250,0.32)]">
+              <p className="text-5xl sm:text-6xl font-black bg-gradient-to-r from-brand-700 via-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2 transition-transform duration-300 group-hover:scale-110 inline-block">
                 {stat.value}
               </p>
               <p className="text-xs sm:text-sm font-bold text-slate-600 uppercase tracking-widest group-hover:text-brand-700 transition-colors">

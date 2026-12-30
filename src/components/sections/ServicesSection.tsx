@@ -17,7 +17,7 @@ export function ServicesSection({ services }: { services: any[] }) {
           <div className="label-tag text-brand-700 bg-[#5d7cfa]/20 border-[#7b94ff]/35 mb-4 mx-auto w-fit">What We Do</div>
           <h2 className="text-4xl sm:text-5xl font-black text-slate-900 mb-4 max-w-3xl mx-auto tracking-tight">
             EVERYTHING YOU NEED TO{" "}
-            <span className="bg-gradient-to-r from-[#7b98ff] via-indigo-200 to-[#b097ff] bg-clip-text text-transparent">AUTOMATE AND SCALE</span>
+            <span className="bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">AUTOMATE AND SCALE</span>
           </h2>
           <p className="text-base sm:text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
             From simple task automation to full AI agent deployments — we build

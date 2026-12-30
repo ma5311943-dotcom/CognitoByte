@@ -101,7 +101,7 @@ export function ShowcaseSlider() {
             <span>Interactive Innovation Showcase</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-            Architecting the Future of <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7b98ff] via-indigo-200 to-[#b097ff]">Autonomous Business</span>
+            Architecting the Future of <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600">Autonomous Business</span>
           </h2>
           <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
             Discover how CognitoByte combines modern AI agent architectures, self-healing workflows, and custom telemetry to automate entire business departments.
