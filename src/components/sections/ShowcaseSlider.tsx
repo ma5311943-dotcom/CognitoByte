@@ -154,11 +154,11 @@ export function ShowcaseSlider() {
                         key={idx}
                         className="bg-white border border-slate-200 rounded-2xl p-4 backdrop-blur-md hover:border-slate-300 transition-all"
                       >
-                        <div className="flex items-center gap-2 text-[#8ba5ff] mb-1">
+                        <div className="flex items-center gap-2 text-brand-600 mb-1">
                           <Icon className="w-4 h-4" />
                           <span className="text-xs text-slate-600 font-medium">{metric.label}</span>
                         </div>
-                        <div className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                        <div className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                           {metric.value}
                         </div>
                       </div>
@@ -201,10 +201,10 @@ export function ShowcaseSlider() {
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent pointer-events-none" />
 
                 {/* Floating pill badge on image */}
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between bg-[#eaf0fb]/65 backdrop-blur-md border border-slate-200 rounded-xl px-4 py-2.5">
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between bg-white/85 backdrop-blur-md border border-slate-200 rounded-xl px-4 py-2.5 shadow-sm">
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-xs font-semibold text-white tracking-wide">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-xs font-semibold text-slate-900 tracking-wide">
                       Live CognitoByte Architecture
                     </span>
                   </div>
@@ -226,8 +226,8 @@ export function ShowcaseSlider() {
                   onClick={() => setCurrent(idx)}
                   className={`h-2.5 rounded-full transition-all duration-300 ${
                     idx === current
-                      ? "w-8 bg-gradient-to-r from-[#6f8dff] to-[#9b75f7] shadow-md shadow-[#5d7cfa]/50"
-                      : "w-2.5 bg-white/25 hover:bg-white/45"
+                      ? "w-8 bg-gradient-to-r from-brand-600 to-indigo-600 shadow-md shadow-brand-500/40"
+                      : "w-2.5 bg-slate-300 hover:bg-slate-400"
                   }`}
                   aria-label={`Go to slide ${idx + 1}`}
                 />
@@ -238,14 +238,14 @@ export function ShowcaseSlider() {
             <div className="flex items-center gap-2">
               <button
                 onClick={prevSlide}
-                className="w-10 h-10 rounded-full bg-slate-100 hover:bg-white/20 border border-slate-200 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+                className="w-10 h-10 rounded-full bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow-sm"
                 aria-label="Previous slide"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={nextSlide}
-                className="w-10 h-10 rounded-full bg-slate-100 hover:bg-white/20 border border-slate-200 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+                className="w-10 h-10 rounded-full bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow-sm"
                 aria-label="Next slide"
               >
                 <ChevronRight className="w-5 h-5" />
