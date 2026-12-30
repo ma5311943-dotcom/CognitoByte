@@ -34,8 +34,8 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Admin Dashboard</h1>
-        <p className="text-sm text-gray-400 mt-1">Welcome back, {user?.name || "Admin"}</p>
+        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Admin Dashboard</h1>
+        <p className="text-sm text-slate-600 mt-1">Welcome back, {user?.name || "Admin"}</p>
       </div>
 
       {/* Main Metric Cards */}
@@ -54,10 +54,10 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="bg-gray-900/80 border border-white/10 rounded-2xl p-5 backdrop-blur-md shadow-xl hover:border-brand-500/30 transition-all">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 backdrop-blur-md shadow-xl hover:border-brand-500/30 transition-all">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs text-gray-400 uppercase font-semibold">Total Orders</p>
+              <p className="text-xs text-slate-600 uppercase font-semibold">Total Orders</p>
               <p className="text-2xl font-black text-white mt-1">
                 {loading ? "..." : stats?.totalOrders || 0}
               </p>
@@ -68,10 +68,10 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="bg-gray-900/80 border border-white/10 rounded-2xl p-5 backdrop-blur-md shadow-xl hover:border-brand-500/30 transition-all">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 backdrop-blur-md shadow-xl hover:border-brand-500/30 transition-all">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs text-gray-400 uppercase font-semibold">Pending Orders</p>
+              <p className="text-xs text-slate-600 uppercase font-semibold">Pending Orders</p>
               <p className="text-2xl font-black text-amber-400 mt-1">
                 {loading ? "..." : stats?.pendingOrders || 0}
               </p>
@@ -82,10 +82,10 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="bg-gray-900/80 border border-white/10 rounded-2xl p-5 backdrop-blur-md shadow-xl hover:border-brand-500/30 transition-all">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 backdrop-blur-md shadow-xl hover:border-brand-500/30 transition-all">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs text-gray-400 uppercase font-semibold">Total Users</p>
+              <p className="text-xs text-slate-600 uppercase font-semibold">Total Users</p>
               <p className="text-2xl font-black text-white mt-1">
                 {loading ? "..." : stats?.totalUsers || 0}
               </p>
@@ -99,42 +99,42 @@ export default function AdminDashboard() {
 
       {/* Quick Action Navigation Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <Link href="/admin/orders" className="bg-gray-900/80 border border-white/10 rounded-2xl p-4 hover:border-brand-500/40 hover:bg-gray-900/90 transition-all flex items-center justify-between group shadow-lg backdrop-blur-md">
-          <span className="font-semibold text-sm text-white group-hover:text-brand-300 transition-colors">Manage Orders</span>
-          <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-brand-300 transition-colors" />
+        <Link href="/admin/orders" className="bg-white border border-slate-200 rounded-2xl p-4 hover:border-brand-500/40 hover:bg-white transition-all flex items-center justify-between group shadow-lg backdrop-blur-md">
+          <span className="font-semibold text-sm text-white group-hover:text-brand-700 transition-colors">Manage Orders</span>
+          <ArrowRight className="w-4 h-4 text-slate-600 group-hover:text-brand-700 transition-colors" />
         </Link>
-        <Link href="/admin/products" className="bg-gray-900/80 border border-white/10 rounded-2xl p-4 hover:border-brand-500/40 hover:bg-gray-900/90 transition-all flex items-center justify-between group shadow-lg backdrop-blur-md">
-          <span className="font-semibold text-sm text-white group-hover:text-brand-300 transition-colors">Digital Products</span>
-          <Package className="w-4 h-4 text-gray-400 group-hover:text-brand-300 transition-colors" />
+        <Link href="/admin/products" className="bg-white border border-slate-200 rounded-2xl p-4 hover:border-brand-500/40 hover:bg-white transition-all flex items-center justify-between group shadow-lg backdrop-blur-md">
+          <span className="font-semibold text-sm text-white group-hover:text-brand-700 transition-colors">Digital Products</span>
+          <Package className="w-4 h-4 text-slate-600 group-hover:text-brand-700 transition-colors" />
         </Link>
-        <Link href="/admin/coupons" className="bg-gray-900/80 border border-white/10 rounded-2xl p-4 hover:border-brand-500/40 hover:bg-gray-900/90 transition-all flex items-center justify-between group shadow-lg backdrop-blur-md">
-          <span className="font-semibold text-sm text-white group-hover:text-brand-300 transition-colors">Coupons & Promos</span>
-          <Tag className="w-4 h-4 text-gray-400 group-hover:text-brand-300 transition-colors" />
+        <Link href="/admin/coupons" className="bg-white border border-slate-200 rounded-2xl p-4 hover:border-brand-500/40 hover:bg-white transition-all flex items-center justify-between group shadow-lg backdrop-blur-md">
+          <span className="font-semibold text-sm text-white group-hover:text-brand-700 transition-colors">Coupons & Promos</span>
+          <Tag className="w-4 h-4 text-slate-600 group-hover:text-brand-700 transition-colors" />
         </Link>
-        <Link href="/admin/users" className="bg-gray-900/80 border border-white/10 rounded-2xl p-4 hover:border-brand-500/40 hover:bg-gray-900/90 transition-all flex items-center justify-between group shadow-lg backdrop-blur-md">
-          <span className="font-semibold text-sm text-white group-hover:text-brand-300 transition-colors">User Accounts</span>
-          <Users className="w-4 h-4 text-gray-400 group-hover:text-brand-300 transition-colors" />
+        <Link href="/admin/users" className="bg-white border border-slate-200 rounded-2xl p-4 hover:border-brand-500/40 hover:bg-white transition-all flex items-center justify-between group shadow-lg backdrop-blur-md">
+          <span className="font-semibold text-sm text-white group-hover:text-brand-700 transition-colors">User Accounts</span>
+          <Users className="w-4 h-4 text-slate-600 group-hover:text-brand-700 transition-colors" />
         </Link>
       </div>
 
       {/* Recent Orders Overview */}
-      <div className="bg-gray-900/80 border border-white/10 rounded-2xl p-6 backdrop-blur-md shadow-xl">
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 backdrop-blur-md shadow-xl">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold text-white">Recent Customer Orders</h2>
-          <Link href="/admin/orders" className="text-xs text-brand-300 hover:text-white font-semibold transition-colors">
+          <h2 className="text-lg font-bold text-slate-900">Recent Customer Orders</h2>
+          <Link href="/admin/orders" className="text-xs text-brand-700 hover:text-brand-700 font-semibold transition-colors">
             View All Orders &rarr;
           </Link>
         </div>
 
         {loading ? (
-          <p className="text-sm text-gray-400">Loading recent orders...</p>
+          <p className="text-sm text-slate-600">Loading recent orders...</p>
         ) : !stats?.recentOrders || stats.recentOrders.length === 0 ? (
-          <p className="text-sm text-gray-400 py-4">No recent orders found.</p>
+          <p className="text-sm text-slate-600 py-4">No recent orders found.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm border-collapse">
               <thead>
-                <tr className="border-b border-white/10 text-xs font-semibold text-gray-400 uppercase">
+                <tr className="border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase">
                   <th className="py-2.5 px-3">Order ID</th>
                   <th className="py-2.5 px-3">Customer</th>
                   <th className="py-2.5 px-3">Total</th>
@@ -143,8 +143,8 @@ export default function AdminDashboard() {
               </thead>
               <tbody className="divide-y divide-white/5">
                 {stats.recentOrders.map((order) => (
-                  <tr key={order._id} className="hover:bg-white/5 transition-colors">
-                    <td className="py-2.5 px-3 font-mono text-xs font-semibold text-brand-300">
+                  <tr key={order._id} className="hover:bg-slate-100 transition-colors">
+                    <td className="py-2.5 px-3 font-mono text-xs font-semibold text-brand-700">
                       #{order._id.slice(-6)}
                     </td>
                     <td className="py-2.5 px-3 text-white font-medium">

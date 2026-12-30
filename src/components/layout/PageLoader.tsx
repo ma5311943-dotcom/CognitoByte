@@ -39,7 +39,7 @@ export function PageLoader() {
           </svg>
         </div>
       </div>
-      <p className="mt-6 text-sm font-semibold text-gray-500 tracking-wide uppercase animate-pulse">
+      <p className="mt-6 text-sm font-semibold text-slate-500 tracking-wide uppercase animate-pulse">
         CognitoByte
       </p>
     </div>

@@ -54,7 +54,7 @@ const ABOUT = {
 
 export default function AboutPage() {
   return (
-    <div className="pt-20 bg-[#14192b] text-white min-h-screen">
+    <div className="pt-20 bg-[#f8fafc] text-white min-h-screen">
       {/* Hero Section */}
       <section className="relative py-24 px-4 overflow-hidden">
         {/* Glow gradients */}
@@ -64,14 +64,14 @@ export default function AboutPage() {
         <div className="relative max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-6 backdrop-blur-md">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-6 backdrop-blur-md">
                 <Sparkles className="w-3.5 h-3.5 text-brand-400" />
                 <span>About CognitoByte</span>
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-6 leading-tight tracking-tight">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 mb-6 leading-tight tracking-tight">
                 {ABOUT.headline}
               </h1>
-              <p className="text-lg text-gray-300 leading-relaxed mb-8">
+              <p className="text-lg text-slate-700 leading-relaxed mb-8">
                 {ABOUT.subheadline}
               </p>
               <div className="flex flex-wrap items-center gap-4">
@@ -87,14 +87,14 @@ export default function AboutPage() {
 
             <div className="relative">
               {ABOUT.image && (
-                <div className="relative aspect-square rounded-3xl overflow-hidden shadow-2xl border border-white/10 group">
+                <div className="relative aspect-square rounded-3xl overflow-hidden shadow-2xl border border-slate-200 group">
                   <Image
                     src={ABOUT.image}
                     alt="About CognitoByte"
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#14192b]/80 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent pointer-events-none" />
                 </div>
               )}
             </div>
@@ -103,17 +103,17 @@ export default function AboutPage() {
       </section>
 
       {/* Story Section */}
-      <section className="section-padding bg-[#182036] border-y border-white/5 relative">
+      <section className="section-padding bg-[#f1f5f9] border-y border-white/5 relative">
         <div className="max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-4">
             Our Origins
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-8 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-8 tracking-tight">
             How We Started & Why We Automate
           </h2>
           <div className="space-y-6">
             {ABOUT.story.map((p, i) => (
-              <p key={i} className="text-gray-300 leading-relaxed text-base sm:text-lg">
+              <p key={i} className="text-slate-700 leading-relaxed text-base sm:text-lg">
                 {p}
               </p>
             ))}
@@ -122,14 +122,14 @@ export default function AboutPage() {
       </section>
 
       {/* Philosophy / Values Section */}
-      <section className="section-padding bg-[#14192b]">
+      <section className="section-padding bg-[#f8fafc]">
         <div className="container-tight">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-4">
               Core Principles
             </div>
-            <h2 className="text-4xl font-black text-white mb-3 tracking-tight">How We Deliver Value</h2>
-            <p className="text-gray-400 text-lg">The core operating principles that guide every client deployment.</p>
+            <h2 className="text-4xl font-black text-slate-900 mb-3 tracking-tight">How We Deliver Value</h2>
+            <p className="text-slate-600 text-lg">The core operating principles that guide every client deployment.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {ABOUT.values.map((v, i) => {
@@ -137,15 +137,15 @@ export default function AboutPage() {
               return (
                 <div
                   key={i}
-                  className="bg-gray-900/70 border border-white/10 rounded-2xl p-8 hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl hover:shadow-brand-500/10 group backdrop-blur-md"
+                  className="bg-white border border-slate-200 rounded-2xl p-8 hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl hover:shadow-brand-500/10 group backdrop-blur-md"
                 >
                   <div className="w-12 h-12 rounded-2xl bg-brand-500/10 border border-brand-500/20 group-hover:bg-brand-500 flex items-center justify-center mb-6 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-brand-500/40">
-                    <IconComponent className="w-6 h-6 text-brand-400 group-hover:text-white transition-colors duration-300" />
+                    <IconComponent className="w-6 h-6 text-brand-400 group-hover:text-brand-700 transition-colors duration-300" />
                   </div>
-                  <h3 className="font-bold text-white text-xl mb-3 group-hover:text-brand-300 transition-colors">
+                  <h3 className="font-bold text-slate-900 text-xl mb-3 group-hover:text-brand-700 transition-colors">
                     {v.title}
                   </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">{v.description}</p>
+                  <p className="text-slate-600 text-sm leading-relaxed">{v.description}</p>
                 </div>
               );
             })}
@@ -157,7 +157,7 @@ export default function AboutPage() {
       <TeamSection />
 
       {/* Metrics Row */}
-      <section className="py-16 bg-[#182036] border-t border-white/5">
+      <section className="py-16 bg-[#f1f5f9] border-t border-white/5">
         <div className="container-tight">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
@@ -166,11 +166,11 @@ export default function AboutPage() {
               { label: "Happy Clients", value: "30+" },
               { label: "Countries Served", value: "8+" },
             ].map((stat, i) => (
-              <div key={i} className="bg-gray-900/60 border border-white/5 rounded-2xl p-6 text-center hover:border-brand-500/30 transition-all">
+              <div key={i} className="bg-white border border-white/5 rounded-2xl p-6 text-center hover:border-brand-500/30 transition-all">
                 <p className="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-brand-500 mb-1">
                   {stat.value}
                 </p>
-                <p className="text-gray-400 text-xs sm:text-sm font-medium">{stat.label}</p>
+                <p className="text-slate-600 text-xs sm:text-sm font-medium">{stat.label}</p>
               </div>
             ))}
           </div>

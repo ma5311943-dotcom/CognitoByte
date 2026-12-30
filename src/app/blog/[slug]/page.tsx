@@ -43,7 +43,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   return (
-    <div className="pt-20 bg-[#14192b] text-white min-h-screen">
+    <div className="pt-20 bg-[#f8fafc] text-white min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -68,28 +68,28 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="max-w-4xl mx-auto relative z-10">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-gray-400 hover:text-white text-sm mb-8 transition-colors group"
+              className="inline-flex items-center gap-2 text-slate-600 hover:text-brand-700 text-sm mb-8 transition-colors group"
             >
               <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" /> Back to Blog
             </Link>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-6 leading-tight tracking-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 mb-6 leading-tight tracking-tight">
               {post.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-4 text-sm text-gray-400">
+            <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600">
               {post.publishedAt && (
                 <span className="flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 text-gray-500" />
+                  <Calendar className="w-4 h-4 text-slate-500" />
                   {formatDate(post.publishedAt)}
                 </span>
               )}
               {post.readTime && (
                 <span className="flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-gray-500" />
+                  <Clock className="w-4 h-4 text-slate-500" />
                   {post.readTime}
                 </span>
               )}
               {post.category && (
-                <span className="bg-brand-500/10 border border-brand-500/20 text-brand-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                <span className="bg-brand-500/10 border border-brand-500/20 text-brand-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
                   {post.category}
                 </span>
               )}
@@ -98,16 +98,16 @@ export default async function BlogPostPage({ params }: Props) {
         </section>
 
         {/* Article Body */}
-        <section className="section-padding bg-[#182036]">
+        <section className="section-padding bg-[#f1f5f9]">
           <div className="max-w-4xl mx-auto">
             {post.imageUrl && (
-              <div className="relative aspect-video rounded-3xl overflow-hidden mb-12 shadow-2xl border border-white/10">
+              <div className="relative aspect-video rounded-3xl overflow-hidden mb-12 shadow-2xl border border-slate-200">
                 <Image src={post.imageUrl} alt={post.title} fill className="object-cover" />
               </div>
             )}
 
             {post.body ? (
-              <div className="space-y-6 text-gray-300 leading-relaxed text-base sm:text-lg">
+              <div className="space-y-6 text-slate-700 leading-relaxed text-base sm:text-lg">
                 {post.body.split("\n\n").map((p: string, i: number) => {
                   if (p.startsWith("# "))
                     return (
@@ -123,7 +123,7 @@ export default async function BlogPostPage({ params }: Props) {
                     );
                   if (p.startsWith("### "))
                     return (
-                      <h3 key={i} className="text-xl font-bold text-brand-300 mt-6 mb-2">
+                      <h3 key={i} className="text-xl font-bold text-brand-700 mt-6 mb-2">
                         {p.slice(4)}
                       </h3>
                     );
@@ -131,38 +131,38 @@ export default async function BlogPostPage({ params }: Props) {
                     return (
                       <blockquote
                         key={i}
-                        className="border-l-4 border-brand-400 pl-4 py-1 italic text-gray-300 bg-white/5 rounded-r-xl my-6"
+                        className="border-l-4 border-brand-400 pl-4 py-1 italic text-slate-700 bg-slate-100 rounded-r-xl my-6"
                       >
                         {p.slice(2)}
                       </blockquote>
                     );
                   if (p.startsWith("- "))
                     return (
-                      <li key={i} className="text-gray-300 ml-6 list-disc">
+                      <li key={i} className="text-slate-700 ml-6 list-disc">
                         {p.slice(2)}
                       </li>
                     );
                   return (
-                    <p key={i} className="text-gray-300 leading-relaxed mb-4">
+                    <p key={i} className="text-slate-700 leading-relaxed mb-4">
                       {p}
                     </p>
                   );
                 })}
               </div>
             ) : (
-              <p className="text-gray-500 italic">Content coming soon.</p>
+              <p className="text-slate-500 italic">Content coming soon.</p>
             )}
 
             {/* Bottom Callout */}
-            <div className="mt-16 p-8 sm:p-10 bg-gradient-to-b from-gray-900/90 via-gray-900/50 to-[#14192b]/90 border border-white/10 rounded-3xl text-white text-center shadow-2xl relative overflow-hidden backdrop-blur-xl">
+            <div className="mt-16 p-8 sm:p-10 bg-gradient-to-b from-gray-900/90 via-gray-900/50 to-[#14192b]/90 border border-slate-200 rounded-3xl text-white text-center shadow-2xl relative overflow-hidden backdrop-blur-xl">
               <div className="absolute top-0 right-0 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
               <div className="relative z-10">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-4 border border-slate-200">
                   <Sparkles className="w-3.5 h-3.5 text-brand-400" />
                   Free Automation Blueprint
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-black mb-3 text-white">Ready to automate your operations?</h3>
-                <p className="text-gray-400 mb-6 max-w-lg mx-auto text-sm sm:text-base">
+                <h3 className="text-2xl sm:text-3xl font-black mb-3 text-slate-900">Ready to automate your operations?</h3>
+                <p className="text-slate-600 mb-6 max-w-lg mx-auto text-sm sm:text-base">
                   Book a free 30-minute discovery call and let&apos;s map out your high-ROI workflows.
                 </p>
                 <Link

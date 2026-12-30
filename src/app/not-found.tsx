@@ -10,7 +10,7 @@ export default function NotFound() {
         <h1 className="text-3xl font-bold text-gray-900 mb-3">
           Page Not Found
         </h1>
-        <p className="text-gray-500 mb-8 max-w-sm">
+        <p className="text-slate-500 mb-8 max-w-sm">
           
           This page doesn&apos;t exist or was moved. Let&apos;s get you back on
           track.

@@ -152,15 +152,15 @@ export default function AdminProjectsPage() {
     }
   };
 
-  const inputClass = "w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-gray-500 focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm transition-all";
-  const labelClass = "block text-xs font-semibold text-gray-300 mb-1.5 uppercase tracking-wider";
+  const inputClass = "w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-white placeholder:text-slate-500 focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm transition-all";
+  const labelClass = "block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider";
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Projects</h1>
-          <p className="text-gray-400 mt-1 text-xs sm:text-sm">Manage client case studies, videos, and portfolio items</p>
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Projects</h1>
+          <p className="text-slate-600 mt-1 text-xs sm:text-sm">Manage client case studies, videos, and portfolio items</p>
         </div>
         <button onClick={() => { resetForm(); setShowForm(true); }} className="btn-primary text-xs py-2 px-4 sm:text-sm gap-2">
           <Plus className="w-4 h-4" /> Add Project
@@ -169,10 +169,10 @@ export default function AdminProjectsPage() {
 
       {showForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" onClick={() => resetForm()}>
-          <div className="bg-[#0e111e] border border-white/15 text-white rounded-3xl p-6 sm:p-8 w-full max-w-lg max-h-[85vh] overflow-y-auto scrollbar-thin shadow-2xl" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
-              <h2 className="text-xl font-bold text-white">{editingId ? "Edit Project" : "New Project"}</h2>
-              <button type="button" onClick={resetForm} className="p-1.5 rounded-xl hover:bg-white/10 text-gray-400 hover:text-white transition-colors">
+          <div className="bg-[#0e111e] border border-slate-200 text-white rounded-3xl p-6 sm:p-8 w-full max-w-lg max-h-[85vh] overflow-y-auto scrollbar-thin shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-200">
+              <h2 className="text-xl font-bold text-slate-900">{editingId ? "Edit Project" : "New Project"}</h2>
+              <button type="button" onClick={resetForm} className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-600 hover:text-brand-700 transition-colors">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -197,9 +197,9 @@ export default function AdminProjectsPage() {
                   <select value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value as ProjectCategory })}
                     className={`${inputClass} bg-[#11131f]`}>
-                    <option value="" className="bg-gray-900 text-gray-400">Select category</option>
+                    <option value="" className="bg-white text-slate-600">Select category</option>
                     {PROJECT_CATEGORIES.map((cat) => (
-                      <option key={cat.value} value={cat.value} className="bg-gray-900 text-white">{cat.label}</option>
+                      <option key={cat.value} value={cat.value} className="bg-white text-white">{cat.label}</option>
                     ))}
                   </select>
                 </div>
@@ -249,7 +249,7 @@ export default function AdminProjectsPage() {
                     </label>
                   </div>
                   {form.imageUrl && (
-                    <img src={form.imageUrl} alt="" className="mt-2.5 h-20 rounded-xl object-cover border border-white/10" />
+                    <img src={form.imageUrl} alt="" className="mt-2.5 h-20 rounded-xl object-cover border border-slate-200" />
                   )}
                 </div>
                 <div>
@@ -257,7 +257,7 @@ export default function AdminProjectsPage() {
                   <input type="text" value={form.videoUrl} placeholder="Direct video file or stream URL"
                     onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
                     className={inputClass} />
-                  <p className="text-[11px] text-gray-400 mt-1">Direct video takes priority on detail card</p>
+                  <p className="text-[11px] text-slate-600 mt-1">Direct video takes priority on detail card</p>
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -296,8 +296,8 @@ export default function AdminProjectsPage() {
               <label className="flex items-center gap-2.5 cursor-pointer pt-1">
                 <input type="checkbox" checked={form.isActive}
                   onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
-                  className="rounded border-white/20 bg-black/40 text-brand-500 focus:ring-brand-500 w-4 h-4" />
-                <span className="text-sm font-medium text-gray-300">Active and visible to clients</span>
+                  className="rounded border-slate-200 bg-black/40 text-brand-500 focus:ring-brand-500 w-4 h-4" />
+                <span className="text-sm font-medium text-slate-700">Active and visible to clients</span>
               </label>
               <div className="flex gap-3 pt-3">
                 <button type="submit" className="btn-primary flex-1 justify-center text-sm py-2.5">{editingId ? "Update Project" : "Create Project"}</button>
@@ -309,55 +309,55 @@ export default function AdminProjectsPage() {
       )}
 
       <div className="relative max-w-sm">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
         <input type="text" value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(1); }}
           placeholder="Search projects..."
-          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-900/80 border border-white/10 text-white placeholder:text-gray-500 focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm transition-all" />
+          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-white placeholder:text-slate-500 focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm transition-all" />
       </div>
 
-      <div className="bg-gray-900/80 border border-white/10 rounded-2xl overflow-hidden shadow-xl backdrop-blur-md">
+      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xl backdrop-blur-md">
         <div className="overflow-x-auto scrollbar-thin">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-white/5 border-b border-white/10 text-left">
-                <th className="px-4 py-3.5 font-bold text-gray-400 text-xs uppercase tracking-wider">Title</th>
-                <th className="px-4 py-3.5 font-bold text-gray-400 text-xs uppercase tracking-wider">Category</th>
-                <th className="px-4 py-3.5 font-bold text-gray-400 text-xs uppercase tracking-wider">Client</th>
-                <th className="px-4 py-3.5 font-bold text-gray-400 text-xs uppercase tracking-wider">Tags</th>
-                <th className="px-4 py-3.5 font-bold text-gray-400 text-xs uppercase tracking-wider">Status</th>
-                <th className="px-4 py-3.5 font-bold text-gray-400 text-xs uppercase tracking-wider">Actions</th>
+              <tr className="bg-slate-100 border-b border-slate-200 text-left">
+                <th className="px-4 py-3.5 font-bold text-slate-600 text-xs uppercase tracking-wider">Title</th>
+                <th className="px-4 py-3.5 font-bold text-slate-600 text-xs uppercase tracking-wider">Category</th>
+                <th className="px-4 py-3.5 font-bold text-slate-600 text-xs uppercase tracking-wider">Client</th>
+                <th className="px-4 py-3.5 font-bold text-slate-600 text-xs uppercase tracking-wider">Tags</th>
+                <th className="px-4 py-3.5 font-bold text-slate-600 text-xs uppercase tracking-wider">Status</th>
+                <th className="px-4 py-3.5 font-bold text-slate-600 text-xs uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
               {loading ? (
-                <tr><td colSpan={6} className="px-4 py-12 text-center text-gray-400">Loading projects...</td></tr>
+                <tr><td colSpan={6} className="px-4 py-12 text-center text-slate-600">Loading projects...</td></tr>
               ) : projects.length === 0 ? (
-                <tr><td colSpan={6} className="px-4 py-12 text-center text-gray-400">No projects found</td></tr>
+                <tr><td colSpan={6} className="px-4 py-12 text-center text-slate-600">No projects found</td></tr>
               ) : (
                 projects.map((p) => (
-                  <tr key={p._id} className="hover:bg-white/5 transition-colors">
+                  <tr key={p._id} className="hover:bg-slate-100 transition-colors">
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-3">
                         {p.imageUrl && (
-                          <img src={p.imageUrl} alt={p.title} className="w-10 h-10 rounded-lg object-cover border border-white/10 shrink-0" />
+                          <img src={p.imageUrl} alt={p.title} className="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0" />
                         )}
                         <span className="font-semibold text-white">{p.title}</span>
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 text-brand-300 font-mono text-xs">{p.category}</td>
-                    <td className="px-4 py-3.5 text-gray-300 text-xs">{p.client}</td>
-                    <td className="px-4 py-3.5 text-gray-400 text-xs">{(p.tags || []).join(", ")}</td>
+                    <td className="px-4 py-3.5 text-brand-700 font-mono text-xs">{p.category}</td>
+                    <td className="px-4 py-3.5 text-slate-700 text-xs">{p.client}</td>
+                    <td className="px-4 py-3.5 text-slate-600 text-xs">{(p.tags || []).join(", ")}</td>
                     <td className="px-4 py-3.5">
-                      <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${p.isActive ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/20" : "bg-gray-800 text-gray-400 border-white/10"}`}>
+                      <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${p.isActive ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/20" : "bg-slate-100 text-slate-600 border-slate-200"}`}>
                         {p.isActive ? "Active" : "Inactive"}
                       </span>
                     </td>
                     <td className="px-4 py-3.5 flex items-center gap-1.5">
-                      <button onClick={() => handleEdit(p._id)} className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-colors" title="Edit">
+                      <button onClick={() => handleEdit(p._id)} className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-brand-700 transition-colors" title="Edit">
                         <Edit3 className="w-4 h-4" />
                       </button>
-                      <button onClick={() => handleDelete(p._id)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-gray-400 hover:text-red-400 transition-colors" title="Delete">
+                      <button onClick={() => handleDelete(p._id)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-slate-600 hover:text-red-400 transition-colors" title="Delete">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </td>
@@ -371,10 +371,10 @@ export default function AdminProjectsPage() {
 
       {total > limit && (
         <div className="flex items-center justify-between pt-2">
-          <p className="text-xs sm:text-sm text-gray-400 font-mono">Page {page} of {Math.ceil(total / limit)}</p>
+          <p className="text-xs sm:text-sm text-slate-600 font-mono">Page {page} of {Math.ceil(total / limit)}</p>
           <div className="flex gap-2">
-            <button disabled={page <= 1} onClick={() => setPage(page - 1)} className="px-3.5 py-1.5 text-xs sm:text-sm rounded-xl border border-white/10 hover:bg-white/10 text-white disabled:opacity-40 transition-colors">Previous</button>
-            <button disabled={page >= Math.ceil(total / limit)} onClick={() => setPage(page + 1)} className="px-3.5 py-1.5 text-xs sm:text-sm rounded-xl border border-white/10 hover:bg-white/10 text-white disabled:opacity-40 transition-colors">Next</button>
+            <button disabled={page <= 1} onClick={() => setPage(page - 1)} className="px-3.5 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-200 hover:bg-slate-100 text-white disabled:opacity-40 transition-colors">Previous</button>
+            <button disabled={page >= Math.ceil(total / limit)} onClick={() => setPage(page + 1)} className="px-3.5 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-200 hover:bg-slate-100 text-white disabled:opacity-40 transition-colors">Next</button>
           </div>
         </div>
       )}

@@ -71,14 +71,14 @@ export function ContactForm() {
 
   if (formState === "success") {
     return (
-      <div className="bg-gray-900/80 border border-white/10 rounded-3xl p-10 text-center flex flex-col items-center justify-center min-h-[400px] backdrop-blur-xl">
+      <div className="bg-white border border-slate-200 rounded-3xl p-10 text-center flex flex-col items-center justify-center min-h-[400px] backdrop-blur-xl">
         <div className="w-16 h-16 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex items-center justify-center mb-4">
           <CheckCircle2 className="w-8 h-8 text-emerald-400" />
         </div>
-        <h3 className="text-2xl font-bold text-white mb-2">
+        <h3 className="text-2xl font-bold text-slate-900 mb-2">
           Message Received!
         </h3>
-        <p className="text-gray-400 max-w-sm text-sm">
+        <p className="text-slate-600 max-w-sm text-sm">
           Thanks for reaching out. We&apos;ll review your project requirements and get back to you within 24 hours.
         </p>
       </div>
@@ -86,12 +86,12 @@ export function ContactForm() {
   }
 
   const inputClass =
-    "w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 focus:bg-white/10 transition-all duration-200";
+    "w-full bg-slate-100 border border-slate-200 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 focus:bg-slate-100 transition-all duration-200";
   const labelClass =
-    "block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2";
+    "block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2";
 
   return (
-    <div className="bg-gray-900/80 border border-white/10 p-8 sm:p-10 rounded-3xl shadow-2xl backdrop-blur-xl relative">
+    <div className="bg-white border border-slate-200 p-8 sm:p-10 rounded-3xl shadow-2xl backdrop-blur-xl relative">
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
@@ -143,9 +143,9 @@ export function ContactForm() {
               onChange={handleChange}
               className={cn(inputClass, "bg-[#11131f]")}
             >
-              <option value="" className="bg-gray-900 text-gray-400">Select a service</option>
+              <option value="" className="bg-white text-slate-600">Select a service</option>
               {SERVICE_OPTIONS.map((s) => (
-                <option key={s} value={s} className="bg-gray-900 text-white">
+                <option key={s} value={s} className="bg-white text-white">
                   {s}
                 </option>
               ))}
@@ -159,9 +159,9 @@ export function ContactForm() {
               onChange={handleChange}
               className={cn(inputClass, "bg-[#11131f]")}
             >
-              <option value="" className="bg-gray-900 text-gray-400">Select budget</option>
+              <option value="" className="bg-white text-slate-600">Select budget</option>
               {BUDGET_OPTIONS.map((b) => (
-                <option key={b} value={b} className="bg-gray-900 text-white">
+                <option key={b} value={b} className="bg-white text-white">
                   {b}
                 </option>
               ))}
@@ -208,7 +208,7 @@ export function ContactForm() {
           )}
         </button>
 
-        <p className="text-center text-xs text-gray-400">
+        <p className="text-center text-xs text-slate-600">
           We respond within 24 hours. Your details are safe & confidential.
         </p>
       </form>

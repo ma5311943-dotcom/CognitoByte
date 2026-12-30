@@ -18,7 +18,7 @@ export function Footer() {
   const { socialLinks } = SITE;
 
   return (
-    <footer className="relative bg-[#101525] text-slate-300 border-t border-white/10 overflow-hidden">
+    <footer className="relative bg-slate-900 text-slate-300 border-t border-slate-800 overflow-hidden">
       {/* Background glow accent */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[150px] bg-brand-500/10 blur-3xl pointer-events-none rounded-full" />
       
@@ -28,35 +28,35 @@ export function Footer() {
             <Link href="/" className="inline-flex items-center mb-4 transition-transform hover:scale-105 duration-200">
               <Logo variant="light" />
             </Link>
-            <p className="text-sm leading-relaxed text-gray-400 mb-6 max-w-sm">
+            <p className="text-sm leading-relaxed text-slate-300 mb-6 max-w-sm">
               AI automation agency building n8n workflows, custom AI agents, and intelligent chatbots that save you hundreds of hours every month.
             </p>
             <div className="flex items-center gap-2.5">
               {socialLinks?.linkedin && (
                 <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="w-9 h-9 rounded-xl bg-gray-900 border border-gray-800 text-gray-400 hover:text-white hover:bg-brand-600 hover:border-brand-500 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm">
+                  className="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-brand-700 hover:bg-brand-600 hover:border-brand-500 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm">
                   <Linkedin className="w-4 h-4" />
                 </a>
               )}
               {socialLinks?.twitter && (
                 <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer"
                   aria-label="Twitter"
-                  className="w-9 h-9 rounded-xl bg-gray-900 border border-gray-800 text-gray-400 hover:text-white hover:bg-brand-600 hover:border-brand-500 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm">
+                  className="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-brand-700 hover:bg-brand-600 hover:border-brand-500 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm">
                   <Twitter className="w-4 h-4" />
                 </a>
               )}
               {socialLinks?.github && (
                 <a href={socialLinks.github} target="_blank" rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="w-9 h-9 rounded-xl bg-gray-900 border border-gray-800 text-gray-400 hover:text-white hover:bg-brand-600 hover:border-brand-500 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm">
+                  className="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-brand-700 hover:bg-brand-600 hover:border-brand-500 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm">
                   <Github className="w-4 h-4" />
                 </a>
               )}
               {socialLinks?.youtube && (
                 <a href={socialLinks.youtube} target="_blank" rel="noopener noreferrer"
                   aria-label="YouTube"
-                  className="w-9 h-9 rounded-xl bg-gray-900 border border-gray-800 text-gray-400 hover:text-white hover:bg-brand-600 hover:border-brand-500 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm">
+                  className="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-brand-700 hover:bg-brand-600 hover:border-brand-500 flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 shadow-sm">
                   <Youtube className="w-4 h-4" />
                 </a>
               )}
@@ -67,7 +67,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               {["n8n Automations", "AI Agents", "Chatbot Building", "Workflow Design"].map((s) => (
                 <li key={s}>
-                  <Link href="/services" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">{s}</Link>
+                  <Link href="/services" className="hover:text-brand-700 hover:translate-x-1 inline-block transition-all duration-200">{s}</Link>
                 </li>
               ))}
             </ul>
@@ -83,7 +83,7 @@ export function Footer() {
                 { href: "/contact", label: "Contact" },
               ].map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-white hover:translate-x-1 inline-block transition-all duration-200">{l.label}</Link>
+                  <Link href={l.href} className="hover:text-brand-700 hover:translate-x-1 inline-block transition-all duration-200">{l.label}</Link>
                 </li>
               ))}
             </ul>
@@ -94,7 +94,7 @@ export function Footer() {
               {SITE.email && (
                 <li className="flex items-start gap-2.5">
                   <Mail className="w-4 h-4 text-brand-400 shrink-0 mt-0.5" />
-                  <a href={`mailto:${SITE.email}`} className="hover:text-white transition-colors break-words leading-tight">
+                  <a href={`mailto:${SITE.email}`} className="hover:text-brand-700 transition-colors break-words leading-tight">
                     {SITE.email}
                   </a>
                 </li>
@@ -108,7 +108,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="mt-12 pt-8 border-t border-gray-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <div className="mt-12 pt-8 border-t border-gray-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>© {currentYear} CognitoByte. All rights reserved.</p>
           <p className="flex items-center gap-2">
             <span>Built with precision & high-performance modern tech</span>

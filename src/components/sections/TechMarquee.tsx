@@ -10,17 +10,17 @@ const TECH_ITEMS = [
   { name: "WhatsApp Cloud API", icon: MessageSquare, color: "text-green-300 border-green-400/25 bg-green-400/15" },
   { name: "MongoDB Atlas", icon: Database, color: "text-emerald-300 border-emerald-400/25 bg-emerald-400/15" },
   { name: "LangChain Agents", icon: Cpu, color: "text-cyan-300 border-cyan-400/25 bg-cyan-400/15" },
-  { name: "Next.js 14 Fullstack", icon: Terminal, color: "text-white border-white/25 bg-white/15" },
-  { name: "Enterprise Security", icon: ShieldCheck, color: "text-indigo-200 border-indigo-300/25 bg-indigo-400/15" },
+  { name: "Next.js 14 Fullstack", icon: Terminal, color: "text-white border-slate-300 bg-white/15" },
+  { name: "Enterprise Security", icon: ShieldCheck, color: "text-brand-700 border-indigo-300/25 bg-indigo-400/15" },
   { name: "Custom API Pipelines", icon: Layers, color: "text-[#9cb1ff] border-[#7b94ff]/30 bg-[#5d7cfa]/15" },
 ];
 
 export function TechMarquee() {
   return (
-    <div className="relative py-8 bg-[#161b2e] border-y border-white/[0.1] overflow-hidden">
+    <div className="relative py-8 bg-[#f1f5f9] border-y border-slate-200 overflow-hidden">
       {/* Side gradient fade masks */}
-      <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-r from-[#161b2e] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-l from-[#161b2e] to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-r from-[#f1f5f9] to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-l from-[#f1f5f9] to-transparent z-10 pointer-events-none" />
 
       <div className="flex w-max animate-shimmer" style={{ animation: "marquee 35s linear infinite" }}>
         {[...TECH_ITEMS, ...TECH_ITEMS, ...TECH_ITEMS].map((item, idx) => {

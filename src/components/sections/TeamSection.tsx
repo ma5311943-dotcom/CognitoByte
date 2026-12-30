@@ -45,16 +45,16 @@ function initials(name: string) {
 
 export function TeamSection() {
   return (
-    <section className="section-padding bg-[#182036] border-y border-white/5">
+    <section className="section-padding bg-[#f1f5f9] border-y border-white/5">
       <div className="container-tight">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-4">
             Our Team
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-3 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3 tracking-tight">
             The People Behind CognitoByte
           </h2>
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+          <p className="text-slate-600 text-lg max-w-2xl mx-auto">
             A small senior team covering engineering, automation, infrastructure, and design — so every project ships end to end.
           </p>
         </div>
@@ -65,7 +65,7 @@ export function TeamSection() {
             return (
               <div
                 key={member.name}
-                className="group bg-gray-900/70 border border-white/10 rounded-2xl p-6 text-center hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl hover:shadow-brand-500/10 backdrop-blur-md"
+                className="group bg-white border border-slate-200 rounded-2xl p-6 text-center hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 hover:shadow-xl hover:shadow-brand-500/10 backdrop-blur-md"
               >
                 <div className="relative mx-auto mb-5 h-16 w-16">
                   <div
@@ -73,24 +73,24 @@ export function TeamSection() {
                   >
                     {initials(member.name)}
                   </div>
-                  <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-[#1a2238]">
+                  <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-[#f8fafc]">
                     <Icon className="h-3.5 w-3.5 text-brand-400" />
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-white transition-colors group-hover:text-brand-300">
+                <h3 className="text-lg font-bold text-slate-900 transition-colors group-hover:text-brand-700">
                   {member.name}
                 </h3>
-                <p className="mt-1 mb-3 text-xs font-semibold uppercase tracking-wider text-brand-300">
+                <p className="mt-1 mb-3 text-xs font-semibold uppercase tracking-wider text-brand-700">
                   {member.role}
                 </p>
-                <p className="mb-5 text-sm leading-relaxed text-gray-400">{member.bio}</p>
+                <p className="mb-5 text-sm leading-relaxed text-slate-600">{member.bio}</p>
 
                 <div className="flex flex-wrap justify-center gap-2">
                   {member.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-gray-300"
+                      className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700"
                     >
                       {skill}
                     </span>

@@ -63,25 +63,25 @@ export default async function PricingPage() {
       />
       
       {/* Header */}
-      <section className="relative bg-gradient-to-b from-[#1c243d] via-[#14192b] to-[#14192b] py-24 px-4 text-center border-b border-white/10 overflow-hidden">
+      <section className="relative bg-gradient-to-b from-[#1c243d] via-[#14192b] to-[#14192b] py-24 px-4 text-center border-b border-slate-200 overflow-hidden">
         <div className="absolute top-0 right-1/3 w-[500px] h-[300px] bg-brand-500/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
         <div className="relative max-w-3xl mx-auto">
           <div className="label-tag mb-6 mx-auto w-fit">Transparent Pricing</div>
-          <h1 className="text-5xl sm:text-6xl font-black text-white mb-5 tracking-tight">
+          <h1 className="text-5xl sm:text-6xl font-black text-slate-900 mb-5 tracking-tight">
             Predictable plans. Real ROI.
           </h1>
-          <p className="text-xl text-gray-400 max-w-xl mx-auto leading-relaxed">
+          <p className="text-xl text-slate-600 max-w-xl mx-auto leading-relaxed">
             No hidden fees. No surprises. Pick a plan and start automating within days.
           </p>
         </div>
       </section>
       {/* Plans */}
-      <section className="section-padding bg-[#14192b]">
+      <section className="section-padding bg-[#f8fafc]">
         
         <div className="max-w-5xl mx-auto">
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-            {!data.length && <p className="col-span-full py-24 text-center text-gray-400 bg-gray-900/40 rounded-3xl border border-white/10">Data is currently unavailable. Please try again later.</p>}
+            {!data.length && <p className="col-span-full py-24 text-center text-slate-600 bg-white rounded-3xl border border-slate-200">Data is currently unavailable. Please try again later.</p>}
             {data
               .sort((a: any, b: any) => (a.order || 0) - (b.order || 0))
               .map((plan: any) => (
@@ -91,7 +91,7 @@ export default async function PricingPage() {
                     "rounded-3xl border p-8 relative flex flex-col justify-between transition-all duration-300 backdrop-blur-xl",
                     plan.isPopular
                       ? "bg-gradient-to-b from-gray-900 via-[#0d1226] to-gray-900 border-2 border-brand-400 text-white shadow-[0_0_50px_rgba(2,132,199,0.35)] md:-translate-y-3 md:scale-105"
-                      : "bg-gray-900/80 border-white/10 hover:border-brand-500/50 hover:shadow-[0_0_35px_rgba(79,110,247,0.22)] hover:-translate-y-1 text-white",
+                      : "bg-white border-slate-200 hover:border-brand-500/50 hover:shadow-[0_0_35px_rgba(79,110,247,0.22)] hover:-translate-y-1 text-white",
                   )}
                 >
                   
@@ -112,7 +112,7 @@ export default async function PricingPage() {
                       <p
                         className={cn(
                           "text-sm leading-relaxed",
-                          plan.isPopular ? "text-brand-100" : "text-gray-400",
+                          plan.isPopular ? "text-brand-100" : "text-slate-600",
                         )}
                       >
                         {plan.description}
@@ -128,7 +128,7 @@ export default async function PricingPage() {
                         <span
                           className={cn(
                             "text-sm font-medium ml-1",
-                            plan.isPopular ? "text-brand-200" : "text-gray-400",
+                            plan.isPopular ? "text-brand-200" : "text-slate-600",
                           )}
                         >
                           {plan.period}
@@ -148,7 +148,7 @@ export default async function PricingPage() {
                           />
                           <span
                             className={
-                              plan.isPopular ? "text-brand-100" : "text-gray-300"
+                              plan.isPopular ? "text-brand-100" : "text-slate-700"
                             }
                           >
                             {f}
@@ -174,7 +174,7 @@ export default async function PricingPage() {
           {/* FAQ / Note */}
           <div className="mt-16 text-center">
             
-            <p className="text-gray-400 text-sm mb-4">
+            <p className="text-slate-600 text-sm mb-4">
               All plans include a free 30-minute onboarding call. Not sure which
               plan fits? Let&apos;s talk.
             </p>
@@ -186,20 +186,20 @@ export default async function PricingPage() {
       </section>
 
       {/* FAQ */}
-      <section className="section-padding bg-[#182036] border-t border-white/5">
+      <section className="section-padding bg-[#f1f5f9] border-t border-white/5">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
             <div className="label-tag mb-4 mx-auto w-fit">FAQ</div>
-            <h2 className="text-3xl sm:text-4xl font-black text-white mb-3 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mb-3 tracking-tight">
               Questions, answered
             </h2>
-            <p className="text-gray-400">The things clients ask before starting a project.</p>
+            <p className="text-slate-600">The things clients ask before starting a project.</p>
           </div>
           <div className="space-y-3">
             {FAQS.map((faq) => (
               <details
                 key={faq.q}
-                className="group rounded-2xl border border-white/10 bg-gray-900/70 p-5 sm:p-6 transition-colors open:border-brand-500/40"
+                className="group rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 transition-colors open:border-brand-500/40"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-semibold text-white">
                   <span>{faq.q}</span>
@@ -207,7 +207,7 @@ export default async function PricingPage() {
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-gray-400">{faq.a}</p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">{faq.a}</p>
               </details>
             ))}
           </div>

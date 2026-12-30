@@ -113,17 +113,17 @@ export function ChatbotWidget() {
       >
         <div
           className={cn(
-            "rounded-3xl shadow-2xl border flex flex-col overflow-hidden backdrop-blur-2xl transition-all duration-300 bg-[#1c243d]/95 text-white",
+            "rounded-3xl shadow-2xl border flex flex-col overflow-hidden backdrop-blur-2xl transition-all duration-300 bg-[#f1f5f9]/95 text-white",
             isAdmin
               ? "border-indigo-500/30 shadow-indigo-500/20"
-              : "border-white/10 shadow-brand-500/20"
+              : "border-slate-200 shadow-brand-500/20"
           )}
           style={{ height: "70vh", maxHeight: "540px" }}
         >
           {/* Header */}
           <div
             className={cn(
-              "px-4 py-3 flex items-center justify-between shrink-0 shadow-sm border-b border-white/10",
+              "px-4 py-3 flex items-center justify-between shrink-0 shadow-sm border-b border-slate-200",
               isAdmin
                 ? "bg-gradient-to-r from-indigo-700 via-indigo-600 to-brand-700"
                 : "bg-gradient-to-r from-brand-600 to-indigo-600"
@@ -151,14 +151,14 @@ export function ChatbotWidget() {
               <button
                 onClick={() => setShowLeadModal(true)}
                 title="Leave your contact info"
-                className="text-white/80 hover:text-white transition-all p-1.5 rounded-lg hover:bg-white/15 active:scale-95 text-xs flex items-center gap-1"
+                className="text-white/80 hover:text-brand-700 transition-all p-1.5 rounded-lg hover:bg-white/15 active:scale-95 text-xs flex items-center gap-1"
               >
                 <UserCheck className="w-3.5 h-3.5" />
                 <span className="text-[10px] hidden sm:inline">Connect</span>
               </button>
               <button
                 onClick={() => setIsOpen(false)}
-                className="text-white/80 hover:text-white transition-all p-1.5 rounded-lg hover:bg-white/15 active:scale-95"
+                className="text-white/80 hover:text-brand-700 transition-all p-1.5 rounded-lg hover:bg-white/15 active:scale-95"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -181,7 +181,7 @@ export function ChatbotWidget() {
                       "w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-auto mr-2 mb-0.5 border",
                       isAdmin
                         ? "bg-indigo-500/20 border-indigo-500/30 text-indigo-300"
-                        : "bg-brand-500/20 border-brand-500/30 text-brand-300"
+                        : "bg-brand-500/20 border-brand-500/30 text-brand-700"
                     )}
                   >
                     {isAdmin ? (
@@ -196,7 +196,7 @@ export function ChatbotWidget() {
                     "text-xs sm:text-sm rounded-2xl px-3.5 py-2.5 max-w-[88%] sm:max-w-[85%] leading-relaxed break-words",
                     msg.role === "user"
                       ? "bg-gradient-to-r from-brand-500 to-indigo-600 text-white rounded-br-xs shadow-md"
-                      : "bg-white/5 border border-white/10 text-gray-200 rounded-bl-xs"
+                      : "bg-slate-100 border border-slate-200 text-gray-200 rounded-bl-xs"
                   )}
                 >
                   {msg.role === "assistant" ? (
@@ -211,7 +211,7 @@ export function ChatbotWidget() {
                                 href={href}
                                 target={isExternal ? "_blank" : undefined}
                                 rel={isExternal ? "noopener noreferrer" : undefined}
-                                className="inline-flex items-center gap-0.5 text-brand-400 hover:text-brand-300 underline font-medium transition-colors"
+                                className="inline-flex items-center gap-0.5 text-brand-400 hover:text-brand-700 underline font-medium transition-colors"
                                 {...props}
                               >
                                 {children}
@@ -263,12 +263,12 @@ export function ChatbotWidget() {
                     "w-6 h-6 rounded-full flex items-center justify-center shrink-0 mr-2 mb-0.5 border",
                     isAdmin
                       ? "bg-indigo-500/20 border-indigo-500/30 text-indigo-300"
-                      : "bg-brand-500/20 border-brand-500/30 text-brand-300"
+                      : "bg-brand-500/20 border-brand-500/30 text-brand-700"
                   )}
                 >
                   <Bot className="w-3 h-3" />
                 </div>
-                <div className="bg-white/5 border border-white/10 rounded-2xl rounded-bl-xs px-3.5 py-2.5 flex items-center gap-1.5 text-xs text-gray-400">
+                <div className="bg-slate-100 border border-slate-200 rounded-2xl rounded-bl-xs px-3.5 py-2.5 flex items-center gap-1.5 text-xs text-slate-600">
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-400" />
                   <span>Searching database & generating response...</span>
                 </div>
@@ -295,7 +295,7 @@ export function ChatbotWidget() {
 
           {/* Quick Lead Capture Overlay */}
           {showLeadModal && (
-            <div className="absolute inset-x-0 bottom-0 bg-[#0e1122]/98 border-t border-white/15 p-4 z-20 backdrop-blur-md animate-fade-in">
+            <div className="absolute inset-x-0 bottom-0 bg-[#0e1122]/98 border-t border-slate-200 p-4 z-20 backdrop-blur-md animate-fade-in">
               <div className="flex items-center justify-between mb-2">
                 <p className="text-xs font-bold text-white flex items-center gap-1.5">
                   <UserCheck className="w-3.5 h-3.5 text-brand-400" />
@@ -303,7 +303,7 @@ export function ChatbotWidget() {
                 </p>
                 <button
                   onClick={() => setShowLeadModal(false)}
-                  className="text-gray-400 hover:text-white"
+                  className="text-slate-600 hover:text-brand-700"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -321,7 +321,7 @@ export function ChatbotWidget() {
                     placeholder="Your Name"
                     value={leadName}
                     onChange={(e) => setLeadName(e.target.value)}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder:text-gray-500 outline-none focus:border-brand-500"
+                    className="w-full bg-black/40 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-white placeholder:text-slate-500 outline-none focus:border-brand-500"
                   />
                   <input
                     type="email"
@@ -329,13 +329,13 @@ export function ChatbotWidget() {
                     placeholder="Your Email"
                     value={leadEmail}
                     onChange={(e) => setLeadEmail(e.target.value)}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder:text-gray-500 outline-none focus:border-brand-500"
+                    className="w-full bg-black/40 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-white placeholder:text-slate-500 outline-none focus:border-brand-500"
                   />
                   <div className="flex items-center justify-end gap-2 pt-1">
                     <button
                       type="button"
                       onClick={() => setShowLeadModal(false)}
-                      className="px-2.5 py-1 text-xs text-gray-400 hover:text-white"
+                      className="px-2.5 py-1 text-xs text-slate-600 hover:text-brand-700"
                     >
                       Cancel
                     </button>
@@ -353,10 +353,10 @@ export function ChatbotWidget() {
           )}
 
           {/* Input */}
-          <div className="border-t border-white/10 p-2 sm:p-3 shrink-0 bg-white/5">
+          <div className="border-t border-slate-200 p-2 sm:p-3 shrink-0 bg-slate-100">
             <form
               onSubmit={handleSubmit}
-              className="flex items-center gap-2 rounded-xl px-3 py-1.5 bg-black/40 border border-white/10"
+              className="flex items-center gap-2 rounded-xl px-3 py-1.5 bg-black/40 border border-slate-200"
             >
               <input
                 ref={inputRef}
@@ -367,7 +367,7 @@ export function ChatbotWidget() {
                     ? "Ask to search live telemetry, projects, or orders..."
                     : "Ask about WhatsApp bots, n8n automations, Next.js, or custom ideas..."
                 }
-                className="flex-1 bg-transparent text-xs sm:text-sm outline-none text-white placeholder:text-gray-500"
+                className="flex-1 bg-transparent text-xs sm:text-sm outline-none text-white placeholder:text-slate-500"
                 disabled={isLoading}
               />
               <button
@@ -377,13 +377,13 @@ export function ChatbotWidget() {
                   "w-8 h-8 rounded-lg flex items-center justify-center transition-all",
                   input.trim() && !isLoading
                     ? "bg-gradient-to-r from-brand-500 to-indigo-600 text-white hover:brightness-110 shadow-sm"
-                    : "bg-white/5 text-gray-600 cursor-not-allowed"
+                    : "bg-slate-100 text-gray-600 cursor-not-allowed"
                 )}
               >
                 <Send className="w-3.5 h-3.5" />
               </button>
             </form>
-            <p className="text-center text-gray-500 text-[10px] mt-1.5">
+            <p className="text-center text-slate-500 text-[10px] mt-1.5">
               Powered by Grok (xAI) · Database-Grounded Assistant
             </p>
           </div>
@@ -394,9 +394,9 @@ export function ChatbotWidget() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "fixed bottom-6 right-4 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 group border border-white/15",
+          "fixed bottom-6 right-4 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 group border border-slate-200",
           isOpen
-            ? "bg-gray-900 text-white"
+            ? "bg-white text-white"
             : isAdmin
             ? "bg-gradient-to-br from-indigo-600 via-indigo-500 to-brand-600 text-white shadow-indigo-500/40"
             : "bg-gradient-to-br from-brand-500 via-brand-600 to-indigo-600 text-white shadow-brand-500/40"

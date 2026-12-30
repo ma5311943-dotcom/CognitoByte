@@ -61,13 +61,13 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#14192b]/85 backdrop-blur-2xl border-b border-white/15 shadow-2xl shadow-black/30 transition-all duration-300">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 shadow-sm transition-all duration-300">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-3 items-center h-16">
             {/* Logo — left col */}
             <div className="flex items-center gap-2.5 min-w-0">
               <Link href="/" className="flex items-center hover:scale-105 transition-transform duration-200">
-                <Logo variant="light" />
+                <Logo variant="dark" />
               </Link>
               <VisitCounter className="hidden md:inline-flex" />
             </div>
@@ -81,15 +81,15 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
                   className={cn(
                     "inline-flex items-center gap-1 px-3 py-2 rounded-xl text-[13px] font-medium transition-all duration-200 whitespace-nowrap",
                     servicesDropdown.some((s) => pathname === s.href || pathname.startsWith(s.href + "/"))
-                      ? "text-brand-300 bg-brand-500/20 border border-brand-500/30 shadow-[0_0_15px_rgba(79,110,247,0.3)]"
-                      : "text-gray-300 hover:text-white hover:bg-white/10"
+                      ? "text-brand-700 bg-brand-50 border border-brand-200"
+                      : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
                   )}
                 >
                   Services
                   <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" />
                 </button>
                 <div className="absolute left-0 top-full pt-2 w-60 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
-                  <div className="bg-[#0d1020]/95 backdrop-blur-2xl border border-white/10 rounded-2xl p-2 shadow-2xl shadow-black/60">
+                  <div className="bg-white border border-slate-200 rounded-2xl p-2 shadow-xl shadow-slate-200/60">
                     {servicesDropdown.map((item) => (
                       <Link
                         key={item.href}
@@ -97,12 +97,12 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
                         className={cn(
                           "block px-3.5 py-2.5 rounded-xl transition-all duration-150",
                           pathname === item.href || pathname.startsWith(item.href + "/")
-                            ? "bg-brand-500/20 text-brand-300 border border-brand-500/30"
-                            : "text-gray-200 hover:bg-white/10 hover:text-white"
+                            ? "bg-brand-50 text-brand-700 border border-brand-200"
+                            : "text-slate-800 hover:bg-slate-100 hover:text-slate-900"
                         )}
                       >
                         <div className="text-[13px] font-semibold">{item.label}</div>
-                        <div className="text-[11px] text-gray-400">{item.desc}</div>
+                        <div className="text-[11px] text-slate-500">{item.desc}</div>
                       </Link>
                     ))}
                   </div>
@@ -116,8 +116,8 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
                   className={cn(
                     "px-3 py-2 rounded-xl text-[13px] font-medium transition-all duration-200 whitespace-nowrap",
                     pathname === link.href || pathname.startsWith(link.href + "/")
-                      ? "text-brand-300 bg-brand-500/20 border border-brand-500/30 shadow-[0_0_15px_rgba(79,110,247,0.3)]"
-                      : "text-gray-300 hover:text-white hover:bg-white/10"
+                      ? "text-brand-700 bg-brand-50 border border-brand-200"
+                      : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
                   )}
                 >
                   {link.label}
@@ -215,7 +215,7 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
       {isOpen && (
         <>
           <div className="fixed inset-0 top-16 z-40 lg:hidden bg-black/60 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
-          <div className="fixed left-0 right-0 top-16 z-50 lg:hidden bg-[#14192b]/95 backdrop-blur-2xl border-b border-white/15 py-5 px-6 animate-fade-in max-h-[calc(100vh-4rem)] overflow-y-auto flex flex-col items-start gap-1 shadow-2xl">
+          <div className="fixed left-0 right-0 top-16 z-50 lg:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 py-5 px-6 animate-fade-in max-h-[calc(100vh-4rem)] overflow-y-auto flex flex-col items-start gap-1 shadow-xl">
             {[
               { href: "/services", label: "Services" },
               { href: "/automations", label: "Automations" },
@@ -228,8 +228,8 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
                 className={cn(
                   "px-3.5 py-2 rounded-xl text-sm font-medium transition-all w-full",
                   pathname === link.href
-                    ? "text-brand-300 bg-brand-500/20 border border-brand-500/30 font-semibold"
-                    : "text-gray-300 hover:bg-white/10 hover:text-white"
+                    ? "text-brand-700 bg-brand-50 border border-brand-200 font-semibold"
+                    : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                 )}
               >
                 {link.label}

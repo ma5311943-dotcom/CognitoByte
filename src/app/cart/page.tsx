@@ -71,13 +71,13 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-[#14192b] text-white min-h-screen">
+      <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-[#f8fafc] text-white min-h-screen">
         <div className="max-w-2xl mx-auto text-center py-16">
-          <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto mb-6 shadow-xl">
+          <div className="w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center mx-auto mb-6 shadow-xl">
             <ShoppingBag className="w-8 h-8 text-brand-400" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black mb-2 text-white">Your cart is empty</h1>
-          <p className="text-gray-400 mb-8 text-sm sm:text-base">
+          <h1 className="text-2xl sm:text-3xl font-black mb-2 text-slate-900">Your cart is empty</h1>
+          <p className="text-slate-600 mb-8 text-sm sm:text-base">
             Explore our enterprise digital assets, automation templates, and agent systems.
           </p>
           <Link href="/products" className="btn-primary">
@@ -89,44 +89,44 @@ export default function CartPage() {
   }
 
   return (
-    <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-[#14192b] text-white min-h-screen">
+    <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-[#f8fafc] text-white min-h-screen">
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl sm:text-3xl font-black flex items-center gap-2 tracking-tight">
             <ShoppingCart className="w-6 h-6 text-brand-400" /> Your Shopping Cart
           </h1>
-          <span className="text-xs sm:text-sm text-gray-400 font-medium">{count} {count === 1 ? "item" : "items"}</span>
+          <span className="text-xs sm:text-sm text-slate-600 font-medium">{count} {count === 1 ? "item" : "items"}</span>
         </div>
 
         <div className="space-y-3">
           {items.map((item) => (
             <div
               key={item.productId}
-              className="bg-gray-900/80 border border-white/10 rounded-2xl p-4 flex items-center gap-4 backdrop-blur-md hover:border-brand-500/30 transition-all shadow-lg"
+              className="bg-white border border-slate-200 rounded-2xl p-4 flex items-center gap-4 backdrop-blur-md hover:border-brand-500/30 transition-all shadow-lg"
             >
               {item.imageUrl ? (
                 <img
                   src={item.imageUrl}
                   alt={item.name}
-                  className="w-20 h-20 rounded-xl object-cover border border-white/10 shrink-0"
+                  className="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0"
                 />
               ) : (
-                <div className="w-20 h-20 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-                  <ShoppingBag className="w-6 h-6 text-gray-400" />
+                <div className="w-20 h-20 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0">
+                  <ShoppingBag className="w-6 h-6 text-slate-600" />
                 </div>
               )}
               <div className="flex-1 min-w-0">
                 <Link
                   href={`/products/${item.slug}`}
-                  className="font-bold text-white hover:text-brand-300 truncate block transition-colors"
+                  className="font-bold text-white hover:text-brand-700 truncate block transition-colors"
                 >
                   {item.name}
                 </Link>
-                <p className="text-xs sm:text-sm text-brand-300 font-mono mt-0.5">${item.price.toFixed(2)} each</p>
+                <p className="text-xs sm:text-sm text-brand-700 font-mono mt-0.5">${item.price.toFixed(2)} each</p>
                 <div className="flex items-center gap-2 mt-2">
                   <button
                     onClick={() => dispatch(updateQuantity({ productId: item.productId, quantity: item.quantity - 1 }))}
-                    className="p-1 rounded-md border border-white/10 hover:bg-white/10 text-gray-300 transition-colors"
+                    className="p-1 rounded-md border border-slate-200 hover:bg-slate-100 text-slate-700 transition-colors"
                     aria-label="Decrease quantity"
                   >
                     <Minus className="w-3.5 h-3.5" />
@@ -134,7 +134,7 @@ export default function CartPage() {
                   <span className="text-xs sm:text-sm font-semibold w-6 text-center text-white">{item.quantity}</span>
                   <button
                     onClick={() => dispatch(updateQuantity({ productId: item.productId, quantity: item.quantity + 1 }))}
-                    className="p-1 rounded-md border border-white/10 hover:bg-white/10 text-gray-300 transition-colors"
+                    className="p-1 rounded-md border border-slate-200 hover:bg-slate-100 text-slate-700 transition-colors"
                     aria-label="Increase quantity"
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -145,7 +145,7 @@ export default function CartPage() {
                 <span className="font-bold font-mono text-white">${(item.price * item.quantity).toFixed(2)}</span>
                 <button
                   onClick={() => dispatch(removeItem(item.productId))}
-                  className="p-1.5 rounded-lg text-gray-400 hover:text-red-400 hover:bg-white/5 transition-colors"
+                  className="p-1.5 rounded-lg text-slate-600 hover:text-red-400 hover:bg-slate-100 transition-colors"
                   aria-label="Remove item"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -155,14 +155,14 @@ export default function CartPage() {
           ))}
         </div>
 
-        <div className="bg-gray-900/80 border border-white/10 rounded-2xl p-6 mt-6 backdrop-blur-md shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 mt-6 backdrop-blur-md shadow-xl">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-sm text-gray-400">Subtotal</span>
+            <span className="text-sm text-slate-600">Subtotal</span>
             <span className="text-2xl font-black font-mono text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-indigo-300">
               ${subtotal.toFixed(2)}
             </span>
           </div>
-          <p className="flex items-center gap-1.5 text-xs text-gray-400 mb-6">
+          <p className="flex items-center gap-1.5 text-xs text-slate-600 mb-6">
             <Zap className="w-3.5 h-3.5 text-brand-400" /> Digital assets are unlocked in your account instantly upon checkout.
           </p>
           <div className="flex flex-wrap items-center gap-3">
@@ -173,10 +173,10 @@ export default function CartPage() {
               Clear Cart
             </button>
           </div>
-          <div className="mt-6 pt-4 border-t border-white/10">
+          <div className="mt-6 pt-4 border-t border-slate-200">
             <Link
               href="/products"
-              className="inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-white transition-colors group"
+              className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-brand-700 transition-colors group"
             >
               <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" /> Continue shopping
             </Link>

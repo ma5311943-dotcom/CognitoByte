@@ -88,7 +88,7 @@ export function ShowcaseSlider() {
   const slide = SLIDES[current];
 
   return (
-    <section className="relative py-20 bg-[#121626] overflow-hidden">
+    <section className="relative py-20 bg-[#f8fafc] overflow-hidden">
       {/* Background radial glows */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-[#5d7cfa]/15 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 right-1/4 w-[500px] h-[500px] bg-[#7b6cf6]/15 rounded-full blur-[120px] pointer-events-none" />
@@ -96,21 +96,21 @@ export function ShowcaseSlider() {
       <div className="container-custom relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/[0.15] text-indigo-200 text-xs font-semibold uppercase tracking-wider backdrop-blur-md mb-4 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-brand-700 text-xs font-semibold uppercase tracking-wider backdrop-blur-md mb-4 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#7b98ff]" />
             <span>Interactive Innovation Showcase</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             Architecting the Future of <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7b98ff] via-indigo-200 to-[#b097ff]">Autonomous Business</span>
           </h2>
-          <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+          <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
             Discover how CognitoByte combines modern AI agent architectures, self-healing workflows, and custom telemetry to automate entire business departments.
           </p>
         </div>
 
         {/* Carousel Card */}
         <div
-          className="relative bg-gradient-to-br from-[#202742]/90 via-[#1a2139]/80 to-[#161c32]/90 rounded-3xl border border-white/[0.14] p-6 sm:p-10 shadow-2xl backdrop-blur-xl overflow-hidden group"
+          className="relative bg-gradient-to-br from-white via-slate-50 to-indigo-50/40 rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-2xl backdrop-blur-xl overflow-hidden group"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -136,12 +136,12 @@ export function ShowcaseSlider() {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight mb-4 tracking-tight transition-all duration-500">
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight mb-4 tracking-tight transition-all duration-500">
                   {slide.title}
                 </h3>
 
                 {/* Subtitle */}
-                <p className="text-slate-200/90 text-sm sm:text-base leading-relaxed mb-8">
+                <p className="text-slate-700 text-sm sm:text-base leading-relaxed mb-8">
                   {slide.subtitle}
                 </p>
 
@@ -152,11 +152,11 @@ export function ShowcaseSlider() {
                     return (
                       <div
                         key={idx}
-                        className="bg-white/[0.08] border border-white/[0.14] rounded-2xl p-4 backdrop-blur-md hover:border-white/25 transition-all"
+                        className="bg-white border border-slate-200 rounded-2xl p-4 backdrop-blur-md hover:border-slate-300 transition-all"
                       >
                         <div className="flex items-center gap-2 text-[#8ba5ff] mb-1">
                           <Icon className="w-4 h-4" />
-                          <span className="text-xs text-slate-300 font-medium">{metric.label}</span>
+                          <span className="text-xs text-slate-600 font-medium">{metric.label}</span>
                         </div>
                         <div className="text-xl sm:text-2xl font-black text-white tracking-tight">
                           {metric.value}
@@ -179,7 +179,7 @@ export function ShowcaseSlider() {
 
                 <Link
                   href="/contact"
-                  className="btn-secondary bg-white/[0.12] hover:bg-white/[0.2] border-white/25 inline-flex items-center gap-2"
+                  className="btn-secondary bg-white hover:bg-white/[0.2] border-slate-300 inline-flex items-center gap-2"
                 >
                   <span>Schedule Consultation</span>
                 </Link>
@@ -188,7 +188,7 @@ export function ShowcaseSlider() {
 
             {/* Right Image Display */}
             <div className="lg:col-span-6 relative">
-              <div className="relative aspect-[16/10] sm:aspect-[16/10] rounded-2xl overflow-hidden border border-white/20 shadow-2xl group/img">
+              <div className="relative aspect-[16/10] sm:aspect-[16/10] rounded-2xl overflow-hidden border border-slate-200 shadow-2xl group/img">
                 <Image
                   src={slide.image}
                   alt={slide.title}
@@ -198,17 +198,17 @@ export function ShowcaseSlider() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
                 {/* Luminous overlay gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#121626]/55 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent pointer-events-none" />
 
                 {/* Floating pill badge on image */}
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between bg-[#121626]/65 backdrop-blur-md border border-white/15 rounded-xl px-4 py-2.5">
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between bg-[#f8fafc]/65 backdrop-blur-md border border-slate-200 rounded-xl px-4 py-2.5">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                     <span className="text-xs font-semibold text-white tracking-wide">
                       Live CognitoByte Architecture
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-300">
+                  <span className="text-[11px] font-mono text-slate-600">
                     Slide {current + 1} of {SLIDES.length}
                   </span>
                 </div>
@@ -217,7 +217,7 @@ export function ShowcaseSlider() {
           </div>
 
           {/* Slider Controls Bar */}
-          <div className="mt-8 pt-6 border-t border-white/[0.12] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
             {/* Dots */}
             <div className="flex items-center gap-2.5">
               {SLIDES.map((_, idx) => (
@@ -238,14 +238,14 @@ export function ShowcaseSlider() {
             <div className="flex items-center gap-2">
               <button
                 onClick={prevSlide}
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+                className="w-10 h-10 rounded-full bg-slate-100 hover:bg-white/20 border border-slate-200 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95"
                 aria-label="Previous slide"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={nextSlide}
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+                className="w-10 h-10 rounded-full bg-slate-100 hover:bg-white/20 border border-slate-200 text-white flex items-center justify-center transition-all hover:scale-105 active:scale-95"
                 aria-label="Next slide"
               >
                 <ChevronRight className="w-5 h-5" />

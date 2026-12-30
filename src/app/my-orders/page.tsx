@@ -50,7 +50,7 @@ export default function MyOrdersPage() {
             <Package className="w-8 h-8 text-brand-400" />
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold mb-2">No orders yet</h1>
-          <p className="text-gray-500 mb-6">When you buy a digital asset, your orders will appear here.</p>
+          <p className="text-slate-500 mb-6">When you buy a digital asset, your orders will appear here.</p>
           <Link href="/products" className="btn-primary">Browse Digital Assets</Link>
         </div>
       </div>
@@ -86,7 +86,7 @@ export default function MyOrdersPage() {
             return (
               <div key={order._id} className="card p-5">
                 <div className="flex items-center justify-between mb-4">
-                  <div className="text-xs text-gray-400">
+                  <div className="text-xs text-slate-600">
                     Order #{order._id.slice(-6)} · {new Date(order.createdAt).toLocaleDateString()}
                   </div>
                   {getStatusBadge(order.status)}
@@ -98,12 +98,12 @@ export default function MyOrdersPage() {
                         <img src={item.imageUrl} alt={item.name} className="w-16 h-16 rounded-lg object-cover border border-gray-200 shrink-0" />
                       ) : (
                         <div className="w-16 h-16 rounded-lg bg-gray-100 flex items-center justify-center shrink-0">
-                          <ShoppingBag className="w-6 h-6 text-gray-300" />
+                          <ShoppingBag className="w-6 h-6 text-slate-700" />
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
                         <p className="font-medium truncate">{item.name}</p>
-                        <p className="text-sm text-gray-500">Qty {item.quantity} · ${item.price.toFixed(2)}</p>
+                        <p className="text-sm text-slate-500">Qty {item.quantity} · ${item.price.toFixed(2)}</p>
                       </div>
                       {isFinished ? (
                         item.fileUrl ? (
@@ -111,7 +111,7 @@ export default function MyOrdersPage() {
                             <Download className="w-3.5 h-3.5" /> Download
                           </a>
                         ) : (
-                          <span className="text-xs text-gray-400 shrink-0">No file</span>
+                          <span className="text-xs text-slate-600 shrink-0">No file</span>
                         )
                       ) : order.status === "cancelled" ? (
                         <span className="text-xs text-rose-500 font-medium shrink-0">Order Cancelled</span>
@@ -124,7 +124,7 @@ export default function MyOrdersPage() {
                   ))}
                 </div>
                 <div className="mt-4 pt-3 border-t border-gray-100 flex justify-end">
-                  <span className="text-sm text-gray-500">Total: </span>
+                  <span className="text-sm text-slate-500">Total: </span>
                   <span className="text-base font-bold font-mono ml-2">${order.total.toFixed(2)}</span>
                 </div>
               </div>

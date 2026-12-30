@@ -15,9 +15,9 @@ interface Props {
 }
 export function HeroSection({ hero }: Props) {
   return (
-    <section className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-[#121626]">
+    <section className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-[#f8fafc]">
       {/* Subtle lifted vertical wash + animated glowing mesh orbs in background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#1a2038]/50 via-transparent to-[#161b2e]/40 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-indigo-50/70 via-transparent to-slate-100/60 pointer-events-none" />
       <div className="absolute inset-0 dot-pattern opacity-70" />
       <div className="absolute top-1/4 -left-32 w-96 h-96 bg-[#5d7cfa]/25 rounded-full blur-[120px] pointer-events-none animate-blob" />
       <div className="absolute top-1/3 -right-32 w-96 h-96 bg-[#8b6ff7]/20 rounded-full blur-[130px] pointer-events-none animate-blob animation-delay-200" />
@@ -26,12 +26,12 @@ export function HeroSection({ hero }: Props) {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 text-indigo-200 bg-[#5d7cfa]/20 border border-[#7b94ff]/35 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-6 backdrop-blur-md shadow-[0_0_20px_rgba(93,124,250,0.28)] animate-fade-up">
+            <div className="inline-flex items-center gap-2 text-brand-700 bg-[#5d7cfa]/20 border border-[#7b94ff]/35 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest mb-6 backdrop-blur-md shadow-[0_0_20px_rgba(93,124,250,0.28)] animate-fade-up">
               <span className="w-2 h-2 bg-emerald-400 rounded-full animate-ping" />
               AI Automation Agency
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight text-white mb-6 animate-fade-up animate-delay-100">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight text-slate-900 mb-6 animate-fade-up animate-delay-100">
               {hero.headline.split(" ").map((word, i) =>
                 i >= 4 ? (
                   <span key={i} className="bg-gradient-to-r from-[#7b98ff] via-indigo-200 to-[#b097ff] bg-clip-text text-transparent">
@@ -43,7 +43,7 @@ export function HeroSection({ hero }: Props) {
               )}
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-200/90 leading-relaxed mb-8 max-w-lg animate-fade-up animate-delay-200 font-normal">
+            <p className="text-base sm:text-lg text-slate-700 leading-relaxed mb-8 max-w-lg animate-fade-up animate-delay-200 font-normal">
               {hero.subheadline}
             </p>
 
@@ -51,7 +51,7 @@ export function HeroSection({ hero }: Props) {
               <Link href="/projects" className="btn-primary bg-gradient-to-r from-[#5d7cfa] via-[#6c75f8] to-[#8b6ff7] hover:from-[#4f6ef7] hover:to-[#7a5df2] text-sm px-6 py-3.5 shadow-xl shadow-[#5d7cfa]/30">
                 {hero.ctaPrimary} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link href="/pricing" className="btn-secondary bg-white/[0.12] hover:bg-white/[0.2] border-white/25 text-sm px-6 py-3.5">
+              <Link href="/pricing" className="btn-secondary bg-white hover:bg-white/[0.2] border-slate-300 text-sm px-6 py-3.5">
                 {hero.ctaSecondary}
               </Link>
             </div>
@@ -67,7 +67,7 @@ export function HeroSection({ hero }: Props) {
                   </div>
                 ))}
               </div>
-              <p className="text-sm text-slate-300 font-medium">
+              <p className="text-sm text-slate-600 font-medium">
                 <span className="font-bold text-white">50+ automations</span> built for forward-thinking clients
               </p>
             </div>
@@ -84,7 +84,7 @@ export function HeroSection({ hero }: Props) {
                     className="object-cover"
                     priority
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#121626]/45 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent" />
                 </div>
 
                 {/* Floating high-contrast mixed card overlay */}
@@ -93,7 +93,7 @@ export function HeroSection({ hero }: Props) {
                     ⚡
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500 font-semibold uppercase tracking-wider">Avg. Time Saved</p>
+                    <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Avg. Time Saved</p>
                     <p className="text-lg font-black text-gray-950">20+ hrs / week</p>
                   </div>
                 </div>
@@ -121,7 +121,7 @@ function HeroIllustration() {
           <div className="w-3 h-3 rounded-full bg-red-400" />
           <div className="w-3 h-3 rounded-full bg-yellow-400" />
           <div className="w-3 h-3 rounded-full bg-green-400" />
-          <span className="ml-2 text-xs text-gray-400 font-mono">
+          <span className="ml-2 text-xs text-slate-600 font-mono">
             workflow.n8n
           </span>
         </div>
@@ -147,7 +147,7 @@ function HeroIllustration() {
             {
               label: "Send Slack Alert",
               status: "pending",
-              color: "bg-gray-100 text-gray-500",
+              color: "bg-gray-100 text-slate-500",
             },
           ].map((node, i) => (
             <div
@@ -171,7 +171,7 @@ function HeroIllustration() {
             </div>
           ))}
         </div>
-        <div className="mt-4 text-xs text-gray-400 font-mono">
+        <div className="mt-4 text-xs text-slate-600 font-mono">
           
           Executed in 1.2s · Saved 45 min/day
         </div>
@@ -183,7 +183,7 @@ function HeroIllustration() {
       </div>
       <div className="absolute -bottom-4 -left-4 bg-white border border-gray-100 shadow-lg rounded-xl px-4 py-2.5">
         
-        <p className="text-xs text-gray-500">Time saved today</p>
+        <p className="text-xs text-slate-500">Time saved today</p>
         <p className="text-xl font-bold text-brand-500">4.5 hrs</p>
       </div>
     </div>

@@ -45,8 +45,8 @@ export default function AdminVisitsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Website Visits</h1>
-        <p className="text-gray-400 mt-1 text-xs sm:text-sm">
+        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Website Visits</h1>
+        <p className="text-slate-600 mt-1 text-xs sm:text-sm">
           Daily visit counts only — no IP addresses or device data are stored.
         </p>
       </div>
@@ -55,13 +55,13 @@ export default function AdminVisitsPage() {
         {cards.map((card) => {
           const Icon = card.icon;
           return (
-            <div key={card.label} className="bg-gray-900/80 border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-md shadow-xl hover:border-brand-500/30 transition-all">
+            <div key={card.label} className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 backdrop-blur-md shadow-xl hover:border-brand-500/30 transition-all">
               <div className="flex items-center gap-3">
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${card.color}`}>
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs text-gray-400 truncate font-semibold uppercase tracking-wider">{card.label}</p>
+                  <p className="text-xs text-slate-600 truncate font-semibold uppercase tracking-wider">{card.label}</p>
                   <p className="text-2xl font-black text-white mt-0.5">
                     {loading ? "—" : card.value.toLocaleString()}
                   </p>
@@ -72,24 +72,24 @@ export default function AdminVisitsPage() {
         })}
       </div>
 
-      <div className="bg-gray-900/80 border border-white/10 rounded-2xl p-6 backdrop-blur-md shadow-xl">
-        <h2 className="font-bold text-white text-base mb-4 flex items-center justify-between">
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 backdrop-blur-md shadow-xl">
+        <h2 className="font-bold text-slate-900 text-base mb-4 flex items-center justify-between">
           <span>Last 7 Days Traffic</span>
-          <span className="text-xs font-mono text-gray-400">Peak: {maxDaily} visits</span>
+          <span className="text-xs font-mono text-slate-600">Peak: {maxDaily} visits</span>
         </h2>
         {loading ? (
-          <p className="text-gray-400 text-sm py-16 text-center">Loading visit counts...</p>
+          <p className="text-slate-600 text-sm py-16 text-center">Loading visit counts...</p>
         ) : (
-          <div className="flex items-end justify-between gap-2 h-44 pt-4 border-b border-white/10 pb-2">
+          <div className="flex items-end justify-between gap-2 h-44 pt-4 border-b border-slate-200 pb-2">
             {stats?.daily.map((d) => (
               <div key={d.date} className="flex flex-col items-center gap-1.5 flex-1 min-w-0 group">
-                <span className="text-[10px] text-gray-400 font-mono group-hover:text-white transition-colors">{d.count}</span>
+                <span className="text-[10px] text-slate-600 font-mono group-hover:text-brand-700 transition-colors">{d.count}</span>
                 <div
                   className="w-full rounded-t-lg bg-gradient-to-t from-brand-600 to-indigo-500 group-hover:brightness-125 transition-all shadow-sm"
                   style={{ height: `${Math.max((d.count / maxDaily) * 100, 6)}%` }}
                   title={`${d.count} visits`}
                 />
-                <span className="text-[10px] text-gray-400 truncate w-full text-center font-mono">
+                <span className="text-[10px] text-slate-600 truncate w-full text-center font-mono">
                   {new Date(d.date).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                 </span>
               </div>

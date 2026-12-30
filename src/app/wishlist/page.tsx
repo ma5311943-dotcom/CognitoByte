@@ -88,7 +88,7 @@ export default function WishlistPage() {
           <Heart className="w-8 h-8 text-rose-500" />
         </div>
         <h1 className="text-2xl font-bold mb-2">Please Sign In</h1>
-        <p className="text-sm text-gray-500 mb-6">
+        <p className="text-sm text-slate-500 mb-6">
           You need to be logged in to view and manage your saved wishlist products.
         </p>
         <Link href="/login?redirect=/wishlist" className="btn-primary">
@@ -105,7 +105,7 @@ export default function WishlistPage() {
           <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-2">
             <Heart className="w-7 h-7 text-rose-500 fill-rose-500" /> Saved Wishlist
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             {wishlist.length} {wishlist.length === 1 ? "saved asset" : "saved assets"}
           </p>
         </div>
@@ -116,9 +116,9 @@ export default function WishlistPage() {
 
       {wishlist.length === 0 ? (
         <div className="card p-12 text-center max-w-md mx-auto">
-          <Heart className="w-12 h-12 text-gray-300 mx-auto mb-3" />
+          <Heart className="w-12 h-12 text-slate-700 mx-auto mb-3" />
           <h3 className="text-lg font-bold text-gray-900 mb-1">Your wishlist is empty</h3>
-          <p className="text-sm text-gray-500 mb-6">
+          <p className="text-sm text-slate-500 mb-6">
             Click the heart icon on any product to save items for later.
           </p>
           <Link href="/products" className="btn-primary">
@@ -138,7 +138,7 @@ export default function WishlistPage() {
                   />
                 ) : (
                   <div className="w-full h-44 rounded-xl bg-gray-100 flex items-center justify-center mb-4">
-                    <Heart className="w-8 h-8 text-gray-300" />
+                    <Heart className="w-8 h-8 text-slate-700" />
                   </div>
                 )}
                 <span className="text-xs font-semibold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full">
@@ -147,7 +147,7 @@ export default function WishlistPage() {
                 <h3 className="font-bold text-gray-900 text-lg mt-2 line-clamp-1">
                   {product.name}
                 </h3>
-                <p className="text-sm text-gray-500 mt-1 line-clamp-2">
+                <p className="text-sm text-slate-500 mt-1 line-clamp-2">
                   {product.description}
                 </p>
               </div>
@@ -159,7 +159,7 @@ export default function WishlistPage() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => handleRemove(product._id)}
-                    className="p-2 rounded-lg text-gray-400 hover:text-rose-500 hover:bg-rose-50"
+                    className="p-2 rounded-lg text-slate-600 hover:text-rose-500 hover:bg-rose-50"
                     title="Remove from wishlist"
                   >
                     <Trash2 className="w-4 h-4" />

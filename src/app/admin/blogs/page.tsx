@@ -127,15 +127,15 @@ export default function AdminBlogsPage() {
     }
   };
 
-  const inputClass = "w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-gray-500 focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm transition-all";
-  const labelClass = "block text-xs font-semibold text-gray-300 mb-1.5 uppercase tracking-wider";
+  const inputClass = "w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-white placeholder:text-slate-500 focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm transition-all";
+  const labelClass = "block text-xs font-semibold text-slate-700 mb-1.5 uppercase tracking-wider";
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Blog Posts</h1>
-          <p className="text-gray-400 mt-1 text-xs sm:text-sm">Manage articles, automation guides, and technical tutorials</p>
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Blog Posts</h1>
+          <p className="text-slate-600 mt-1 text-xs sm:text-sm">Manage articles, automation guides, and technical tutorials</p>
         </div>
         <button onClick={() => { resetForm(); setShowForm(true); }} className="btn-primary text-xs py-2 px-4 sm:text-sm gap-2">
           <Plus className="w-4 h-4" /> Add Post
@@ -144,10 +144,10 @@ export default function AdminBlogsPage() {
 
       {showForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" onClick={() => resetForm()}>
-          <div className="bg-[#0e111e] border border-white/15 text-white rounded-3xl p-6 sm:p-8 w-full max-w-lg max-h-[85vh] overflow-y-auto scrollbar-thin shadow-2xl" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
-              <h2 className="text-xl font-bold text-white">{editingId ? "Edit Blog Post" : "New Blog Post"}</h2>
-              <button type="button" onClick={resetForm} className="p-1.5 rounded-xl hover:bg-white/10 text-gray-400 hover:text-white transition-colors">
+          <div className="bg-[#0e111e] border border-slate-200 text-white rounded-3xl p-6 sm:p-8 w-full max-w-lg max-h-[85vh] overflow-y-auto scrollbar-thin shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-200">
+              <h2 className="text-xl font-bold text-slate-900">{editingId ? "Edit Blog Post" : "New Blog Post"}</h2>
+              <button type="button" onClick={resetForm} className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-600 hover:text-brand-700 transition-colors">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -172,12 +172,12 @@ export default function AdminBlogsPage() {
                   <select value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
                     className={`${inputClass} bg-[#11131f]`}>
-                    <option value="" className="bg-gray-900 text-gray-400">Select category</option>
-                    <option value="automation" className="bg-gray-900 text-white">Automation</option>
-                    <option value="ai" className="bg-gray-900 text-white">AI</option>
-                    <option value="case-study" className="bg-gray-900 text-white">Case Study</option>
-                    <option value="tutorial" className="bg-gray-900 text-white">Tutorial</option>
-                    <option value="news" className="bg-gray-900 text-white">News</option>
+                    <option value="" className="bg-white text-slate-600">Select category</option>
+                    <option value="automation" className="bg-white text-white">Automation</option>
+                    <option value="ai" className="bg-white text-white">AI</option>
+                    <option value="case-study" className="bg-white text-white">Case Study</option>
+                    <option value="tutorial" className="bg-white text-white">Tutorial</option>
+                    <option value="news" className="bg-white text-white">News</option>
                   </select>
                 </div>
                 <div>
@@ -233,15 +233,15 @@ export default function AdminBlogsPage() {
                     </label>
                   </div>
                   {form.imageUrl && (
-                    <img src={form.imageUrl} alt="" className="mt-2.5 h-20 rounded-xl object-cover border border-white/10" />
+                    <img src={form.imageUrl} alt="" className="mt-2.5 h-20 rounded-xl object-cover border border-slate-200" />
                   )}
                 </div>
               </div>
               <label className="flex items-center gap-2.5 cursor-pointer pt-1">
                 <input type="checkbox" checked={form.isActive}
                   onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
-                  className="rounded border-white/20 bg-black/40 text-brand-500 focus:ring-brand-500 w-4 h-4" />
-                <span className="text-sm font-medium text-gray-300">Published and active in Knowledge Base</span>
+                  className="rounded border-slate-200 bg-black/40 text-brand-500 focus:ring-brand-500 w-4 h-4" />
+                <span className="text-sm font-medium text-slate-700">Published and active in Knowledge Base</span>
               </label>
               <div className="flex gap-3 pt-3">
                 <button type="submit" className="btn-primary flex-1 justify-center text-sm py-2.5">{editingId ? "Update Post" : "Create Post"}</button>
@@ -253,55 +253,55 @@ export default function AdminBlogsPage() {
       )}
 
       <div className="relative max-w-sm">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
         <input type="text" value={search}
           onChange={(e) => { setSearch(e.target.value); setPage(1); }}
           placeholder="Search blog posts..."
-          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-900/80 border border-white/10 text-white placeholder:text-gray-500 focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm transition-all" />
+          className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-white placeholder:text-slate-500 focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm transition-all" />
       </div>
 
-      <div className="bg-gray-900/80 border border-white/10 rounded-2xl overflow-hidden shadow-xl backdrop-blur-md">
+      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xl backdrop-blur-md">
         <div className="overflow-x-auto scrollbar-thin">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-white/5 border-b border-white/10 text-left">
-                <th className="px-4 py-3.5 font-bold text-gray-400 text-xs uppercase tracking-wider">Title</th>
-                <th className="px-4 py-3.5 font-bold text-gray-400 text-xs uppercase tracking-wider">Category</th>
-                <th className="px-4 py-3.5 font-bold text-gray-400 text-xs uppercase tracking-wider">Date</th>
-                <th className="px-4 py-3.5 font-bold text-gray-400 text-xs uppercase tracking-wider">Status</th>
-                <th className="px-4 py-3.5 font-bold text-gray-400 text-xs uppercase tracking-wider">Actions</th>
+              <tr className="bg-slate-100 border-b border-slate-200 text-left">
+                <th className="px-4 py-3.5 font-bold text-slate-600 text-xs uppercase tracking-wider">Title</th>
+                <th className="px-4 py-3.5 font-bold text-slate-600 text-xs uppercase tracking-wider">Category</th>
+                <th className="px-4 py-3.5 font-bold text-slate-600 text-xs uppercase tracking-wider">Date</th>
+                <th className="px-4 py-3.5 font-bold text-slate-600 text-xs uppercase tracking-wider">Status</th>
+                <th className="px-4 py-3.5 font-bold text-slate-600 text-xs uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
               {loading ? (
-                <tr><td colSpan={5} className="px-4 py-12 text-center text-gray-400">Loading blog posts...</td></tr>
+                <tr><td colSpan={5} className="px-4 py-12 text-center text-slate-600">Loading blog posts...</td></tr>
               ) : blogs.length === 0 ? (
-                <tr><td colSpan={5} className="px-4 py-12 text-center text-gray-400">No blog posts found</td></tr>
+                <tr><td colSpan={5} className="px-4 py-12 text-center text-slate-600">No blog posts found</td></tr>
               ) : (
                 blogs.map((b) => (
-                  <tr key={b._id} className="hover:bg-white/5 transition-colors">
+                  <tr key={b._id} className="hover:bg-slate-100 transition-colors">
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-3 max-w-xs">
                         {b.imageUrl && (
-                          <img src={b.imageUrl} alt={b.title} className="w-10 h-10 rounded-lg object-cover border border-white/10 shrink-0" />
+                          <img src={b.imageUrl} alt={b.title} className="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0" />
                         )}
                         <span className="font-semibold text-white truncate">{b.title}</span>
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 text-brand-300 font-mono text-xs uppercase">{b.category || "—"}</td>
-                    <td className="px-4 py-3.5 text-gray-400 text-xs font-mono">
+                    <td className="px-4 py-3.5 text-brand-700 font-mono text-xs uppercase">{b.category || "—"}</td>
+                    <td className="px-4 py-3.5 text-slate-600 text-xs font-mono">
                       {b.publishedAt ? new Date(b.publishedAt).toLocaleDateString() : "—"}
                     </td>
                     <td className="px-4 py-3.5">
-                      <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${b.isActive ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/20" : "bg-gray-800 text-gray-400 border-white/10"}`}>
+                      <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${b.isActive ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/20" : "bg-slate-100 text-slate-600 border-slate-200"}`}>
                         {b.isActive ? "Published" : "Draft"}
                       </span>
                     </td>
                     <td className="px-4 py-3.5 flex items-center gap-1.5">
-                      <button onClick={() => handleEdit(b._id)} className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-colors" title="Edit">
+                      <button onClick={() => handleEdit(b._id)} className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-brand-700 transition-colors" title="Edit">
                         <Edit3 className="w-4 h-4" />
                       </button>
-                      <button onClick={() => handleDelete(b._id)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-gray-400 hover:text-red-400 transition-colors" title="Delete">
+                      <button onClick={() => handleDelete(b._id)} className="p-1.5 rounded-lg hover:bg-red-500/10 text-slate-600 hover:text-red-400 transition-colors" title="Delete">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </td>
@@ -315,10 +315,10 @@ export default function AdminBlogsPage() {
 
       {total > limit && (
         <div className="flex items-center justify-between pt-2">
-          <p className="text-xs sm:text-sm text-gray-400 font-mono">Page {page} of {Math.ceil(total / limit)}</p>
+          <p className="text-xs sm:text-sm text-slate-600 font-mono">Page {page} of {Math.ceil(total / limit)}</p>
           <div className="flex gap-2">
-            <button disabled={page <= 1} onClick={() => setPage(page - 1)} className="px-3.5 py-1.5 text-xs sm:text-sm rounded-xl border border-white/10 hover:bg-white/10 text-white disabled:opacity-40 transition-colors">Previous</button>
-            <button disabled={page >= Math.ceil(total / limit)} onClick={() => setPage(page + 1)} className="px-3.5 py-1.5 text-xs sm:text-sm rounded-xl border border-white/10 hover:bg-white/10 text-white disabled:opacity-40 transition-colors">Next</button>
+            <button disabled={page <= 1} onClick={() => setPage(page - 1)} className="px-3.5 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-200 hover:bg-slate-100 text-white disabled:opacity-40 transition-colors">Previous</button>
+            <button disabled={page >= Math.ceil(total / limit)} onClick={() => setPage(page + 1)} className="px-3.5 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-200 hover:bg-slate-100 text-white disabled:opacity-40 transition-colors">Next</button>
           </div>
         </div>
       )}

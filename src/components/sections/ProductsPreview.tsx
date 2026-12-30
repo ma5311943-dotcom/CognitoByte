@@ -14,20 +14,20 @@ interface ProductItem {
 export function ProductsPreview({ products }: { products: ProductItem[] }) {
   if (!products?.length) return null;
   return (
-    <section className="relative section-padding bg-[#121626] overflow-hidden border-t border-white/[0.08]">
+    <section className="relative section-padding bg-[#f8fafc] overflow-hidden border-t border-slate-200">
       <div className="absolute top-1/2 left-0 w-96 h-96 bg-[#8b6ff7]/15 rounded-full blur-[130px] pointer-events-none" />
 
       <div className="relative container-tight">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
-            <div className="label-tag text-indigo-200 bg-[#5d7cfa]/20 border-[#7b94ff]/35 mb-4">Digital Assets</div>
-            <h2 className="text-4xl sm:text-5xl font-black text-white tracking-tight">Ready-to-Use Digital Assets</h2>
+            <div className="label-tag text-brand-700 bg-[#5d7cfa]/20 border-[#7b94ff]/35 mb-4">Digital Assets</div>
+            <h2 className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">Ready-to-Use Digital Assets</h2>
           </div>
-          <Link href="/products" className="text-indigo-200 hover:text-white flex items-center gap-1.5 text-sm font-semibold transition-all group shrink-0">
+          <Link href="/products" className="text-brand-700 hover:text-brand-700 flex items-center gap-1.5 text-sm font-semibold transition-all group shrink-0">
             Browse all assets <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
-        <p className="text-slate-300 text-base sm:text-lg max-w-2xl mb-14 leading-relaxed">
+        <p className="text-slate-600 text-base sm:text-lg max-w-2xl mb-14 leading-relaxed">
           Premium AI prompts, automation templates, and digital products that let you skip the
           grunt work and ship faster — no setup headaches, instant access.
         </p>
@@ -37,9 +37,9 @@ export function ProductsPreview({ products }: { products: ProductItem[] }) {
             <Link
               key={product.slug}
               href={`/products/${product.slug}`}
-              className="card group rounded-3xl overflow-hidden hover:border-[#6f8dff]/55 hover:shadow-[0_0_35px_rgba(93,124,250,0.22)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col h-full bg-[#1d243c]/85 border border-white/[0.13] backdrop-blur-xl"
+              className="card group rounded-3xl overflow-hidden hover:border-[#6f8dff]/55 hover:shadow-[0_0_35px_rgba(93,124,250,0.22)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col h-full bg-white border border-slate-200 backdrop-blur-xl"
             >
-              <div className="relative aspect-[16/9] bg-[#14192b] overflow-hidden shrink-0">
+              <div className="relative aspect-[16/9] bg-[#f8fafc] overflow-hidden shrink-0">
                 {product.imageUrl ? (
                   <Image
                     src={product.imageUrl}
@@ -52,24 +52,24 @@ export function ProductsPreview({ products }: { products: ProductItem[] }) {
                     <div className="text-[#8ba5ff]/45 text-4xl font-black">{product.name[0]}</div>
                   </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#121626]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
               <div className="p-6 flex flex-col flex-1">
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-xs font-bold text-indigo-200 bg-[#5d7cfa]/20 border border-[#7b94ff]/35 px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                  <span className="text-xs font-bold text-brand-700 bg-[#5d7cfa]/20 border border-[#7b94ff]/35 px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
                     {product.category}
                   </span>
                   <span className="text-xl font-black font-mono text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">${product.price.toFixed(2)}</span>
                 </div>
-                <h3 className="text-white font-bold text-lg mb-2 group-hover:text-indigo-200 transition-colors line-clamp-1">
+                <h3 className="text-slate-900 font-bold text-lg mb-2 group-hover:text-brand-700 transition-colors line-clamp-1">
                   {product.name}
                 </h3>
-                <p className="text-slate-300 text-sm leading-relaxed line-clamp-2 mb-6">{product.description}</p>
-                <div className="mt-auto pt-4 border-t border-white/[0.12] flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-200 group-hover:text-white transition-colors">
+                <p className="text-slate-600 text-sm leading-relaxed line-clamp-2 mb-6">{product.description}</p>
+                <div className="mt-auto pt-4 border-t border-slate-200 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 group-hover:text-brand-700 transition-colors">
                     <ShoppingCart className="w-4 h-4 transition-transform group-hover:scale-110" /> View asset
                   </span>
-                  <span className="text-xs text-slate-400 font-medium group-hover:text-indigo-200 transition-colors flex items-center gap-1">
+                  <span className="text-xs text-slate-400 font-medium group-hover:text-brand-700 transition-colors flex items-center gap-1">
                     Instant access <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </span>
                 </div>
