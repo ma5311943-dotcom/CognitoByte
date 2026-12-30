@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="relative bg-[#eaf0fb] py-20 px-4 overflow-hidden border-b border-gray-900">
+      <section className="relative bg-[#eaf0fb] py-20 px-4 overflow-hidden border-b border-slate-200">
         <div className="absolute top-0 right-1/4 w-[500px] h-[300px] bg-brand-500/10 blur-3xl rounded-full pointer-events-none" />
         <div className="relative max-w-4xl mx-auto">
           <Link
@@ -114,7 +114,7 @@ export default async function ProjectPage({ params }: Props) {
           <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600 font-medium">
             {project.client && (
               <span>
-                Client: <span className="text-white font-semibold">{project.client}</span>
+                Client: <span className="text-slate-900 font-semibold">{project.client}</span>
               </span>
             )}
             {project.publishedAt && (
@@ -125,12 +125,12 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       {project.results?.length > 0 && (
-        <div className="bg-[#0b0d18] border-y border-slate-200 shadow-lg">
+        <div className="bg-white border-y border-slate-200 shadow-sm">
           <div className="max-w-4xl mx-auto px-4 py-8">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center divide-x divide-slate-200">
+            <div className={`grid gap-6 text-center divide-x divide-slate-200 ${project.results.length <= 2 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-4"}`}>
               {project.results.map((r: any, i: number) => (
-                <div key={i} className="px-2">
-                  <p className="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-300 via-indigo-200 to-purple-300 tracking-tight">{r.metric}</p>
+                <div key={i} className="px-3 min-w-0">
+                  <p className="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-700 via-indigo-600 to-purple-600 tracking-tight break-words">{r.metric}</p>
                   <p className="text-slate-600 text-xs sm:text-sm font-medium mt-1">{r.label}</p>
                 </div>
               ))}
@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       )}
 
-      <section className="section-padding bg-[#eaf0fb] text-gray-100">
+      <section className="section-padding bg-[#eaf0fb] text-slate-800">
         <div className="max-w-4xl mx-auto">
           {project.imageUrl && !videoEmbedUrl && !isDirectVideo && (
             <div className="relative aspect-video rounded-3xl overflow-hidden mb-12 shadow-2xl border border-slate-200">
@@ -165,9 +165,12 @@ export default async function ProjectPage({ params }: Props) {
           )}
 
           {isDirectVideo && (
-            <div className="relative aspect-video rounded-3xl overflow-hidden mb-12 shadow-2xl bg-black border border-slate-200">
+            <div className="relative aspect-video rounded-3xl overflow-hidden mb-12 shadow-2xl bg-slate-900 border border-slate-200">
               <video
                 src={project.videoUrl}
+                autoPlay
+                muted
+                loop
                 controls
                 playsInline
                 poster={project.imageUrl || undefined}
