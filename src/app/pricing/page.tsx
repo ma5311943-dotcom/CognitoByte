@@ -63,7 +63,7 @@ export default async function PricingPage() {
       />
       
       {/* Header */}
-      <section className="relative bg-gradient-to-b from-[#0c0e1a] via-[#08090f] to-[#08090f] py-24 px-4 text-center border-b border-white/10 overflow-hidden">
+      <section className="relative bg-gradient-to-b from-[#1c243d] via-[#14192b] to-[#14192b] py-24 px-4 text-center border-b border-white/10 overflow-hidden">
         <div className="absolute top-0 right-1/3 w-[500px] h-[300px] bg-brand-500/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
         <div className="relative max-w-3xl mx-auto">
           <div className="label-tag mb-6 mx-auto w-fit">Transparent Pricing</div>
@@ -76,7 +76,7 @@ export default async function PricingPage() {
         </div>
       </section>
       {/* Plans */}
-      <section className="section-padding bg-[#08090f]">
+      <section className="section-padding bg-[#14192b]">
         
         <div className="max-w-5xl mx-auto">
           
@@ -186,7 +186,7 @@ export default async function PricingPage() {
       </section>
 
       {/* FAQ */}
-      <section className="section-padding bg-[#090b14] border-t border-white/5">
+      <section className="section-padding bg-[#182036] border-t border-white/5">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
             <div className="label-tag mb-4 mx-auto w-fit">FAQ</div>

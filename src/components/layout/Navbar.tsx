@@ -61,7 +61,7 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#08090f]/80 backdrop-blur-2xl border-b border-white/10 shadow-2xl shadow-black/50 transition-all duration-300">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#14192b]/85 backdrop-blur-2xl border-b border-white/15 shadow-2xl shadow-black/30 transition-all duration-300">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-3 items-center h-16">
             {/* Logo — left col */}
@@ -215,7 +215,7 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
       {isOpen && (
         <>
           <div className="fixed inset-0 top-16 z-40 lg:hidden bg-black/60 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
-          <div className="fixed left-0 right-0 top-16 z-50 lg:hidden bg-[#08090f]/95 backdrop-blur-2xl border-b border-white/10 py-5 px-6 animate-fade-in max-h-[calc(100vh-4rem)] overflow-y-auto flex flex-col items-start gap-1 shadow-2xl">
+          <div className="fixed left-0 right-0 top-16 z-50 lg:hidden bg-[#14192b]/95 backdrop-blur-2xl border-b border-white/15 py-5 px-6 animate-fade-in max-h-[calc(100vh-4rem)] overflow-y-auto flex flex-col items-start gap-1 shadow-2xl">
             {[
               { href: "/services", label: "Services" },
               { href: "/automations", label: "Automations" },

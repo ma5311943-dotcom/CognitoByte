@@ -33,7 +33,7 @@ export default async function BlogPage({
   const data = await getBlogPosts(sort);
 
   return (
-    <div className="pt-20 bg-[#08090f] text-white min-h-screen">
+    <div className="pt-20 bg-[#14192b] text-white min-h-screen">
       {/* Header */}
       <section className="relative py-24 px-4 border-b border-white/5 text-center overflow-hidden">
         <div className="absolute top-0 right-1/4 w-[400px] h-[300px] bg-brand-500/10 rounded-full blur-[140px] pointer-events-none -translate-y-1/2" />
@@ -51,7 +51,7 @@ export default async function BlogPage({
         </div>
       </section>
 
-      <section className="section-padding bg-[#090b14]">
+      <section className="section-padding bg-[#182036]">
         <div className="container-tight">
           {data.length === 0 ? (
             /* ── Empty state ── */
@@ -87,7 +87,7 @@ export default async function BlogPage({
                     href={`/blog/${post.slug}`}
                     className="bg-gray-900/80 border border-white/10 rounded-2xl overflow-hidden group hover:border-brand-500/40 hover:shadow-2xl hover:shadow-brand-500/10 hover:-translate-y-1.5 transition-all duration-300 flex flex-col h-full backdrop-blur-md"
                   >
-                    <div className="relative aspect-video bg-gray-950 overflow-hidden shrink-0">
+                    <div className="relative aspect-video bg-[#14192b] overflow-hidden shrink-0">
                       {post.imageUrl ? (
                         <Image
                           src={post.imageUrl}

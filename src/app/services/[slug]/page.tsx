@@ -80,7 +80,7 @@ export default async function ServicePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="bg-gray-950 py-20 px-4">
+      <section className="bg-[#14192b] py-20 px-4">
         <div className="max-w-4xl mx-auto">
           <Link
             href="/services"
@@ -97,7 +97,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section-padding bg-[#08090f] text-gray-100">
+      <section className="section-padding bg-[#14192b] text-gray-100">
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             <div className="lg:col-span-2">
@@ -155,7 +155,7 @@ export default async function ServicePage({ params }: Props) {
                 </div>
               )}
 
-              <div className="bg-gradient-to-b from-gray-900/90 to-gray-950/90 rounded-3xl p-6 text-white shadow-xl border border-white/10 backdrop-blur-xl">
+              <div className="bg-gradient-to-b from-gray-900/90 to-[#14192b]/90 rounded-3xl p-6 text-white shadow-xl border border-white/10 backdrop-blur-xl">
                 <h3 className="font-black text-lg mb-2 text-white">Ready to get started?</h3>
                 <p className="text-gray-400 text-sm mb-5 leading-relaxed">
                   Book a free discovery call and we&apos;ll scope your project.

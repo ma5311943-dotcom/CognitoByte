@@ -54,7 +54,7 @@ const ABOUT = {
 
 export default function AboutPage() {
   return (
-    <div className="pt-20 bg-[#08090f] text-white min-h-screen">
+    <div className="pt-20 bg-[#14192b] text-white min-h-screen">
       {/* Hero Section */}
       <section className="relative py-24 px-4 overflow-hidden">
         {/* Glow gradients */}
@@ -94,7 +94,7 @@ export default function AboutPage() {
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#08090f]/80 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#14192b]/80 via-transparent to-transparent pointer-events-none" />
                 </div>
               )}
             </div>
@@ -103,7 +103,7 @@ export default function AboutPage() {
       </section>
 
       {/* Story Section */}
-      <section className="section-padding bg-[#090b14] border-y border-white/5 relative">
+      <section className="section-padding bg-[#182036] border-y border-white/5 relative">
         <div className="max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-4">
             Our Origins
@@ -122,7 +122,7 @@ export default function AboutPage() {
       </section>
 
       {/* Philosophy / Values Section */}
-      <section className="section-padding bg-[#08090f]">
+      <section className="section-padding bg-[#14192b]">
         <div className="container-tight">
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-4">
@@ -157,7 +157,7 @@ export default function AboutPage() {
       <TeamSection />
 
       {/* Metrics Row */}
-      <section className="py-16 bg-[#090b14] border-t border-white/5">
+      <section className="py-16 bg-[#182036] border-t border-white/5">
         <div className="container-tight">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[

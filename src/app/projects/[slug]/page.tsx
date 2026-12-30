@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="relative bg-gray-950 py-20 px-4 overflow-hidden border-b border-gray-900">
+      <section className="relative bg-[#14192b] py-20 px-4 overflow-hidden border-b border-gray-900">
         <div className="absolute top-0 right-1/4 w-[500px] h-[300px] bg-brand-500/10 blur-3xl rounded-full pointer-events-none" />
         <div className="relative max-w-4xl mx-auto">
           <Link
@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       )}
 
-      <section className="section-padding bg-[#08090f] text-gray-100">
+      <section className="section-padding bg-[#14192b] text-gray-100">
         <div className="max-w-4xl mx-auto">
           {project.imageUrl && !videoEmbedUrl && !isDirectVideo && (
             <div className="relative aspect-video rounded-3xl overflow-hidden mb-12 shadow-2xl border border-white/10">
@@ -217,7 +217,7 @@ export default async function ProjectPage({ params }: Props) {
                 </div>
               )}
 
-              <div className="bg-gradient-to-b from-gray-900/90 to-gray-950/90 rounded-3xl p-6 text-white shadow-xl border border-white/10 backdrop-blur-xl">
+              <div className="bg-gradient-to-b from-gray-900/90 to-[#14192b]/90 rounded-3xl p-6 text-white shadow-xl border border-white/10 backdrop-blur-xl">
                 <h3 className="font-black text-lg mb-2 text-white">Want similar results?</h3>
                 <p className="text-gray-400 text-sm mb-5 leading-relaxed">
                   Let&apos;s talk about your automation needs and how we can replicate this for you.

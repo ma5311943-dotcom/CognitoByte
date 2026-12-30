@@ -63,7 +63,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
       : `category=${encodeURIComponent(activeCategory)}&`;
 
   return (
-    <div className="min-h-screen bg-[#08090f] text-white pt-28 pb-24 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#14192b] text-white pt-28 pb-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-14">
           <div className="label-tag mb-4 mx-auto w-fit">Marketplace</div>

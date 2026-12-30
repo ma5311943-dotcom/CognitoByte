@@ -131,7 +131,7 @@ export function ProductDetailClient({
   };
 
   return (
-    <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-[#08090f] text-white min-h-screen">
+    <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-[#14192b] text-white min-h-screen">
       <div className="max-w-4xl mx-auto space-y-8">
         <Link
           href="/products"

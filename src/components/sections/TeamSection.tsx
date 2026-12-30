@@ -45,7 +45,7 @@ function initials(name: string) {
 
 export function TeamSection() {
   return (
-    <section className="section-padding bg-[#090b14] border-y border-white/5">
+    <section className="section-padding bg-[#182036] border-y border-white/5">
       <div className="container-tight">
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-4">
@@ -73,7 +73,7 @@ export function TeamSection() {
                   >
                     {initials(member.name)}
                   </div>
-                  <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-[#0d0f1a]">
+                  <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-[#1a2238]">
                     <Icon className="h-3.5 w-3.5 text-brand-400" />
                   </span>
                 </div>

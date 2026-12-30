@@ -43,7 +43,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   return (
-    <div className="pt-20 bg-[#08090f] text-white min-h-screen">
+    <div className="pt-20 bg-[#14192b] text-white min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -98,7 +98,7 @@ export default async function BlogPostPage({ params }: Props) {
         </section>
 
         {/* Article Body */}
-        <section className="section-padding bg-[#090b14]">
+        <section className="section-padding bg-[#182036]">
           <div className="max-w-4xl mx-auto">
             {post.imageUrl && (
               <div className="relative aspect-video rounded-3xl overflow-hidden mb-12 shadow-2xl border border-white/10">
@@ -154,7 +154,7 @@ export default async function BlogPostPage({ params }: Props) {
             )}
 
             {/* Bottom Callout */}
-            <div className="mt-16 p-8 sm:p-10 bg-gradient-to-b from-gray-900/90 via-gray-900/50 to-gray-950/90 border border-white/10 rounded-3xl text-white text-center shadow-2xl relative overflow-hidden backdrop-blur-xl">
+            <div className="mt-16 p-8 sm:p-10 bg-gradient-to-b from-gray-900/90 via-gray-900/50 to-[#14192b]/90 border border-white/10 rounded-3xl text-white text-center shadow-2xl relative overflow-hidden backdrop-blur-xl">
               <div className="absolute top-0 right-0 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
               <div className="relative z-10">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-4 border border-white/10">

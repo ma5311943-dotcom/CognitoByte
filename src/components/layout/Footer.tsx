@@ -18,7 +18,7 @@ export function Footer() {
   const { socialLinks } = SITE;
 
   return (
-    <footer className="relative bg-gray-950 text-gray-400 border-t border-gray-900 overflow-hidden">
+    <footer className="relative bg-[#101525] text-slate-300 border-t border-white/10 overflow-hidden">
       {/* Background glow accent */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[150px] bg-brand-500/10 blur-3xl pointer-events-none rounded-full" />
       
