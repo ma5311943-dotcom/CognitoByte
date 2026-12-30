@@ -3,16 +3,16 @@ import React from "react";
 import { Cpu, Zap, Bot, Database, Workflow, ShieldCheck, Sparkles, Layers, MessageSquare, Terminal } from "lucide-react";
 
 const TECH_ITEMS = [
-  { name: "n8n Automation", icon: Workflow, color: "text-rose-300 border-rose-400/25 bg-rose-400/15" },
-  { name: "OpenAI GPT-4o", icon: Sparkles, color: "text-emerald-300 border-emerald-400/25 bg-emerald-400/15" },
-  { name: "Anthropic Claude", icon: Bot, color: "text-amber-300 border-amber-400/25 bg-amber-400/15" },
-  { name: "Groq LPU (Ultra-Fast)", icon: Zap, color: "text-orange-300 border-orange-400/25 bg-orange-400/15" },
-  { name: "WhatsApp Cloud API", icon: MessageSquare, color: "text-green-300 border-green-400/25 bg-green-400/15" },
-  { name: "MongoDB Atlas", icon: Database, color: "text-emerald-300 border-emerald-400/25 bg-emerald-400/15" },
-  { name: "LangChain Agents", icon: Cpu, color: "text-cyan-300 border-cyan-400/25 bg-cyan-400/15" },
-  { name: "Next.js 14 Fullstack", icon: Terminal, color: "text-white border-slate-300 bg-white/15" },
-  { name: "Enterprise Security", icon: ShieldCheck, color: "text-brand-700 border-indigo-300/25 bg-indigo-400/15" },
-  { name: "Custom API Pipelines", icon: Layers, color: "text-[#9cb1ff] border-[#7b94ff]/30 bg-[#5d7cfa]/15" },
+  { name: "n8n Automation", icon: Workflow, color: "text-rose-700 border-rose-300 bg-rose-50" },
+  { name: "OpenAI GPT-4o", icon: Sparkles, color: "text-emerald-700 border-emerald-300 bg-emerald-50" },
+  { name: "Anthropic Claude", icon: Bot, color: "text-amber-700 border-amber-300 bg-amber-50" },
+  { name: "Groq LPU (Ultra-Fast)", icon: Zap, color: "text-orange-700 border-orange-300 bg-orange-50" },
+  { name: "WhatsApp Cloud API", icon: MessageSquare, color: "text-green-700 border-green-300 bg-green-50" },
+  { name: "MongoDB Atlas", icon: Database, color: "text-emerald-700 border-emerald-300 bg-emerald-50" },
+  { name: "LangChain Agents", icon: Cpu, color: "text-cyan-700 border-cyan-300 bg-cyan-50" },
+  { name: "Next.js 14 Fullstack", icon: Terminal, color: "text-slate-800 border-slate-300 bg-white" },
+  { name: "Enterprise Security", icon: ShieldCheck, color: "text-indigo-700 border-indigo-300 bg-indigo-50" },
+  { name: "Custom API Pipelines", icon: Layers, color: "text-brand-700 border-brand-300 bg-brand-50" },
 ];
 
 export function TechMarquee() {

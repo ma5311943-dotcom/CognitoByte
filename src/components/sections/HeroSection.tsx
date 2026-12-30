@@ -68,7 +68,7 @@ export function HeroSection({ hero }: Props) {
                 ))}
               </div>
               <p className="text-sm text-slate-600 font-medium">
-                <span className="font-bold text-white">50+ automations</span> built for forward-thinking clients
+                <span className="font-bold text-slate-900">50+ automations</span> built for forward-thinking clients
               </p>
             </div>
           </div>
