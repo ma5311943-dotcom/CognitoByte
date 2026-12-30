@@ -216,24 +216,7 @@ export function Navbar({ isCartOpen, onCartOpen }: NavbarProps) {
         <>
           <div className="fixed inset-0 top-16 z-40 lg:hidden bg-black/60 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
           <div className="fixed left-0 right-0 top-16 z-50 lg:hidden bg-[#08090f]/95 backdrop-blur-2xl border-b border-white/10 py-5 px-6 animate-fade-in max-h-[calc(100vh-4rem)] overflow-y-auto flex flex-col items-start gap-1 shadow-2xl">
-            <div className="w-full pb-2 mb-1 border-b border-white/10">
-              <p className="px-3.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-500">Services</p>
-              {servicesDropdown.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "block px-3.5 py-2 rounded-xl text-sm font-medium transition-all w-full",
-                    pathname === item.href
-                      ? "text-brand-300 bg-brand-500/20 border border-brand-500/30 font-semibold"
-                      : "text-gray-300 hover:bg-white/10 hover:text-white"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-            {navLinks.map((link) => (
+            {[...servicesDropdown.map((s) => ({ href: s.href, label: s.label })), ...navLinks].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
