@@ -86,7 +86,7 @@ export function ContactForm() {
   }
 
   const inputClass =
-    "w-full bg-slate-100 border border-slate-200 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 focus:bg-slate-100 transition-all duration-200";
+    "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500 focus:bg-white transition-all duration-200";
   const labelClass =
     "block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2";
 
@@ -141,11 +141,11 @@ export function ContactForm() {
               name="service"
               value={form.service}
               onChange={handleChange}
-              className={cn(inputClass, "bg-[#11131f]")}
+              className={cn(inputClass, "bg-slate-50 text-slate-900")}
             >
-              <option value="" className="bg-white text-slate-600">Select a service</option>
+              <option value="" className="bg-white text-slate-500">Select a service</option>
               {SERVICE_OPTIONS.map((s) => (
-                <option key={s} value={s} className="bg-white text-white">
+                <option key={s} value={s} className="bg-white text-slate-900">
                   {s}
                 </option>
               ))}
@@ -157,11 +157,11 @@ export function ContactForm() {
               name="budget"
               value={form.budget}
               onChange={handleChange}
-              className={cn(inputClass, "bg-[#11131f]")}
+              className={cn(inputClass, "bg-slate-50 text-slate-900")}
             >
-              <option value="" className="bg-white text-slate-600">Select budget</option>
+              <option value="" className="bg-white text-slate-500">Select budget</option>
               {BUDGET_OPTIONS.map((b) => (
-                <option key={b} value={b} className="bg-white text-white">
+                <option key={b} value={b} className="bg-white text-slate-900">
                   {b}
                 </option>
               ))}

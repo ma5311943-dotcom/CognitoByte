@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="pt-20 bg-[#eaf0fb] text-white min-h-screen">
+    <div className="pt-20 bg-[#eaf0fb] text-slate-900 min-h-screen">
       <section className="relative py-20 px-4 overflow-hidden">
         {/* Glow ambient spots */}
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-500/10 rounded-full blur-[140px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
@@ -49,7 +49,7 @@ export default function ContactPage() {
                       <p className="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-0.5">Email</p>
                       <a
                         href={`mailto:${SITE.email}`}
-                        className="text-white hover:text-brand-700 transition-colors font-semibold text-sm"
+                        className="text-slate-900 hover:text-brand-700 transition-colors font-semibold text-sm"
                       >
                         {SITE.email}
                       </a>
@@ -64,7 +64,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-0.5">Location</p>
-                      <p className="text-white font-semibold text-sm">{SITE.location}</p>
+                      <p className="text-slate-900 font-semibold text-sm">{SITE.location}</p>
                       <p className="text-slate-500 text-xs">Working globally & remotely</p>
                     </div>
                   </div>
@@ -76,14 +76,14 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-0.5">Response Time</p>
-                    <p className="text-white font-semibold text-sm">Within 24 hours guaranteed</p>
+                    <p className="text-slate-900 font-semibold text-sm">Within 24 hours guaranteed</p>
                     <p className="text-slate-500 text-xs">Mon–Sat, 9am–6pm PKT</p>
                   </div>
                 </div>
               </div>
 
               {/* Free discovery call pill */}
-              <div className="mt-8 p-6 bg-gradient-to-br from-brand-950/60 via-gray-900/60 to-indigo-950/60 rounded-3xl border border-brand-500/20 shadow-xl backdrop-blur-md">
+              <div className="mt-8 p-6 bg-gradient-to-br from-brand-50 via-white to-indigo-50 rounded-3xl border border-brand-200 shadow-sm">
                 <p className="text-brand-700 font-bold text-sm mb-1.5 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" /> Free Discovery Call
                 </p>
