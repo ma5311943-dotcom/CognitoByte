@@ -11,7 +11,19 @@ export const metadata: Metadata = {
   title: "Web Development | Custom Next.js & Fullstack Websites",
   description:
     "Explore CognitoByte's custom web development services and projects — fast, scalable Next.js websites, dashboards, and fullstack web apps.",
+  keywords: ["web development", "Next.js", "React", "fullstack web apps", "custom dashboards", "CognitoByte"],
   alternates: { canonical: "/web-dev" },
+  openGraph: {
+    title: "Web Development | CognitoByte",
+    description: "Custom Next.js websites, admin dashboards, and fullstack web apps built for speed and scale.",
+    url: "/web-dev",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Web Development | CognitoByte",
+    description: "Custom Next.js websites, admin dashboards, and fullstack web apps built for speed and scale.",
+  },
 };
 
 const WEB_FEATURES = [

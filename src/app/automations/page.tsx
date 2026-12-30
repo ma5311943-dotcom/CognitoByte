@@ -11,7 +11,19 @@ export const metadata: Metadata = {
   title: "AI Automations | n8n Workflows, AI Agents & Chatbots",
   description:
     "Explore CognitoByte's AI automation services and projects — n8n workflows, custom AI agents, and intelligent chatbots that save hours every week.",
+  keywords: ["AI automations", "n8n workflows", "AI agents", "chatbot development", "business automation", "CognitoByte"],
   alternates: { canonical: "/automations" },
+  openGraph: {
+    title: "AI Automations | CognitoByte",
+    description: "n8n workflows, custom AI agents, and intelligent chatbots that automate repetitive business tasks.",
+    url: "/automations",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Automations | CognitoByte",
+    description: "n8n workflows, custom AI agents, and intelligent chatbots that automate repetitive business tasks.",
+  },
 };
 
 const AUTOMATION_CATEGORIES = ["n8n", "ai-agent", "chatbot", "workflow"];

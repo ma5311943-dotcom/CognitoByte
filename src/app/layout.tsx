@@ -28,6 +28,10 @@ export const metadata: Metadata = {
     "n8n workflows",
     "business automation",
     "AI consulting",
+    "web development",
+    "Next.js development",
+    "fullstack web apps",
+    "CognitoByte",
   ],
   icons: {
     icon: "/logo-text.png",
